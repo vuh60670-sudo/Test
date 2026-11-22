@@ -1,5118 +1,4278 @@
-do
-	local v = pcall
-	local v2 = error
-	local v3 = type
-	local v4 = typeof
-	local v5 = select
-	local v6 = ipairs
-
-	local random = math and math.random or function()
-		return 0
-	end
-
-	local str = "hduSjOT3xk44"
-	local tbl = {}
-
-	tbl[#tbl + 1] = function()
-		if v4(Enum.Material.Plastic) ~= "EnumItem" then
-			v2("x")
-		end
-	end
-
-	tbl[#tbl + 1] = function()
-		local HttpService = game:GetService("HttpService")
-		local json = HttpService:JSONEncode({ p = true })
-
-		if v3(json) ~= "string" then
-			v2("x")
-		end
-
-		local data = HttpService:JSONDecode(json)
-
-		if v3(data) ~= "table" or data.p ~= true then
-			v2("x")
-		end
-
-		local v7 = HttpService:GenerateGUID(false)
-
-		if v3(v7) ~= "string" or #v7 ~= 36 or string.sub(v7, 9, 9) ~= "-" then
-			v2("x")
-		end
-	end
-
-	tbl[#tbl + 1] = function()
-		local n = Vector3.new(1, 2, 3) + Vector3.one
-
-		if v4(n) ~= "Vector3" then
-			v2("x")
-		end
-
-		if n.X ~= 2 or n.Y ~= 3 or n.Z ~= 4 then
-			v2("x")
-		end
-	end
-
-	tbl[#tbl + 1] = function()
-		local Workspace_ = game:GetService("Workspace")
-
-		if v4(Workspace_) ~= "Instance" then
-			v2("x")
-		end
-
-		if Workspace_:IsA("Workspace") ~= true then
-			v2("x")
-		end
-
-		if Workspace_:IsA("NC_" .. str) ~= false then
-			v2("x")
-		end
-	end
-
-	tbl[#tbl + 1] = function()
-		if v(getfenv, 2147483647) then
-			v2("x")
-		end
-	end
-
-	tbl[#tbl + 1] = function()
-		if v(function()
-			return game()
-		end) then
-			v2("x")
-		end
-
-		if v(function()
-			for k in game, nil, nil do
-			end
-		end) then
-			v2("x")
-		end
-	end
-
-	tbl[#tbl + 1] = function()
-		local part, v7 = v(Instance.new, "Part")
-
-		if not part or v4(v7) ~= "Instance" then
-			v2("x")
-		end
-
-		local name = "P_" .. str
-		v7.Name = name
-
-		if v7.Name ~= name then
-			v2("x")
-		end
-
-		if v(function()
-			return v7["NP_" .. str]
-		end) then
-			v2("x")
-		end
-
-		v(function()
-			v7:Destroy()
-		end)
-	end
-
-	tbl[#tbl + 1] = function()
-		if v4(game) ~= "Instance" then
-			v2("x")
-		end
-	end
-
-	tbl[#tbl + 1] = function()
-		if v(Instance.new, "NC_" .. str .. tostring(random(1, 1000000))) then
-			v2("x")
-		end
-	end
-
-	local flag = false
-
-	for _, v7 in v6(tbl) do
-		if not v(v7) then
-			flag = true
-		end
-	end
-
-	local n = 0
-
-	local function fn2(arg)
-		if not v(arg) then
-			n += 1
-		end
-	end
-
-	local tbl2 = {}
-
-	tbl2[#tbl2 + 1] = function()
-		local info = debug and debug.info
-		if v3(info) ~= "function" then
-			return
-		end
-		local n2 = 0
-
-		if info(v, "s") ~= "[C]" then
-			n2 = 1
-		end
-
-		if info(v3, "s") ~= "[C]" then
-			n2 += 1
-		end
-
-		if info(v4, "s") ~= "[C]" then
-			n2 += 1
-		end
-
-		if n2 >= 2 then
-			v2("x")
-		end
-	end
-
-	tbl2[#tbl2 + 1] = function()
-		local info = debug and debug.info
-
-		if v3(info) == "function" and info(print, "s") ~= "[C]" then
-			v2("x")
-		end
-	end
-
-	tbl2[#tbl2 + 1] = function()
-		local n2 = 0
-
-		local connection = game:GetService("RunService").Heartbeat:Connect(function()
-			n2 += 1
-		end)
-
-		local n3 = 0
-
-		while true do
-			task.wait()
-			n3 += 1
-			if not (n2 >= 2 or n3 >= 8) then
-				continue
-			end
-			break
-		end
-
-		connection:Disconnect()
-
-		if n2 < 2 then
-			v2("x")
-		end
-	end
-
-	tbl2[#tbl2 + 1] = function()
-		local localPlayer = game:GetService("Players").LocalPlayer
-
-		if v4(localPlayer) ~= "Instance" then
-			v2("x")
-		end
-
-		local userId = localPlayer.UserId
-
-		if v3(userId) ~= "number" or userId <= 0 then
-			v2("x")
-		end
-	end
-
-	tbl2[#tbl2 + 1] = function()
-		local count = collectgarbage("count")
-		local tbl3 = {}
-
-		for i = 1, 400 do
-			tbl3[i] = { i }
-		end
-
-		if collectgarbage("count") <= count then
-			v2("x")
-		end
-	end
-
-	tbl2[#tbl2 + 1] = function()
-		local flag2 = false
-
-		local function fn3(...)
-			if v5("#", ...) > 0 then
-				flag2 = true
-			end
-		end
-
-		fn3()
-
-		if flag2 then
-			v2("x")
-		end
-	end
-
-	tbl2[#tbl2 + 1] = function()
-		local tbl3 = {}
-
-		local v7, v8 = v(function()
-			v2(tbl3)
-		end)
-
-		if v8 ~= tbl3 then
-			v2("x")
-		end
-	end
-
-	tbl2[#tbl2 + 1] = function()
-		local now = os.clock()
-		task.wait()
-
-		if os.clock() - now <= 0 then
-			v2("x")
-		end
-	end
-
-	for _, v7 in v6(tbl2) do
-		fn2(v7)
-	end
-end
-
-if getgenv().ScriptExecuted then
-	return
-end
-
-if identifyexecutor() then
-	identifyexecutor()
-end
-
-getgenv().ScriptExecuted = true
-local flag
-flag = false
-local TweenService
-TweenService = game:GetService("TweenService")
-local RunService
-RunService = game:GetService("RunService")
-local flag2 = true
-
-task.spawn(function()
-	local tbl = { "ParticleEmitter", "Trail", "Beam", "Fire", "Smoke", "Sparkles", "Explosion", "Sound" }
-
-	local tbl2 = {
-		Thrown = true,
-		Preload = true,
-		Built = true,
-		Benchs = true,
-		["Floor/Roads"] = true,
-		GrassBottom = true,
-		GrassTop = true,
-		Stuff = true,
-		Trash = true,
-		Trees = true,
-		Grass = true,
-		Walls = true,
-		Tunnel = true,
-	}
-
-	local function fn(arg)
-		for _, v in tbl, nil, nil do
-			if arg:IsA(v) then
-				return true
-			end
-		end
-
-		if (arg:IsA("Folder") or arg:IsA("Model")) and tbl2[arg.Name] then
-			return true
-		end
-		return false
-	end
-
-	local function fn2(descendant)
-		if fn(descendant) then
-			task.defer(function()
-				if descendant and descendant.Parent then
-					descendant:Destroy()
-				end
-			end)
-		end
-	end
-
-	workspace.DescendantAdded:Connect(fn2)
-
-	for _, v in workspace:GetDescendants() do
-		fn2(v)
-	end
-
-	print("[hzayday vip] Super Fix Lag Activated!")
-end)
-
-local tbl
-
-tbl = {
-	"France",
-	"Netherlands",
-	"United States",
-	"United Kingdom",
-	"Australia",
-	"Germany",
-	"India",
-	"Brazil",
-	"Singapore",
-	"Japan",
+repeat
+	task.wait()
+until game:IsLoaded() and game.Players.LocalPlayer
+Config = {
+	UI = true,
+	Team = "Marines",
+	FPS = 0,
+	FPSBOOST = true,
+	GOD = true,
+	Saber = false,
+	CDK = false,
+	SkullGuitar = false,
+	RaceV3 = false
 }
+getgenv().ToolNote = nil
 
-local flag3
-flag3 = true
-local HttpService
-HttpService = game:GetService("HttpService")
-local v, fn
+-- Macros
 
-do
-	local str = "hzayday_vip/PublicFarm/" .. game:GetService("Players").LocalPlayer.Name
-	local str2 = str .. "/settings.json"
-
-	local function fn2()
-		if not isfolder("hzayday_vip") then
-			makefolder("hzayday_vip")
-		end
-
-		if not isfolder(str) then
-			makefolder(str)
-		end
+if not LPH_OBFUSCATED then
+	LPH_NO_VIRTUALIZE = function(f)
+		return f
 	end
-
-	v = table.clone({ country = tbl[1], webhookUrl = "" })
-
-	fn = function()
-		fn2()
-		local ok, result = pcall(HttpService.JSONEncode, HttpService, v)
-
-		if ok then
-			writefile(str2, result)
-		else
-			warn("[hzayday vip] Failed to encode settings:", result)
-		end
+	LPH_CRASH = function() end
+	LPH_ENCSTR = function(s)
+		return s
 	end
-
-	local function fn3()
-		fn2()
-		if not isfile(str2) then
-			return
-		end
-		local ok, result = pcall(readfile, str2)
-		if not ok then
-			warn("[hzayday vip] Failed to read settings file:", result)
-			return
-		end
-		local ok2, result2 = pcall(HttpService.JSONDecode, HttpService, result)
-		if not ok2 or type(result2) ~= "table" then
-			warn("[hzayday vip] Failed to decode settings file, using defaults")
-			return
-		end
-
-		for k, v2 in pairs(result2) do
-			v[k] = v2
-		end
+	LPH_ENCNUM = function(n)
+		return n
 	end
-
-	fn3()
 end
 
-getgenv().TimeFarmed = getgenv().TimeFarmed or 0
-getgenv().session_start = getgenv().session_start or os.time()
-getgenv().carriedKills = getgenv().carriedKills or 0
-getgenv().emotes = getgenv().emotes or 0
-local fn2
+-- Encryption
 
-fn2 = function(arg, arg2, arg3, arg4, arg5)
-	local tween = TweenService:Create(arg, TweenInfo.new(arg3, arg4 or Enum.EasingStyle.Quint, arg5 or Enum.EasingDirection.Out), arg2)
-	tween:Play()
-	return tween
+local bit = bit32
+local band, bor, bxor = bit.band, bit.bor, bit.bxor
+local rshift, lshift = bit.rshift, bit.lshift
+local rrotate, lrotate = bit.rrotate, bit.lrotate
+local schar, sbyte, ssub, srep = string.char, string.byte, string.sub, string.rep
+local tinsert, tconcat =
+	table.insert, function(t)
+		local n = #t
+		if n == 0 then
+			return ""
+		end
+		while n > 1 do
+			local m = 0
+			for i = 1, n - 1, 2 do
+				m = m + 1
+				t[m] = t[i] .. t[i + 1]
+			end
+			if n % 2 == 1 then
+				m = m + 1
+				t[m] = t[n]
+			end
+			for i = m + 1, n do
+				t[i] = nil
+			end
+			n = m
+		end
+		return t[1]
+	end
+local floor, min = math.floor, math.min
+local MASK = 4294967295
+local function add32(a, b)
+	return band(a + b, MASK)
+end
+local K = {
+	1116352408,
+	1899447441,
+	3049323471,
+	3921009573,
+	961987163,
+	1508970993,
+	2453635748,
+	2870763221,
+	3624381080,
+	310598401,
+	607225278,
+	1426881987,
+	1925078388,
+	2162078206,
+	2614888103,
+	3248222580,
+	3835390401,
+	4022224774,
+	264347078,
+	604807628,
+	770255983,
+	1249150122,
+	1555081692,
+	1996064986,
+	2554220882,
+	2821834349,
+	2952996808,
+	3210313671,
+	3336571891,
+	3584528711,
+	113926993,
+	338241895,
+	666307205,
+	773529912,
+	1294757372,
+	1396182291,
+	1695183700,
+	1986661051,
+	2177026350,
+	2456956037,
+	2730485921,
+	2820302411,
+	3259730800,
+	3345764771,
+	3516065817,
+	3600352804,
+	4094571909,
+	275423344,
+	430227734,
+	506948616,
+	659060556,
+	883997877,
+	958139571,
+	1322822218,
+	1537002063,
+	1747873779,
+	1955562222,
+	2024104815,
+	2227730452,
+	2361852424,
+	2428436474,
+	2756734187,
+	3204031479,
+	3329325298,
+}
+local function sha256(msg)
+	local h0, h1, h2, h3 = 1779033703, 3144134277, 1013904242, 2773480762
+	local h4, h5, h6, h7 = 1359893119, 2600822924, 528734635, 1541459225
+	local bitlen = #msg * 8
+	msg = msg .. "\128"
+	while (#msg % 64) ~= 56 do
+		msg = msg .. "\0"
+	end
+	local function be32(x)
+		return schar(band(rshift(x, 24), 255), band(rshift(x, 16), 255), band(rshift(x, 8), 255), band(x, 255))
+	end
+	msg = msg .. be32(floor(bitlen / 4294967296)) .. be32(bitlen % 4294967296)
+	local w = {}
+	for chunk = 1, #msg, 64 do
+		for i = 0, 15 do
+			local j = chunk + i * 4
+			local b1, b2, b3, b4 = sbyte(msg, j, j + 3)
+			w[i] = bor(lshift(b1, 24), lshift(b2, 16), lshift(b3, 8), b4)
+		end
+		for i = 16, 63 do
+			local x, y = w[i - 15], w[i - 2]
+			local s0 = bxor(rrotate(x, 7), rrotate(x, 18), rshift(x, 3))
+			local s1 = bxor(rrotate(y, 17), rrotate(y, 19), rshift(y, 10))
+			w[i] = band(w[i - 16] + s0 + w[i - 7] + s1, MASK)
+		end
+		local a, b, c, d, e, f, g, h = h0, h1, h2, h3, h4, h5, h6, h7
+		for i = 0, 63 do
+			local S1 = bxor(rrotate(e, 6), rrotate(e, 11), rrotate(e, 25))
+			local ch = bxor(band(e, f), band(bit.bnot(e), g))
+			local t1 = band(h + S1 + ch + K[i + 1] + w[i], MASK)
+			local S0 = bxor(rrotate(a, 2), rrotate(a, 13), rrotate(a, 22))
+			local maj = bxor(band(a, b), band(a, c), band(b, c))
+			local t2 = band(S0 + maj, MASK)
+			h = g
+			g = f
+			f = e
+			e = add32(d, t1)
+			d = c
+			c = b
+			b = a
+			a = add32(t1, t2)
+		end
+		h0 = add32(h0, a)
+		h1 = add32(h1, b)
+		h2 = add32(h2, c)
+		h3 = add32(h3, d)
+		h4 = add32(h4, e)
+		h5 = add32(h5, f)
+		h6 = add32(h6, g)
+		h7 = add32(h7, h)
+	end
+	local function be(x)
+		return schar(band(rshift(x, 24), 255), band(rshift(x, 16), 255), band(rshift(x, 8), 255), band(x, 255))
+	end
+	return be(h0) .. be(h1) .. be(h2) .. be(h3) .. be(h4) .. be(h5) .. be(h6) .. be(h7)
+end
+local function u32le(s, i)
+	local b1, b2, b3, b4 = sbyte(s, i, i + 3)
+	return bor(b1, lshift(b2, 8), lshift(b3, 16), lshift(b4, 24))
+end
+local function qr(s, a, b, c, d)
+	s[a] = add32(s[a], s[b])
+	s[d] = lrotate(bxor(s[d], s[a]), 16)
+	s[c] = add32(s[c], s[d])
+	s[b] = lrotate(bxor(s[b], s[c]), 12)
+	s[a] = add32(s[a], s[b])
+	s[d] = lrotate(bxor(s[d], s[a]), 8)
+	s[c] = add32(s[c], s[d])
+	s[b] = lrotate(bxor(s[b], s[c]), 7)
+end
+local function chachaBlock(keyW, counter, nonceW)
+	local s = {
+		1634760805,
+		857760878,
+		2036477234,
+		1797285236,
+		keyW[1],
+		keyW[2],
+		keyW[3],
+		keyW[4],
+		keyW[5],
+		keyW[6],
+		keyW[7],
+		keyW[8],
+		counter,
+		nonceW[1],
+		nonceW[2],
+		nonceW[3],
+	}
+	local w = {}
+	for i = 1, 16 do
+		w[i] = s[i]
+	end
+	for _ = 1, 10 do
+		qr(w, 1, 5, 9, 13)
+		qr(w, 2, 6, 10, 14)
+		qr(w, 3, 7, 11, 15)
+		qr(w, 4, 8, 12, 16)
+		qr(w, 1, 6, 11, 16)
+		qr(w, 2, 7, 12, 13)
+		qr(w, 3, 8, 9, 14)
+		qr(w, 4, 5, 10, 15)
+	end
+	local out = {}
+	for i = 1, 16 do
+		local v = add32(w[i], s[i])
+		out[i] = schar(band(v, 255), band(rshift(v, 8), 255), band(rshift(v, 16), 255), band(rshift(v, 24), 255))
+	end
+	return tconcat(out)
+end
+local function chacha20(key, nonce, data, initialCounter)
+	local keyW = {}
+	for i = 1, 8 do
+		keyW[i] = u32le(key, (i - 1) * 4 + 1)
+	end
+	local nonceW = {}
+	for i = 1, 3 do
+		nonceW[i] = u32le(nonce, (i - 1) * 4 + 1)
+	end
+	local out, dlen = {}, #data
+	local counter = initialCounter or 0
+	for off = 0, dlen - 1, 64 do
+		local ks = chachaBlock(keyW, counter, nonceW)
+		local n = min(64, dlen - off)
+		local seg = {}
+		for i = 1, n do
+			seg[i] = schar(bxor(sbyte(data, off + i), sbyte(ks, i)))
+		end
+		tinsert(out, tconcat(seg))
+		counter = band(counter + 1, MASK)
+	end
+	return tconcat(out)
+end
+local B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+local B64R = {}
+for i = 1, #B64 do
+	B64R[sbyte(B64, i)] = i - 1
+end
+local function b64encode(data)
+	local out = {}
+	for i = 1, #data, 3 do
+		local b1, b2, b3 = sbyte(data, i), sbyte(data, i + 1), sbyte(data, i + 2)
+		local n1 = rshift(b1, 2)
+		local n2 = bor(lshift(band(b1, 3), 4), b2 and rshift(b2, 4) or 0)
+		local n3 = b2 and bor(lshift(band(b2, 15), 2), b3 and rshift(b3, 6) or 0) or nil
+		local n4 = b3 and band(b3, 63) or nil
+		tinsert(out, ssub(B64, n1 + 1, n1 + 1))
+		tinsert(out, ssub(B64, n2 + 1, n2 + 1))
+		tinsert(out, n3 and ssub(B64, n3 + 1, n3 + 1) or "=")
+		tinsert(out, n4 and ssub(B64, n4 + 1, n4 + 1) or "=")
+	end
+	return tconcat(out)
+end
+local function b64decode(str)
+	str = str:gsub("[^A-Za-z0-9+/]", "")
+	local out, i, n = {}, 1, #str
+	while i <= n do
+		local c1 = B64R[sbyte(str, i)] or 0
+		local c2 = B64R[sbyte(str, i + 1)] or 0
+		local c3 = B64R[sbyte(str, i + 2)]
+		local c4 = B64R[sbyte(str, i + 3)]
+		tinsert(out, schar(bor(lshift(c1, 2), rshift(c2, 4))))
+		if c3 then
+			tinsert(out, schar(band(bor(lshift(c2, 4), rshift(c3, 2)), 255)))
+		end
+		if c4 then
+			tinsert(out, schar(band(bor(lshift(c3, 6), c4), 255)))
+		end
+		i = i + 4
+	end
+	return tconcat(out)
+end
+local function randomBytes(len)
+	local out = {}
+	for i = 1, len do
+		out[i] = schar(math.random(0, 255))
+	end
+	return tconcat(out)
+end
+local function normalizeKey(key)
+	if #key == 32 then
+		return key
+	end
+	return sha256(key)
+end
+function encrypt(key, plaintext)
+	local k = normalizeKey(key)
+	local nonce = randomBytes(12)
+	local ct = chacha20(k, nonce, plaintext)
+	return b64encode(nonce .. ct)
+end
+function decrypt(key, packed)
+	local k = normalizeKey(key)
+	local raw = b64decode(packed)
+	local nonce = ssub(raw, 1, 12)
+	local ct = ssub(raw, 13)
+	return chacha20(k, nonce, ct)
 end
 
-local createUIGradient
-createUIGradient = function(parent, arg, arg2, rotation)
-	local uiGradient = Instance.new("UIGradient")
-	uiGradient.Color = ColorSequence.new(arg, arg2)
-	uiGradient.Rotation = rotation or 90
-	uiGradient.Parent = parent
-	return uiGradient
+local PLACE_ID = {}
+PLACE_ID.sea1 = function()
+	return workspace:GetAttribute("MAP") == "Sea1"
 end
-
-local fn3
-fn3 = function(arg, arg2)
-	Instance.new("UICorner", arg).CornerRadius = UDim.new(0, arg2 or 8)
+PLACE_ID.sea2 = function()
+	return workspace:GetAttribute("MAP") == "Sea2"
 end
-
-local createUIStroke
-createUIStroke = function(parent, color, thickness, transparency)
-	local uiStroke = Instance.new("UIStroke")
-	uiStroke.Color = color or Color3.fromRGB(255, 255, 255)
-	uiStroke.Thickness = thickness or 1
-	uiStroke.Transparency = transparency or 0.85
-	uiStroke.Parent = parent
-	return uiStroke
+PLACE_ID.sea3 = function()
+	return workspace:GetAttribute("MAP") == "Sea3"
 end
-
--- =========================================================================
--- HZAYDAY VIP - 3D PARALLAX GLASSMORPHISM UI INJECTION
--- =========================================================================
-local n = 720
-local n2 = 420
-local tbl3, textButton, textButton2, doServerHop
-
-local screenGui = Instance.new("ScreenGui")
-screenGui.Name = "hzayday_VIP_3D"
-screenGui.ResetOnSpawn = false
-screenGui.DisplayOrder = 999
-screenGui.IgnoreGuiInset = true
-screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Global
-screenGui.Parent = game.CoreGui
-
-local frame2 = Instance.new("Frame")
-frame2.Name = "MainFrame"
-frame2.Size = UDim2.new(0, n, 0, n2)
-frame2.Position = UDim2.new(0.5, 0, 0.5, 0)
-frame2.AnchorPoint = Vector2.new(0.5, 0.5)
-frame2.BackgroundColor3 = Color3.fromRGB(15, 15, 20)
-frame2.BackgroundTransparency = 0.15
-frame2.Active = true
-frame2.Draggable = true
-frame2.Parent = screenGui
-fn3(frame2, 15)
-
-local uiStroke = createUIStroke(frame2, Color3.fromRGB(255, 150, 200), 2, 0.2)
-local uiGradient = createUIGradient(uiStroke, Color3.fromRGB(80, 180, 255), Color3.fromRGB(255, 150, 200), 45)
 
 task.spawn(function()
-    local tweenInfo = TweenInfo.new(3, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1)
-    while true do
-        local t = TweenService:Create(uiGradient, tweenInfo, {Rotation = 405})
-        t:Play()
-        t.Completed:Wait()
-        uiGradient.Rotation = 45
-    end
-end)
-
-local title = Instance.new("TextLabel", frame2)
-title.Size = UDim2.new(1, -40, 0, 40)
-title.Position = UDim2.new(0, 20, 0, 10)
-title.BackgroundTransparency = 1
-title.Text = "hzayday VIP - 3D Parallax"
-title.Font = Enum.Font.GothamBlack
-title.TextSize = 24
-title.TextColor3 = Color3.fromRGB(255, 255, 255)
-title.TextXAlignment = Enum.TextXAlignment.Left
-createUIGradient(title, Color3.fromRGB(255, 220, 100), Color3.fromRGB(255, 160, 40), 0)
-
-local localPlayer = game:GetService("Players").LocalPlayer
-local mouse = localPlayer:GetMouse()
-local maxTilt = 5
-RunService.RenderStepped:Connect(function()
-    if frame2.Visible then
-        local center = Vector2.new(frame2.AbsolutePosition.X + frame2.AbsoluteSize.X/2, frame2.AbsolutePosition.Y + frame2.AbsoluteSize.Y/2)
-        local mousePos = Vector2.new(mouse.X, mouse.Y)
-        local offset = (mousePos - center)
-        local rotX = math.clamp(offset.Y / frame2.AbsoluteSize.Y * maxTilt, -maxTilt, maxTilt)
-        local rotY = math.clamp(-offset.X / frame2.AbsoluteSize.X * maxTilt, -maxTilt, maxTilt)
-        TweenService:Create(frame2, TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-            Rotation = rotY / 2
-        }):Play()
-    end
-end)
-
-tbl3 = {}
-local statsContainer = Instance.new("Frame", frame2)
-statsContainer.Size = UDim2.new(1, -40, 0, 70)
-statsContainer.Position = UDim2.new(0, 20, 0, 60)
-statsContainer.BackgroundTransparency = 1
-local uiList = Instance.new("UIListLayout", statsContainer)
-uiList.FillDirection = Enum.FillDirection.Horizontal
-uiList.Padding = UDim.new(0, 10)
-
-local function createStatBox(id, labelText, accentColor)
-    local box = Instance.new("Frame", statsContainer)
-    box.Size = UDim2.new(0, 128, 1, 0)
-    box.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
-    box.BackgroundTransparency = 0.5
-    fn3(box, 8)
-    createUIStroke(box, accentColor, 1, 0.5)
-    local lbl = Instance.new("TextLabel", box)
-    lbl.Size = UDim2.new(1, -10, 0, 20)
-    lbl.Position = UDim2.new(0, 5, 0, 5)
-    lbl.BackgroundTransparency = 1
-    lbl.Text = labelText
-    lbl.TextColor3 = Color3.fromRGB(150, 150, 150)
-    lbl.Font = Enum.Font.GothamBold
-    lbl.TextSize = 11
-    lbl.TextXAlignment = Enum.TextXAlignment.Left
-    local val = Instance.new("TextLabel", box)
-    val.Size = UDim2.new(1, -10, 0, 35)
-    val.Position = UDim2.new(0, 5, 0, 25)
-    val.BackgroundTransparency = 1
-    val.Text = id == "timer" and "00:00:00" or "0"
-    val.TextColor3 = Color3.fromRGB(255, 255, 255)
-    val.Font = Enum.Font.GothamBlack
-    val.TextSize = 18
-    val.TextXAlignment = Enum.TextXAlignment.Left
-    tbl3[id] = val
-end
-
-createStatBox("timer", "SESSION", Color3.fromRGB(255, 200, 60))
-createStatBox("kills", "KILLS", Color3.fromRGB(226, 100, 100))
-createStatBox("kph", "KILLS/HR", Color3.fromRGB(120, 220, 140))
-createStatBox("emotes", "EMOTES", Color3.fromRGB(220, 160, 60))
-createStatBox("total", "TOTAL", Color3.fromRGB(180, 120, 255))
-
-local webhookBox = Instance.new("TextBox", frame2)
-webhookBox.Size = UDim2.new(0, 550, 0, 35)
-webhookBox.Position = UDim2.new(0, 20, 0, 150)
-webhookBox.BackgroundColor3 = Color3.fromRGB(20, 20, 26)
-webhookBox.PlaceholderText = "Webhook URL..."
-webhookBox.Text = v.webhookUrl or ""
-webhookBox.TextColor3 = Color3.fromRGB(255,255,255)
-webhookBox.Font = Enum.Font.Gotham
-webhookBox.TextSize = 12
-webhookBox.TextXAlignment = Enum.TextXAlignment.Left
-fn3(webhookBox, 8)
-createUIStroke(webhookBox, Color3.fromRGB(80, 80, 90), 1, 0.5)
-webhookBox:GetPropertyChangedSignal("Text"):Connect(function()
-    v.webhookUrl = webhookBox.Text
-    fn() 
-end)
-
-textButton = Instance.new("TextButton", frame2) 
-textButton.Size = UDim2.new(0, 120, 0, 35)
-textButton.Position = UDim2.new(0, 580, 0, 150)
-textButton.BackgroundColor3 = Color3.fromRGB(30, 30, 40)
-textButton.Text = "Test Webhook"
-textButton.TextColor3 = Color3.fromRGB(255,255,255)
-textButton.Font = Enum.Font.GothamBold
-textButton.TextSize = 12
-fn3(textButton, 8)
-createUIStroke(textButton, Color3.fromRGB(80, 80, 90), 1, 0.5)
-
-local startBtn = Instance.new("TextButton", frame2)
-startBtn.Size = UDim2.new(1, -40, 0, 45)
-startBtn.Position = UDim2.new(0, 20, 0, 200)
-startBtn.BackgroundColor3 = Color3.fromRGB(50, 200, 120)
-startBtn.Text = "Start Farm"
-startBtn.Font = Enum.Font.GothamBlack
-startBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-startBtn.TextSize = 18
-fn3(startBtn, 8)
-
-startBtn.MouseButton1Click:Connect(function()
-    flag3 = not flag3
-    if flag3 then
-        startBtn.Text = "Stop Farm"
-        startBtn.BackgroundColor3 = Color3.fromRGB(220, 80, 80)
-    else
-        startBtn.Text = "Start Farm"
-        startBtn.BackgroundColor3 = Color3.fromRGB(50, 200, 120)
-    end
-end)
-if flag3 then
-    startBtn.Text = "Stop Farm"
-    startBtn.BackgroundColor3 = Color3.fromRGB(220, 80, 80)
-else
-    startBtn.Text = "Start Farm"
-    startBtn.BackgroundColor3 = Color3.fromRGB(50, 200, 120)
-end
-
-local ctrlContainer = Instance.new("Frame", frame2)
-ctrlContainer.Size = UDim2.new(1, -40, 0, 40)
-ctrlContainer.Position = UDim2.new(0, 20, 0, 260)
-ctrlContainer.BackgroundTransparency = 1
-local ctrlLayout = Instance.new("UIListLayout", ctrlContainer)
-ctrlLayout.FillDirection = Enum.FillDirection.Horizontal
-ctrlLayout.Padding = UDim.new(0, 10)
-
-textButton2 = Instance.new("TextButton", ctrlContainer)
-textButton2.Size = UDim2.new(0, 220, 1, 0)
-textButton2.BackgroundColor3 = Color3.fromRGB(30, 30, 40)
-textButton2.Text = "Hop Server"
-textButton2.TextColor3 = Color3.fromRGB(255,255,255)
-textButton2.Font = Enum.Font.GothamBold
-textButton2.TextSize = 14
-fn3(textButton2, 8)
-createUIStroke(textButton2, Color3.fromRGB(80, 80, 90), 1, 0.5)
-
-local autoHopBtn = Instance.new("TextButton", ctrlContainer)
-autoHopBtn.Size = UDim2.new(0, 220, 1, 0)
-autoHopBtn.BackgroundColor3 = Color3.fromRGB(50, 200, 120)
-autoHopBtn.Text = "Auto Hop: ON"
-autoHopBtn.TextColor3 = Color3.fromRGB(255,255,255)
-autoHopBtn.Font = Enum.Font.GothamBold
-autoHopBtn.TextSize = 14
-fn3(autoHopBtn, 8)
-
-doServerHop = getgenv().DoServerHop
-if doServerHop == nil then doServerHop = true end
-local function updateHopBtn()
-    if doServerHop then
-        autoHopBtn.Text = "Auto Hop: ON"
-        autoHopBtn.BackgroundColor3 = Color3.fromRGB(50, 200, 120)
-    else
-        autoHopBtn.Text = "Auto Hop: OFF"
-        autoHopBtn.BackgroundColor3 = Color3.fromRGB(220, 80, 80)
-    end
-end
-autoHopBtn.MouseButton1Click:Connect(function()
-    doServerHop = not doServerHop
-    updateHopBtn()
-end)
-updateHopBtn()
-
-local renderBtn = Instance.new("TextButton", ctrlContainer)
-renderBtn.Size = UDim2.new(0, 220, 1, 0)
-renderBtn.BackgroundColor3 = Color3.fromRGB(220, 80, 80)
-renderBtn.Text = "Render: OFF"
-renderBtn.TextColor3 = Color3.fromRGB(255,255,255)
-renderBtn.Font = Enum.Font.GothamBold
-renderBtn.TextSize = 14
-fn3(renderBtn, 8)
-
-local renderEnabled = getgenv().renderEnabled ~= nil and getgenv().renderEnabled or false
-local function updateRenderBtn()
-    if renderEnabled then
-        renderBtn.Text = "Render: ON"
-        renderBtn.BackgroundColor3 = Color3.fromRGB(50, 200, 120)
-        pcall(function() RunService:Set3dRenderingEnabled(true) end)
-    else
-        renderBtn.Text = "Render: OFF"
-        renderBtn.BackgroundColor3 = Color3.fromRGB(220, 80, 80)
-        pcall(function() RunService:Set3dRenderingEnabled(false) end)
-    end
-end
-renderBtn.MouseButton1Click:Connect(function()
-    renderEnabled = not renderEnabled
-    getgenv().renderEnabled = renderEnabled
-    updateRenderBtn()
-end)
-updateRenderBtn()
-
-do
-    local uiScale = Instance.new("UIScale")
-    uiScale.Parent = frame2
-    local n3 = 0.62
-    local function fn5()
-        local currentCamera = workspace.CurrentCamera
-        if not currentCamera then return end
-        local viewportSize = currentCamera.ViewportSize
-        uiScale.Scale = math.min(viewportSize.X * n3 / n, viewportSize.Y * n3 / n2, 1)
-    end
-    fn5()
-    workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
-        fn5()
-        if workspace.CurrentCamera then
-            workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fn5)
-        end
-    end)
-    if workspace.CurrentCamera then
-        workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fn5)
-    end
-end
--- =========================================================================
-
-local function fn5()
-	local CoreGui = game:GetService("CoreGui")
-	local StarterGui = game:GetService("StarterGui")
-
-	for _, v2 in ipairs({ "CaptureManager", "CaptureOverlay", "PlayerList" }) do
-		pcall(function()
-			local v3 = CoreGui:FindFirstChild(v2)
-
-			if v3 then
-				v3:Destroy()
-			end
-		end)
+	while true do
+		setfpscap(Config.FPS or 15)
+		task.wait(5)
 	end
+end)
 
-	pcall(function()
-		StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)
+game.CoreGui.RobloxPromptGui.promptOverlay.ChildAdded:Connect(function(v)
+	if v.Name == "ErrorPrompt" and v:FindFirstChild("MessageArea") and v.MessageArea:FindFirstChild("ErrorFrame") then
+		game:GetService("ReplicatedStorage").__ServerBrowser:InvokeServer("teleport", game.JobId)
+	end
+end)
+game.NetworkClient.ChildRemoved:Connect(function()
+	game:GetService("ReplicatedStorage").__ServerBrowser:InvokeServer("teleport", game.JobId)
+end)
+game.NetworkClient.ChildRemoved:Connect(function()
+	task.wait(5)
+	cloneref(game:GetService("TeleportService")):Teleport(game.PlaceId)
+end)
+
+game:GetService("TeleportService").TeleportInitFailed:Connect(function(player, result, err)
+	if result == Enum.TeleportResult.GameFull then
+		print("Full người hehehe")
+	else
+		game.ReplicatedStorage.__ServerBrowser:InvokeServer("teleport", game.JobId)
+	end
+end)
+
+if Config.FPSBOOST then
+	task.spawn(function()
+		loadstring(
+			game:HttpGet("https://raw.githubusercontent.com/vuh60670-sudo/Fpsboost/main/Lua.lua")
+		)()
+		loadstring([[
+			for i,v in next,workspace.Map:GetDescendants() do
+				if v:IsA('BasePart') and v.Transparency ~= 1 then
+					v.Transparency = 1
+				end
+			end
+		]])()
 	end)
 end
 
-task.spawn(function()
-	fn5()
+if not game.Players.LocalPlayer.Team then
+	repeat
+		if not game.Players.LocalPlayer.Team then
+			task.spawn(function()
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer("SetTeam", Config.Team or "Pirates")
+			end)
+		end
+		warn("selecting team")
+		task.wait(0.25)
+	until game.Players.LocalPlayer.Team
+	warn("got team now")
+	task.wait(1)
+end
 
+-- Variables
+
+local plr = game.Players.LocalPlayer
+local character = plr.Character or plr.CharacterAdded:Wait()
+local tps = cloneref(game:GetService("TeleportService"))
+local tweens = cloneref(game:GetService("TweenService"))
+local vim = Instance.new("VirtualInputManager")
+local cs = game:GetService("CollectionService")
+
+-- No fall
+
+pcall(function()
+	plr.PlayerGui.ChildAdded:Connect(function(child)
+		if child.Name == "SpinnerWindow" then
+			task.wait(0.1)
+			child:Destroy()
+		end
+	end)
+	workspace.ChildAdded:Connect(function(df)
+		task.wait(0.1)
+		if df:IsA('Tool') then
+			df:Destroy()
+		end
+	end)
+end)
+
+for _, v in next, getconnections(plr.Idled) do
+	if v.Disable then
+		v:Disable()
+	elseif v.Disconnect then
+		v:Disconnect()
+	end
+end
+
+task.spawn(function()
+	while true do
+		local hrp = character:FindFirstChild("HumanoidRootPart")
+		if hrp and not hrp:FindFirstChild("NoFall") and not hrp:FindFirstChild("NoFall") then
+			local bv = Instance.new("BodyVelocity")
+			bv.Name = "NoFall"
+			bv.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+			bv.Velocity = Vector3.new(0, 0, 0)
+			bv.P = 1000
+			bv.Parent = hrp
+		end
+		task.wait(0.5)
+	end
+end)
+
+game:GetService("RunService").Stepped:Connect(LPH_NO_VIRTUALIZE(function()
+	if character ~= nil then
+		for _, child in next, character:GetDescendants() do
+			if child:IsA("BasePart") and child.CanCollide == true then
+				child.CanCollide = false
+			end
+		end
+	end
+end))
+
+warn("start here")
+
+-- UI
+if not Config.UI then
+	SetStatus = function() end
+	SetText = function() end
+else
+	local TweenService = game:GetService("TweenService")
+	local Lighting = game:GetService("Lighting")
+	local blur = Instance.new("BlurEffect", Lighting)
+	blur.Size = 0
+	TweenService:Create(blur, TweenInfo.new(0.5), {
+		Size = 40,
+	}):Play()
+	task.delay(2, function()
+		if blur then
+			blur:Destroy()
+		end
+	end)
+	local screenGui = Instance.new("ScreenGui")
+	screenGui.Name = "hzayday gui "
+	screenGui.ResetOnSpawn = false
+	screenGui.IgnoreGuiInset = true
+	screenGui.Parent = gethui and gethui() or cloneref(game:GetService("CoreGui"))
+	local frame = Instance.new("Frame", screenGui)
+	frame.Size = UDim2.new(1, 0, 1, 0)
+	frame.BackgroundTransparency = 1
+	local bg = Instance.new("Frame", frame)
+	bg.Size = UDim2.new(1, 0, 1, 0)
+	bg.BackgroundColor3 = Color3.fromRGB(5, 5, 10)
+	bg.BackgroundTransparency = 1
+	TweenService:Create(bg, TweenInfo.new(0.5), {
+		BackgroundTransparency = 0.2,
+	}):Play()
+	local getTitleScale = function()
+		local s = workspace.CurrentCamera.ViewportSize
+		return math.clamp(math.min(s.X, s.Y) / 600, 0.3, 0.5)
+	end
+	local gradColor = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(180, 255, 224)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 200, 150))
+	})
+	local statusGradColor = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 220, 220)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 240, 200))
+	})
+	makeLabel = function(parent, pos, size)
+		local t = Instance.new("TextLabel", parent)
+		t.Font = Enum.Font.FredokaOne
+		t.TextColor3 = Color3.fromRGB(255, 255, 255)
+		t.TextStrokeColor3 = Color3.fromRGB(0, 100, 150)
+		t.TextStrokeTransparency = 0.3
+		t.TextTransparency = 1
+		t.BackgroundTransparency = 1
+		t.Position = pos
+		t.Size = size
+		t.TextScaled = true
+		local g = Instance.new("UIGradient", t)
+		g.Color = gradColor
+		g.Rotation = 90
+		return t
+	end
+	makeStatusLabel = function(parent, pos, size)
+		local t = Instance.new("TextLabel", parent)
+		t.Font = Enum.Font.FredokaOne
+		t.TextColor3 = Color3.fromRGB(230, 230, 250)
+		t.TextTransparency = 1
+		t.BackgroundTransparency = 1
+		t.Position = pos
+		t.Size = size
+		t.TextScaled = true
+		t.TextXAlignment = Enum.TextXAlignment.Center
+		t.TextYAlignment = Enum.TextYAlignment.Center
+		local g = Instance.new("UIGradient", t)
+		g.Color = statusGradColor
+		g.Rotation = 90
+		return t
+	end
+	local logo = Instance.new("ImageLabel", frame)
+	logo.Image = "rbxassetid://138691340576184"
+	logo.BackgroundTransparency = 1
+	logo.AnchorPoint = Vector2.new(0.5, 0.5)
+	logo.Position = UDim2.new(0.5, 0, 0.2, 0)
+	logo.Size = UDim2.new(getTitleScale(), 0.5, getTitleScale(), 0.5)
+	logo.ImageTransparency = 1
+	Instance.new("UIAspectRatioConstraint", logo).AspectRatio = 1
+	TweenService:Create(logo, TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		ImageTransparency = 0,
+	}):Play()
+	local titleText = makeLabel(frame, UDim2.new(0.5, 0, 0.48, 0), UDim2.new(0.48, 0, 0.08, 0))
+	titleText.Text = "hzayday"
+	titleText.AnchorPoint = Vector2.new(0.5, 0.5)
+	TweenService:Create(titleText, TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		TextTransparency = 0,
+	}):Play()
+	local statusText = makeStatusLabel(frame, UDim2.new(0.5, 0, 0.60, 0), UDim2.new(0.52, 0, 0.038, 0))
+	statusText.Text = "Loading..."
+	statusText.AnchorPoint = Vector2.new(0.5, 0.5)
+	statusText.TextTransparency = 1
+	_lblMainTask = statusText
+	task.spawn(function()
+		while true do
+			pcall(function()
+				statusText.Text = "Level : "
+					.. plr.Data.Level.Value
+					.. " | Beli : "
+					.. plr.Data.Beli.Value
+					.. " | Fragment : "
+					.. plr.Data.Fragments.Value
+			end)
+			task.wait(0.5)
+		end
+	end)
+	local subTaskText = makeStatusLabel(frame, UDim2.new(0.5, 0, 0.69, 0), UDim2.new(0.50, 0, 0.034, 0))
+	subTaskText.Text = ""
+	subTaskText.AnchorPoint = Vector2.new(0.5, 0.5)
+	subTaskText.TextTransparency = 1
+	_lblSubTask = subTaskText
+	local currencyLabel = Instance.new("TextLabel", frame)
+	currencyLabel.Font = Enum.Font.FredokaOne
+	currencyLabel.TextColor3 = Color3.fromRGB(220, 220, 240)
+	currencyLabel.TextTransparency = 0.1
+	currencyLabel.BackgroundTransparency = 1
+	currencyLabel.AnchorPoint = Vector2.new(0.5, 0.5)
+	currencyLabel.Position = UDim2.new(0.5, 0, 0.79, 0)
+	currencyLabel.Size = UDim2.new(0.78, 0, 0.034, 0)
+	currencyLabel.TextXAlignment = Enum.TextXAlignment.Center
+	currencyLabel.TextScaled = true
+	currencyLabel.RichText = true
+	currencyLabel.Text = ""
+	_lblCurrencies = currencyLabel
+	local meleeLabel = Instance.new("TextLabel", frame)
+	meleeLabel.Font = Enum.Font.FredokaOne
+	meleeLabel.TextColor3 = Color3.fromRGB(200, 180, 255)
+	meleeLabel.TextTransparency = 0.1
+	meleeLabel.BackgroundTransparency = 1
+	meleeLabel.AnchorPoint = Vector2.new(0.5, 0.5)
+	meleeLabel.Position = UDim2.new(0.5, 0, 0.88, 0)
+	meleeLabel.Size = UDim2.new(0.70, 0, 0.034, 0)
+	meleeLabel.TextXAlignment = Enum.TextXAlignment.Center
+	meleeLabel.TextScaled = true
+	meleeLabel.RichText = true
+	meleeLabel.Text = ""
+	_lblMelees = meleeLabel
+	SetStatus = function(newStatus)
+		-- if not newStatus or newStatus == "" then
+		-- 	statusText.Text = ""
+		-- 	return
+		-- end
+		-- if statusText.Text == newStatus then
+		-- 	return
+		-- end
+		-- statusText.Text = newStatus
+		-- if statusText.TextTransparency == 0 then
+		-- 	local fadeOut = TweenService:Create(statusText, TweenInfo.new(0.15), {
+		-- 		TextTransparency = 1
+		-- 	})
+		-- 	fadeOut:Play()
+		-- 	fadeOut.Completed:Wait()
+		-- end
+		-- TweenService:Create(statusText, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		-- 	TextTransparency = 0
+		-- }):Play()
+	end
+	task.wait(0.2)
+	TweenService:Create(statusText, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		TextTransparency = 0,
+	}):Play()
+	local discordText = Instance.new("TextLabel", frame)
+	discordText.Text = "https://discord.gg/3QY7eNQczU"
+	discordText.Font = Enum.Font.GothamMedium
+	discordText.TextColor3 = Color3.fromRGB(255, 200, 200)
+	discordText.TextTransparency = 0.4
+	discordText.TextSize = 14
+	discordText.BackgroundTransparency = 1
+	discordText.AnchorPoint = Vector2.new(0, 1)
+	discordText.Position = UDim2.new(0.02, 0, 0.98, 0)
+	discordText.Size = UDim2.new(0.3, 0, 0.05, 0)
+	discordText.TextXAlignment = Enum.TextXAlignment.Left
+	discordText.TextScaled = true
+	task.wait(0.8)
+	TweenService:Create(discordText, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		TextTransparency = 0,
+	}):Play()
+	function SetText(key, text)
+		local lbl
+		if key == "Task1" or key == "MainTextLabel" then
+			if SetStatus then
+				SetStatus(text)
+			end
+			lbl = _lblMainTask
+		elseif key == "Task2" or key == "LiveTime" then
+			lbl = _lblSubTask
+		elseif key == "Currencies" then
+			lbl = _lblCurrencies
+		elseif key == "Melees" then
+			lbl = _lblMelees
+		end
+		if not lbl then
+			return
+		end
+		if lbl.Text == text then
+			return
+		end
+		if key == "LiveTime" then
+			lbl.Text = text
+			lbl.TextTransparency = 0
+			return
+		end
+		local ts = game:GetService("TweenService")
+		local info = TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+		ts:Create(lbl, info, {
+			TextTransparency = 1,
+		}):Play()
+		task.wait(0.25)
+		lbl.Text = text
+		ts:Create(lbl, info, {
+			TextTransparency = 0,
+		}):Play()
+	end
+end
+
+-- Init
+
+pcall(function()
+	assert(getrawmetatable)
+	grm = getrawmetatable(game)
+	setreadonly(grm, false)
+	old = grm.__namecall
+	grm.__namecall = newcclosure(function(self, ...)
+		local args = {
+			...,
+		}
+		if tostring(args[1]) == "TeleportDetect" then
+			return
+		elseif tostring(args[1]) == "CHECKER_1" then
+			return
+		elseif tostring(args[1]) == "CHECKER" then
+			return
+		elseif tostring(args[1]) == "GUI_CHECK" then
+			return
+		elseif tostring(args[1]) == "OneMoreTime" then
+			return
+		elseif tostring(args[1]) == "checkingSPEED" then
+			return
+		elseif tostring(args[1]) == "BANREMOTE" then
+			return
+		elseif tostring(args[1]) == "PERMAIDBAN" then
+			return
+		elseif tostring(args[1]) == "KICKREMOTE" then
+			return
+		elseif tostring(args[1]) == "BR_KICKPC" then
+			return
+		elseif tostring(args[1]) == "BR_KICKMOBILE" then
+			return
+		end
+		return old(self, ...)
+	end)
+end)
+
+-- Functions
+
+local function equipTool(v)
+	character.Humanoid:EquipTool(plr.Backpack:FindFirstChild(v))
+end
+
+function equipWeapon(weapon_type)
+	if not weapon_type then
+		weapon_type = "Melee"
+	end
+	for _, v in next, plr.Backpack:GetChildren() do
+		if v.ToolTip == weapon_type then
+			if not character:FindFirstChild("HasBuso") then
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer("Buso")
+			end
+			character.Humanoid:EquipTool(v)
+			return
+		end
+	end
+end
+
+HasItem = function(name)
+	if not character then
+		return
+	end
+	return character:FindFirstChild(name) or plr.Backpack:FindFirstChild(name)
+end
+
+function checkItem(Name)
+	local data = IRS:GetItems(KEYS.QUANTITY)
+	for i, v in next, data do
+		local item = MATCH(v.ItemId)._ok
+		local c = item.Display.Category
+		if (c == "Sword" or c == "Gun" or c == "Accessory") and item.Index.StorageKey == Name then
+			return true
+		end
+	end
+	return false
+end
+
+local tw, conn
+function StopTween()
+	if tw then
+		tw:Cancel()
+		tw = nil
+	end
+	if conn then
+		conn:Disconnect()
+		conn = nil
+	end
+	local r = character and character:FindFirstChild("Root")
+	if r then
+		r:Destroy()
+	end
+end
+
+local lastTravel = 0
+function smartTween(t)
+	if PLACE_ID.sea3() then
+		if not checkItem("Valkyrie Helm") then
+			return
+		end
+	end
+	if typeof(t) == "CFrame" then
+		t = t.Position
+	end
+	while not character or not character.PrimaryPart or not character:FindFirstChild("Humanoid") do
+		task.wait()
+	end
+	local _is
+	if PLACE_ID.sea3() then
+		_is = {
+			Vector3.new(5700, 1015, -215),
+			Vector3.new(-12550, 340, -7500),
+			Vector3.new(-5000, 350, -3035),
+		}
+	elseif PLACE_ID.sea2() then
+		_is = {
+			Vector3.new(-390, 332, 673),
+			Vector3.new(2285, 15, 905),
+			Vector3.new(923, 126, 32852),
+			Vector3.new(-6509, 83, -133),
+		}
+	elseif PLACE_ID.sea1() then
+		if plr:GetAttribute("CurrentLocation") == "Underwater City" and plr:DistanceFromCharacter(t) >= 3000 then
+			game:GetService("ReplicatedStorage").Remotes.CommF_
+				:InvokeServer("requestEntrance", Vector3.new(3864, 6, -1926))
+			return
+		end
+		_is = {
+			Vector3.new(61163, 11, 1819),
+			Vector3.new(-4650, 872, -1775),
+			Vector3.new(-7900, 5578, -520),
+		}
+	else
+		return
+	end
+	local min = nil
+	local pos = 1
+	for i, v in next, _is do
+		if min == nil then
+			min = (t - v).Magnitude
+		else
+			if (t - v).Magnitude < min then
+				min = (t - v).Magnitude
+				pos = i
+			end
+		end
+	end
+	local dist = plr:DistanceFromCharacter(t)
+	if min < dist and dist >= 1500 and (tick() - lastTravel) >= 1 then
+		warn("Fast travel to ", tostring(_is[pos]), "dist :", dist)
+		game.ReplicatedStorage.Remotes.CommF_:InvokeServer("requestEntrance", _is[pos])
+		task.wait(0.5)
+	end
+end
+
+local tw, conn
+function StopTween()
+	if tw then
+		tw:Cancel()
+		tw = nil
+	end
+	if conn then
+		conn:Disconnect()
+		conn = nil
+	end
+	local r = character and character:FindFirstChild("Root")
+	if r then
+		r:Destroy()
+	end
+end
+function tween(v, speed, high)
+	if speed > 280 and speed < math.huge then
+		--speed = 280
+        speed = 250
+	end
+	while not character or not character.PrimaryPart or not character:FindFirstChild("Humanoid") do
+		task.wait()
+	end
+	if plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
+		character.Humanoid.Sit = false
+		smartTween(v)
+		local rootPart = plr.Character:FindFirstChild("HumanoidRootPart")
+		if typeof(v) == "Vector3" then
+			v = CFrame.new(v)
+		end
+		local pos = v.Position + Vector3.new(0, high or 0, 0)
+		local rot = rootPart.CFrame - rootPart.Position
+		v = CFrame.new(pos) * rot
+		local distance = (rootPart.Position - v.Position).Magnitude
+		local time = distance / speed
+		local tweeninfo = TweenInfo.new(time, Enum.EasingStyle.Linear, Enum.EasingDirection.Out)
+		tw = tweens:Create(rootPart, tweeninfo, {
+			CFrame = v,
+		})
+		tw:Play()
+		return tw
+	end
+end
+
+spawn(function()
 	while true do
 		pcall(function()
-			game:GetService("StarterGui"):SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)
-			local playerList = game:GetService("CoreGui"):FindFirstChild("PlayerList")
-
-			if playerList then
-				playerList:Destroy()
+			local char = game.Players.LocalPlayer.Character
+			if char and char.PrimaryPart and char:FindFirstChildOfClass("Humanoid") and char.Humanoid.Health > 0 then
+				game.ReplicatedStorage.Remotes.CommE:FireServer("Dodge", nil, 30, true, workspace:GetServerTimeNow())
 			end
 		end)
-
-		task.wait(0.3)
+		task.wait(1.5)
 	end
 end)
 
-fn5()
-
-if not getgenv().TimeFarmed then
-	getgenv().TimeFarmed = 0
-end
-
-local savedCarriedKills
-savedCarriedKills = getgenv().SavedCarriedKills or 0
-local savedEmotes
-savedEmotes = getgenv().SavedEmotes or 0
-local savedSessionStart
-savedSessionStart = getgenv().SavedSessionStart or os.time()
-local n3
-n3 = 0
-local n4
-n4 = 0
-local n5
-n5 = 0
-local n6
-n6 = 0
-local n7
-n7 = 0
-local flag4
-flag4 = false
-local cFrame
-cFrame = nil
-local v2
-v2 = nil
-local flag5
-flag5 = false
-local flag6
-flag6 = false
-local flag7
-flag7 = false
-local flag8, n8, TeleportService, Players, VirtualInputManager, localPlayer, currentCamera, fn6, fn7
-
-do
-	local flag9 = false
-	flag8 = false
-	n8 = 0
-	TeleportService = game:GetService("TeleportService")
-	Players = game:GetService("Players")
-	local UserInputService = game:GetService("UserInputService")
-	local ReplicatedStorage = game:GetService("ReplicatedStorage")
-	VirtualInputManager = game:GetService("VirtualInputManager")
-	localPlayer = Players.LocalPlayer
-	currentCamera = workspace.CurrentCamera
-	local leaderstats
-
-	if not localPlayer:FindFirstChild("leaderstats") or not localPlayer.leaderstats:FindFirstChild("Total Kills") then
-		leaderstats = localPlayer
+function TeleportSeabeast(c5)
+	local a = Vector3.new(0, c5:FindFirstChild("HumanoidRootPart").Position.Y, 0)
+	local ab = Vector3.new(0, workspace.Map["WaterBase-Plane"].Position.Y, 0)
+	if (a - ab).Magnitude <= 175 then
+		tween(c5.HumanoidRootPart.CFrame * CFrame.new(0, 300, 50), 280).Completed:Wait()
 	else
-		leaderstats = localPlayer.leaderstats
-	end
-
-	fn6 = function()
-		local name = localPlayer and localPlayer.Name or "Unknown"
-		local v3 = n3
-		local v4 = savedEmotes
-		local v5 = n6
-		local v6 = n4
-		local text = tbl3.timer and tbl3.timer.Text
-
-		local tbl4 = {
-			embeds = {
-				{
-					title = "hzayday vip Public Farm",
-					color = 0,
-					description = string.format([[**User:** ||%s||
-**Kills farmed:** %s
-**Emotes unlocked:** %s
-**Total kills:** %s
-**Kill / hr:** %s
-**Time farmed:** %s]], name, tostring(v3), tostring(v4), tostring(v5), tostring(v6), text),
-					timestamp = DateTime.now():ToIsoDate(),
-				},
-			},
-		}
-
-		local ok, result = pcall(function()
-			return request({
-				Url = v.webhookUrl,
-				Method = "POST",
-				Headers = { ["Content-Type"] = "application/json" },
-				Body = HttpService:JSONEncode(tbl4),
-			})
-		end)
-
-		if not ok then
-			warn("Webhook request failed: " .. tostring(result))
-		end
-
-		return ok, result
-	end
-
-	textButton.MouseButton1Click:Connect(fn6)
-	workspace.FallenPartsDestroyHeight = (0/0)
-
-	workspace:GetPropertyChangedSignal("FallenPartsDestroyHeight"):Connect(function()
-		local fallenPartsDestroyHeight = workspace.FallenPartsDestroyHeight
-
-		if fallenPartsDestroyHeight == fallenPartsDestroyHeight then
-			workspace.FallenPartsDestroyHeight = (0/0)
-		end
-	end)
-
-	local part = Instance.new("Part", workspace)
-	part.CFrame = CFrame.new(0, -10008, 0)
-	part.Anchored = true
-	part.Size = Vector3.new(2048, 10, 2048)
-	part.Transparency = 0.5
-	part.CanCollide = true
-	part.Name = game:GetService("HttpService"):GenerateGUID()
-	local health = 100
-	local connection = nil
-	local connection2 = nil
-
-	local function fn8(arg)
-		if not arg then
-			return
-		end
-		local humanoid = arg:FindFirstChildOfClass("Humanoid") or arg:WaitForChild("Humanoid", 3)
-		local humanoidRootPart = arg:FindFirstChild("HumanoidRootPart") or arg:WaitForChild("HumanoidRootPart", 3)
-		if not humanoid or not humanoidRootPart then
-			return
-		end
-		health = humanoid.Health
-
-		if connection then
-			connection:Disconnect()
-			connection = nil
-		end
-
-		if connection2 then
-			connection2:Disconnect()
-			connection2 = nil
-		end
-
-		connection2 = RunService.RenderStepped:Connect(function()
-			local humanoidRootPart2 = arg:FindFirstChild("HumanoidRootPart")
-
-			if humanoidRootPart2 then
-				health = humanoid.Health
-				part.CFrame = CFrame.new(humanoidRootPart2.Position.X, -10008, humanoidRootPart2.Position.Z)
-			end
-		end)
-
-		connection = humanoid.HealthChanged:Connect(function(health2)
-			local humanoidRootPart2 = arg:FindFirstChild("HumanoidRootPart")
-
-			if health2 <= 0 and humanoidRootPart2 and humanoidRootPart2.CFrame.Y <= 0 then
-				humanoid.Health = health
-			end
-		end)
-	end
-
-	fn8(localPlayer.Character)
-
-	localPlayer.CharacterAdded:Connect(function(character)
-		task.wait(0.1)
-		fn8(character)
-	end)
-
-	local tbl4 = {}
-	local obj = setmetatable({}, { __mode = "k" })
-
-	local function createFolder(parent)
-		if not parent then
-			return nil
-		end
-		local movingExclusion = parent:FindFirstChild("MovingExclusion")
-		if movingExclusion then
-			return movingExclusion
-		end
-		local folder = Instance.new("Folder")
-		folder.Name = "MovingExclusion"
-
-		pcall(function()
-			folder:SetAttribute("hzaydayOwned", true)
-		end)
-
-		folder.Parent = parent
-		obj[folder] = true
-		return folder
-	end
-
-	local function fn9(arg)
-		if not arg then
-			return
-		end
-		createFolder(arg)
-
-		local connection3 = arg.ChildRemoved:Connect(function(child)
-			if child.Name == "MovingExclusion" then
-				task.defer(createFolder, arg)
-			end
-		end)
-
-		table.insert(tbl4, connection3)
-	end
-
-	fn9(localPlayer.Character)
-
-	table.insert(tbl4, localPlayer.CharacterAdded:Connect(function(character)
-		task.wait(0.1)
-		fn9(character)
-	end))
-
-	local flag10 = false
-	local v3 = nil
-	local v4 = nil
-	local v5 = nil
-	local tbl5 = {}
-	local model = Instance.new("Model", workspace)
-	local humanoid = Instance.new("Humanoid", model)
-	local part2 = Instance.new("Part", model)
-	part2.Name = "HumanoidRootPart"
-	part2.CanCollide = false
-	part2.Transparency = 1
-	part2.Anchored = true
-	part2.Size = Vector3.new(2, 2, 1)
-	getgenv().InvisHumanoid = humanoid
-	getgenv().InvisPart30 = part2
-	local flag11 = false
-
-	local function fn10()
-		if not flag11 then
-			return
-		end
-		flag11 = false
-		getgenv().InvisActive = false
-		flag10 = false
-
-		if v3 then
-			pcall(function()
-				if v3.IsPlaying then
-					v3:Stop()
-				end
-			end)
-
-			v3 = nil
-		end
-
-		v4 = nil
-		local character = localPlayer.Character
-
-		if character then
-			local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
-
-			if humanoidRootPart and v5 then
-				pcall(function()
-					humanoidRootPart.CFrame = v5
-				end)
-			end
-
-			v5 = nil
-			local humanoid2 = character:FindFirstChildOfClass("Humanoid")
-
-			if humanoid2 then
-				pcall(function()
-					workspace.CurrentCamera.CameraSubject = humanoid2
-				end)
-			end
-
-			pcall(function()
-				character:SetAttribute("NoHeadLerp", false)
-			end)
-
-			for _, v6 in pairs(tbl5) do
-				pcall(function()
-					v6:Disconnect()
-				end)
-			end
-
-			tbl5 = {}
-
-			for _, descendant in pairs(character:GetDescendants()) do
-				if descendant:IsA("BasePart") and descendant.Name ~= "HumanoidRootPart" then
-					descendant.LocalTransparencyModifier = 0
-				end
-			end
-		end
-	end
-
-	local function fn11()
-		if v3 then
-			pcall(function()
-				if v3.IsPlaying then
-					v3:Stop()
-				end
-			end)
-
-			v3 = nil
-		end
-
-		v4 = nil
-		v5 = nil
-		flag10 = false
-	end
-
-	local function fn12(arg)
-		if not arg:IsA("BasePart") then
-			return
-		end
-
-		if arg.Name == "HumanoidRootPart" then
-			return
-		end
-
-		if arg.Transparency == 1 then
-			return
-		end
-
-		if arg.Name:lower():find("hitbox") then
-			return
-		end
-		arg.LocalTransparencyModifier = 0.5
-
-		local connection3 = arg:GetPropertyChangedSignal("LocalTransparencyModifier"):Connect(function()
-			if not flag11 then
-				return
-			end
-
-			if arg.LocalTransparencyModifier ~= 0.5 then
-				arg.LocalTransparencyModifier = 0.5
-			end
-		end)
-
-		table.insert(tbl5, connection3)
-	end
-
-	local function fn13(arg)
-		for _, descendant in pairs(arg:GetDescendants()) do
-			fn12(descendant)
-		end
-
-		local connection3 = arg.DescendantAdded:Connect(function(descendant)
-			if flag11 then
-				fn12(descendant)
-			end
-		end)
-
-		table.insert(tbl5, connection3)
-	end
-
-	local function fn14()
-		if flag11 then
-			fn10()
-			return
-		end
-		local character = localPlayer.Character
-		if not character then
-			return
-		end
-		local humanoid2 = character:FindFirstChildOfClass("Humanoid")
-		local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
-		if not humanoid2 or not humanoidRootPart then
-			return
-		end
-		flag11 = true
-		getgenv().InvisActive = true
-		flag10 = false
-		local character2 = localPlayer.Character
-
-		if character2 then
-			fn13(character2)
-		end
-	end
-
-	RunService.Heartbeat:Connect(function()
-		if not flag3 then
-			return
-		end
-
-		if flag6 or flag8 then
-			getgenv().desync = nil
-		end
-
-		local flag12 = getgenv().desync ~= nil
-		if not flag11 and not flag12 then
-			return
-		end
-
-		if flag10 then
-			return
-		end
-		flag10 = true
-		local character = localPlayer.Character
-		local humanoid2 = character and character:FindFirstChildOfClass("Humanoid")
-		local humanoidRootPart = character and character:FindFirstChild("HumanoidRootPart")
-		if not character or not humanoid2 or not humanoidRootPart then
-			flag10 = false
-			return
-		end
-
-		if humanoid2.Health <= 0 then
-			if flag11 then
-				task.spawn(fn11)
-			end
-
-			flag10 = false
-			return
-		end
-
-		local cFrame2 = humanoidRootPart.CFrame
-		local velocity = humanoidRootPart.Velocity
-		v5 = cFrame2
-		local currentCamera2 = workspace.CurrentCamera
-		local flag13 = flag12 and not localPlayer.Character:FindFirstChild("AbsoluteImmortal")
-		local cFrame3 = nil
-
-		if flag13 then
-			cFrame3 = getgenv().desync.CFrame
-			cFrame3 = cFrame3 or nil
-		end
-
-		if cFrame3 then
-			local flag14
-
-			if currentCamera2 then
-				flag14 = not (flag11 and not flag12)
-			else
-				flag14 = currentCamera2
-			end
-
-			if flag14 then
-				character:SetAttribute("NoHeadLerp", true)
-				currentCamera2.CameraSubject = humanoid
-			end
-
-			if flag4 and cFrame then
-				part2.CFrame = cFrame
-			else
-				part2.CFrame = cFrame2
-			end
-
-			humanoidRootPart.CFrame = cFrame3
-		end
-
-		local v6 = nil
-
-		if flag11 then
-			if v4 ~= humanoid2 then
-				if v3 then
-					pcall(function()
-						if v3.IsPlaying then
-							v3:Stop()
-						end
-
-						v3:Destroy()
-					end)
-
-					v3 = nil
-				end
-
-				v4 = humanoid2
-			end
-
-			local animator = humanoid2:FindFirstChildOfClass("Animator")
-
-			if animator then
-				if not v3 or v3.Parent == nil then
-					local animation = Instance.new("Animation")
-					animation.AnimationId = "rbxassetid://71181015443030"
-					v3 = animator:LoadAnimation(animation)
-					v3.Priority = Enum.AnimationPriority.Action4
-					v3:Play()
-					v3:AdjustSpeed(0)
-					v3:AdjustWeight(2e9)
-				end
-
-				v6 = v3
-				v6.TimePosition = 13.45
-			end
-		end
-
-		RunService.RenderStepped:Wait()
-		humanoid.CameraOffset = humanoid2.CameraOffset
-
-		if v6 and v6.IsPlaying then
-			pcall(function()
-				v6:Stop()
-			end)
-		end
-
-		if cFrame3 then
-			if flag4 and cFrame then
-				humanoidRootPart.CFrame = cFrame
-			else
-				local flag14 = currentCamera2 and UserInputService.MouseBehavior == Enum.MouseBehavior.LockCenter and not flag12
-
-				if flag14 then
-					flag14 = not (flag11 and not flag12)
-				end
-
-				if flag14 then
-					local lookVector = currentCamera2.CFrame.LookVector
-					local vector = Vector3.new(lookVector.X, 0, lookVector.Z)
-
-					if vector.Magnitude > 0.001 then
-						humanoidRootPart.CFrame = CFrame.new(cFrame2.Position, cFrame2.Position + vector)
-					else
-						humanoidRootPart.CFrame = cFrame2
-					end
-				else
-					humanoidRootPart.CFrame = cFrame2
-				end
-			end
-		end
-
-		humanoidRootPart.Velocity = velocity
-		flag10 = false
-	end)
-
-	fn14()
-
-	task.spawn(function()
-		local function fn15(arg)
-			while true do
-				task.wait()
-				if not (localPlayer.Character == arg and arg:FindFirstChild("HumanoidRootPart") and arg:FindFirstChildOfClass("Humanoid")) then
-					continue
-				end
-				break
-			end
-
-			if localPlayer.Character ~= arg then
-				return
-			end
-			local humanoidRootPart = arg:FindFirstChild("HumanoidRootPart")
-
-			task.spawn(function()
-				while task.wait() and (not localPlayer.Character or localPlayer.Character == arg) do
-					if getgenv().desync and not arg:FindFirstChild("AbsoluteImmortal") then
-						local tbl6 = {}
-
-						local ok, result = pcall(function()
-							return ReplicatedStorage.Resources.NinjaUlt.Afterimage_Despawn:Clone()
-						end)
-
-						local ok2, result2 = pcall(function()
-							return ReplicatedStorage.Resources.VanishingKick.tpthing:Clone()
-						end)
-
-						if ok and result then
-							result.Parent = humanoidRootPart
-							tbl6[1] = result
-
-							for _, child in pairs(result:GetChildren()) do
-								if child:IsA("ParticleEmitter") then
-									child.Enabled = true
-									child.Rate = 100
-								end
-							end
-						end
-
-						if ok2 and result2 then
-							result2.Parent = humanoidRootPart
-							tbl6[2] = result2
-							result2.Enabled = true
-							result2.Rate = 100
-						end
-
-						while true do
-							if tbl6[1] and tbl6[1].Parent then
-								tbl6[1].CFrame = humanoidRootPart.CFrame
-							end
-
-							RunService.RenderStepped:Wait()
-							if not (not getgenv().desync or arg:FindFirstChild("AbsoluteImmortal")) then
-								continue
-							end
-							break
-						end
-
-						for _, v6 in pairs(tbl6) do
-							pcall(function()
-								v6:Destroy()
-							end)
-						end
-					end
-				end
-			end)
-
-			task.spawn(function()
-				for _, descendant in pairs(arg:GetDescendants()) do
-					if descendant:IsA("BasePart") and descendant ~= humanoidRootPart and descendant.Transparency ~= 1 and not descendant.Name:lower():find("hitbox") then
-						task.spawn(function()
-							while task.wait() and (not localPlayer.Character or localPlayer.Character == arg) do
-								if descendant and (flag11 or getgenv().desync and not arg:FindFirstChild("AbsoluteImmortal")) then
-									descendant.Transparency = 0.5
-
-									while true do
-										RunService.RenderStepped:Wait()
-										local flag12 = not flag11
-										local absoluteImmortal
-
-										if flag12 then
-											absoluteImmortal = not getgenv().desync or arg:FindFirstChild("AbsoluteImmortal")
-										else
-											absoluteImmortal = flag12
-										end
-
-										absoluteImmortal = absoluteImmortal or localPlayer.Character and localPlayer.Character ~= arg
-										if not absoluteImmortal then
-											continue
-										end
-										break
-									end
-
-									descendant.Transparency = 0
-								end
-							end
-						end)
-					end
-				end
-			end)
-		end
-
-		if localPlayer.Character then
-			task.spawn(fn15, localPlayer.Character)
-		end
-
-		localPlayer.CharacterAdded:Connect(function(character)
-			task.spawn(fn15, character)
-		end)
-	end)
-
-	local Lighting = game:GetService("Lighting")
-	local Workspace_ = game:GetService("Workspace")
-	local terrain = Workspace:FindFirstChildOfClass("Terrain")
-
-	local function fn15(arg, arg2)
-		pcall(function()
-			arg:Connect(arg2)
-		end)
-	end
-
-	local tbl6 = {
-		function()
-			local color = Color3.fromRGB(0, 85, 190)
-
-			local function fn16(arg)
-				if arg:IsA("Trail") then
-					arg.Color = ColorSequence.new(color)
-					arg.Texture = ""
-					arg.LightEmission = 0.8
-				elseif arg:IsA("ParticleEmitter") then
-					arg.Color = ColorSequence.new(color)
-					arg.LightEmission = 0.75
-				end
-			end
-
-			local function fn17(arg)
-				for _, descendant in ipairs(arg:GetDescendants()) do
-					if descendant:IsA("Trail") or descendant:IsA("ParticleEmitter") then
-						fn16(descendant)
-					end
-				end
-
-				fn15(arg.DescendantAdded, function(arg2)
-					if arg2:IsA("Trail") or arg2:IsA("ParticleEmitter") then
-						fn16(arg2)
-					end
-				end)
-			end
-
-			if localPlayer.Character then
-				fn17(localPlayer.Character)
-			end
-
-			fn15(localPlayer.CharacterAdded, fn17)
-		end,
-		function()
-			local tbl6 = {
-				Bk = 92959017845968,
-				Ft = 129304841254693,
-				Lf = 129249062260004,
-				Rt = 117319232583147,
-				Up = 121193772599100,
-				Dn = 115022734343595,
-			}
-
-			for _, child in ipairs(Lighting:GetChildren()) do
-				if child:IsA("Sky") then
-					child:Destroy()
-				end
-			end
-
-			local sky = Instance.new("Sky")
-
-			for k, v6 in pairs(tbl6) do
-				sky["Skybox" .. k] = "rbxassetid://" .. v6
-			end
-
-			sky.Parent = Lighting
-		end,
-		function()
-			Lighting.ClockTime = 12
-			Lighting.GlobalShadows = false
-			Lighting.Brightness = 0.8
-			Lighting.ExposureCompensation = -0.2
-			local v6 = Lighting
-			Lighting.FogStart = 9e9
-			v6.FogEnd = 9e9
-
-			for _, child in ipairs(Lighting:GetChildren()) do
-				if child:IsA("PostEffect") or child:IsA("SunRaysEffect") then
-					child.Enabled = false
-				end
-			end
-		end,
-		function()
-			fn15(Workspace_.DescendantAdded, function(arg)
-				if arg:IsA("Smoke") then
-					arg:Destroy()
-				elseif arg:IsA("ParticleEmitter") then
-					local model2 = arg:FindFirstAncestorOfClass("Model")
-
-					if not (model2 and model2:FindFirstChild("Class") and model2.Class.Value == "Hero Hunter") then
-						arg:Destroy()
-					end
-				end
-			end)
-		end,
-		function()
-			if not terrain then
-				return
-			end
-
-			for _, child in ipairs(terrain:GetChildren()) do
-				if child:IsA("Clouds") then
-					child.Enabled = false
-				end
-			end
-
-			fn15(terrain.ChildAdded, function(arg)
-				if arg:IsA("Clouds") then
-					arg.Enabled = false
-				end
-			end)
-		end,
-		function()
-			local function fn16()
-				local sky = Lighting:FindFirstChildOfClass("Sky")
-
-				if sky then
-					sky.SunAngularSize = 0
-					sky.SunTextureId = ""
-					sky.MoonAngularSize = 0
-					sky.MoonTextureId = ""
-				end
-			end
-
-			fn16()
-			local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere")
-
-			if atmosphere then
-				atmosphere.Density = 0
-				atmosphere.Haze = 0
-				atmosphere.Glare = 0
-			end
-
-			fn15(Lighting.ChildAdded, function(arg)
-				if arg:IsA("Sky") then
-					task.wait()
-					fn16()
-				elseif arg:IsA("Atmosphere") then
-					arg.Density = 0
-					arg.Haze = 0
-					arg.Glare = 0
-				end
-			end)
-		end,
-	}
-
-	task.spawn(function()
-		local tbl7 = { 1, 2, 3, 4, 5, 6 }
-
-		while #tbl7 > 0 do
-			local n9 = math.random(#tbl7)
-			pcall(tbl6[tbl7[n9]])
-			table.remove(tbl7, n9)
-		end
-	end)
-
-	local flag12 = false
-
-	local function fn16(arg)
-		if typeof(arg) == "Instance" then
-			if arg:IsA("Player") then
-				return arg.Character
-			end
-
-			if arg:IsA("Model") then
-				return arg
-			end
-		end
-
-		return nil
-	end
-
-	local function fn17(arg)
-		return arg and arg:FindFirstChild("HumanoidRootPart") or nil
-	end
-
-	local function fn18(arg)
-		return arg and arg:FindFirstChildOfClass("Humanoid") or nil
-	end
-
-	local function fn19()
-		local players = Players:GetPlayers()
-		local v6 = table.find(players, localPlayer)
-
-		if v6 then
-			table.remove(players, v6)
-		end
-
-		return players
-	end
-
-	local function fn20(arg, arg2)
-		if not arg then
-			return false
-		end
-
-		for _, v6 in pairs(arg:GetPlayingAnimationTracks()) do
-			if v6.Animation.AnimationId:match(arg2) then
-				return true
-			end
-		end
-
-		return false
-	end
-
-	fn7 = function()
-		local huge = math.huge
-		local v6 = nil
-
-		for _, player in ipairs(Players:GetPlayers()) do
-			if player ~= localPlayer then
-				if player ~= v2 then
-					local character = player.Character
-
-					if character then
-						if character:FindFirstChild("HumanoidRootPart") then
-							local humanoid2 = character:FindFirstChildOfClass("Humanoid")
-
-							if humanoid2 then
-								if humanoid2.Health then
-									local torso = character:FindFirstChild("Torso")
-
-									if not (not torso or torso.Transparency == 1) then
-										if not fn20(humanoid2, "15128849047") then
-											if not character:FindFirstChildWhichIsA("ForceField") then
-												if not (character:GetAttribute("Ulted") and (character:GetAttribute("Character") == "Batter" or character:GetAttribute("Character") == "Bald") or character:FindFirstChild("Counter")) then
-													local position = character.HumanoidRootPart.Position
-
-													if position.X >= -500 and position.X <= 800 and position.Z >= -600 and position.Z <= 700 then
-														local health2 = humanoid2.Health
-
-														if health2 > 0 and health2 < huge then
-															huge = health2
-															v6 = player
-														end
-													end
-												end
-											end
-										end
-									end
-								end
-							end
-						end
-					end
-				end
-			end
-		end
-
-		return v6
-	end
-
-	local function fn21(arg)
-		local humanoid2 = arg:WaitForChild("Humanoid")
-
-		arg.DescendantAdded:Connect(function(descendant)
-			if descendant.Name == "Ragdoll" or descendant.Name == "RagdollSim" then
-				if not flag12 and humanoid2.Health > 0 and not arg:FindFirstChild("ExtraHitbox") then
-					task.spawn(function()
-						while true do
-							flag12 = true
-							getgenv().desync = { CFrame = CFrame.new(9e9, 9e9, 9e9) }
-							task.wait()
-							if not (descendant.Parent ~= arg or humanoid2.Health <= 0) then
-								continue
-							end
-							break
-						end
-
-						flag12 = false
-						getgenv().desync = nil
-					end)
-				end
-			end
-		end)
-
-		task.spawn(function()
-			local playerGui = localPlayer:WaitForChild("PlayerGui")
-			if not playerGui then
-				return
-			end
-			local hotbar = playerGui:WaitForChild("Hotbar")
-			if not hotbar then
-				return
-			end
-			local backpack = hotbar:WaitForChild("Backpack")
-			if not backpack then
-				return
-			end
-			local hotbar2 = backpack:WaitForChild("Hotbar")
-			if not hotbar2 then
-				return
-			end
-			local n22 = hotbar2:WaitForChild("2")
-			if not n22 then
-				return
-			end
-			local base = n22:WaitForChild("Base")
-			if not base then
-				return
-			end
-
-			base.ChildAdded:Connect(function(child)
-				if child.Name == "Cooldown" and localPlayer.Character:GetAttribute("Ulted") then
-					task.spawn(function()
-						flag9 = true
-						task.wait(0.05)
-						flag9 = false
-					end)
-				end
-			end)
-		end)
-
-		local tbl7 = { ["18464351556"] = true, ["18464372850"] = true, ["136370737633649"] = true }
-
-		humanoid2.AnimationPlayed:Connect(function(arg2)
-			local animationId = arg2.Animation.AnimationId
-			if tbl7[animationId:match("%d+")] then
-				v2 = fn7()
-				return
-			end
-
-			local function fn22(arg3)
-				if not arg3 or not arg3:IsA("Player") then
-					return false
-				end
-				local attribute = fn16(arg3)
-				attribute = attribute and attribute:GetAttribute("Character")
-				if type(attribute) ~= "string" then
-					return false
-				end
-				local str = attribute:lower()
-				return str == "hunter" or str == "blade" or str:find("zombie", 1, true) ~= nil
-			end
-
-			local function fn23(arg3)
-				local v6 = nil
-
-				return (RunService.Heartbeat:Connect(function()
-					if not arg3() then
-						v6:Disconnect()
-						return
-					end
-					local v7 = fn17(fn16(localPlayer))
-
-					if v7 then
-						v7.AssemblyLinearVelocity = Vector3.new()
-						v7.AssemblyAngularVelocity = Vector3.new()
-					end
-				end))
-			end
-
-			local connection3 = nil
-			local connection4 = nil
-			local v6 = nil
-			local v7 = nil
-			local flag13 = false
-
-			local function fn24()
-				if connection3 then
-					connection3:Disconnect()
-					connection3 = nil
-				end
-
-				if connection4 then
-					connection4:Disconnect()
-					connection4 = nil
-				end
-
-				if sethiddenproperty then
-					if v6 and v6.Parent then
-						pcall(function()
-							sethiddenproperty(v6, "PhysicsRepRootPart", nil)
-						end)
-					end
-
-					if v7 and v7.Parent then
-						pcall(function()
-							sethiddenproperty(v7, "PhysicsRepRootPart", nil)
-						end)
-					end
-				end
-
-				if v6 and v6.Parent then
-					v6.CFrame = CFrame.new(v6.Position)
-					v6.AssemblyLinearVelocity = Vector3.zero
-					v6.AssemblyAngularVelocity = Vector3.zero
-
-					pcall(function()
-						v6.Velocity = Vector3.zero
-					end)
-
-					pcall(function()
-						v6.RotVelocity = Vector3.zero
-					end)
-
-					local humanoid3 = v6.Parent:FindFirstChildOfClass("Humanoid")
-
-					if humanoid3 then
-						pcall(function()
-							humanoid3.AutoRotate = true
-						end)
-					end
-				end
-
-				v6 = nil
-				v7 = nil
-			end
-
-			local function fn25()
-				fn24()
-			end
-
-			local function fn26(arg3, arg4)
-				if flag13 then
-					return
-				end
-
-				if connection3 then
-					connection3:Disconnect()
-					connection3 = nil
-				end
-
-				if v6 and v6.Parent then
-					v6.AssemblyLinearVelocity = Vector3.zero
-					v6.AssemblyAngularVelocity = Vector3.zero
-
-					pcall(function()
-						v6.Velocity = Vector3.zero
-					end)
-
-					pcall(function()
-						v6.RotVelocity = Vector3.zero
-					end)
-				end
-
-				if not arg3 or not arg4 then
-					return
-				end
-				v6 = arg3
-				v7 = arg4
-
-				if connection4 then
-					connection4:Disconnect()
-					connection4 = nil
-				end
-
-				local humanoid3 = arg3.Parent and arg3.Parent:FindFirstChildOfClass("Humanoid")
-
-				if humanoid3 then
-					connection4 = RunService.RenderStepped:Connect(function()
-						if humanoid3 and humanoid3.Parent then
-							pcall(function()
-								humanoid3.AutoRotate = false
-							end)
-						end
-					end)
-				end
-
-				arg3.CFrame = CFrame.new(0, 0, 5)
-				arg3.AssemblyLinearVelocity = Vector3.zero
-				arg3.AssemblyAngularVelocity = Vector3.zero
-
-				if sethiddenproperty then
-					pcall(function()
-						sethiddenproperty(arg3, "PhysicsRepRootPart", arg3)
-					end)
-
-					pcall(function()
-						sethiddenproperty(arg3, "PhysicsRepRootPart", arg4)
-					end)
-				end
-
-				local v8 = nil
-
-				connection3 = RunService.Heartbeat:Connect(function()
-					if not arg3 or not arg3.Parent or not arg4 or not arg4.Parent then
-						v8:Disconnect()
-
-						if connection3 == v8 then
-							connection3 = nil
-						end
-
-						if sethiddenproperty then
-							if arg3 and arg3.Parent then
-								pcall(function()
-									sethiddenproperty(arg3, "PhysicsRepRootPart", nil)
-								end)
-							end
-
-							if arg4 and arg4.Parent then
-								pcall(function()
-									sethiddenproperty(arg4, "PhysicsRepRootPart", nil)
-								end)
-							end
-						end
-
-						if arg3 and arg3.Parent then
-							arg3.AssemblyLinearVelocity = Vector3.zero
-							arg3.AssemblyAngularVelocity = Vector3.zero
-
-							pcall(function()
-								arg3.Velocity = Vector3.zero
-							end)
-
-							pcall(function()
-								arg3.RotVelocity = Vector3.zero
-							end)
-						end
-
-						return
-					end
-
-					arg3.CFrame = CFrame.new(0, 0, 5)
-					arg3.AssemblyLinearVelocity = Vector3.zero
-					arg3.AssemblyAngularVelocity = Vector3.zero
-
-					if sethiddenproperty then
-						pcall(function()
-							sethiddenproperty(arg3, "PhysicsRepRootPart", arg4)
-						end)
-					end
-				end)
-			end
-
-			if animationId:match("18896229321") then
-				task.wait(0.01)
-				if not flag9 then
-					return
-				end
-				flag13 = false
-				getgenv().desync = nil
-				flag8 = true
-
-				task.spawn(function()
-					local v8 = fn16(localPlayer)
-					if not v8 then
-						return
-					end
-
-					if v8:GetAttribute("Character") ~= "Purple" then
-						return
-					end
-					local n9 = tick() + 3
-					local flag14 = true
-					local now = tick()
-					local n10 = 70
-					local n11 = 30
-
-					local function fn27(arg3)
-						return arg3:match("%d+")
-					end
-
-					local function fn28()
-						for _, v9 in ipairs(localPlayer.Character.Humanoid.Animator:GetPlayingAnimationTracks()) do
-							if fn27(v9.Animation.AnimationId) == "18896229321" then
-								return v9
-							end
-						end
-
-						return nil
-					end
-
-					local v9 = fn28()
-
-					while not v9 do
-						task.wait()
-						v9 = fn28()
-					end
-
-					task.spawn(function()
-						while true do
-							task.wait()
-							v9 = fn28()
-							local flag15 = not v9 or v9.TimePosition >= n10 / n11
-
-							if not flag15 then
-								local n12 = now + 2.2
-								flag15 = tick() >= n12
-							end
-
-							if not flag15 then
-								continue
-							end
-							break
-						end
-
-						flag13 = true
-						if not fn16(localPlayer) then
-							return
-						end
-
-						pcall(function()
-							localPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(150, 441, 32)
-						end)
-
-						pcall(function()
-							localPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(150, -10000, 32)
-						end)
-
-						task.wait(1.5)
-						flag8 = false
-					end)
-
-					fn23(function()
-						return flag14
-					end)
-
-					local tbl8 = {}
-					local v10 = nil
-					local now2 = tick()
-					local v11 = fn16(localPlayer)
-
-					if v11 and fn17(v11) then
-					end
-
-					local function fn29(arg3)
-						if not arg3 then
-							return nil
-						end
-
-						if arg3:IsA("Player") then
-							return fn16(arg3)
-						end
-						return nil
-					end
-
-					local function fn30(arg3)
-						return fn18(fn29(arg3))
-					end
-
-					local function fn31(arg3)
-						return fn17(fn29(arg3))
-					end
-
-					local function fn32(arg3)
-						if not arg3 then
-							return false
-						end
-
-						if arg3:FindFirstChild("ForceField") then
-							return true
-						end
-
-						if arg3:FindFirstChild("AbsoluteImmortal") then
-							return true
-						end
-
-						if arg3:FindFirstChild("BeingGrabbed") then
-							return true
-						end
-
-						if arg3:FindFirstChild("HunterCounter") then
-							return true
-						end
-
-						if arg3:FindFirstChild("AtomicCounter") then
-							return true
-						end
-
-						if arg3:FindFirstChild("forcefield") then
-							return true
-						end
-						return false
-					end
-
-					local function fn33(arg3)
-						local v12 = fn29(arg3)
-						local v13 = v12 and fn18(v12)
-						local v14 = v12 and fn17(v12)
-						if not v12 or not v13 or not v14 then
-							return true
-						end
-
-						if v13.Health <= 0 then
-							return true
-						end
-
-						if arg3:IsA("Player") then
-							if fn32(v12) then
-								return true
-							end
-
-							if v12:FindFirstChild("Counter") then
-								return true
-							end
-
-							if fn20(v13, "15128849047") then
-								return true
-							end
-
-							if v12:GetAttribute("Ulted") and v12:GetAttribute("Character") == "Batter" then
-								return true
-							end
-						end
-
-						local position = v12.HumanoidRootPart.Position
-						if not (position.X >= -500 and position.X <= 800 and position.Z >= -600 and position.Z <= 700) then
-							return true
-						end
-						return false
-					end
-
-					local function fn34(arg3)
-						local v12 = fn30(arg3)
-						local v13
-
-						if v12 then
-							v13 = fn20(v12, "18896222853") or fn20(v12, "137434257516014")
-						else
-							v13 = v12
-						end
-
-						return v13
-					end
-
-					local function fn35(arg3)
-						if not arg3 or not arg3:IsA("Player") then
-							return false
-						end
-						local v12 = fn16(arg3)
-						local v13 = v12 and fn18(v12)
-						if not v12 or not v13 then
-							return false
-						end
-
-						if v13.Health <= 0 then
-							return false
-						end
-
-						if fn20(v13, "15128849047") then
-							return false
-						end
-						return fn32(v12)
-					end
-
-					local function fn36()
-						local weakestDummy = workspace.Live:FindFirstChild("Weakest Dummy")
-						if not weakestDummy then
-							return nil
-						end
-						local v12 = fn18(weakestDummy)
-						if not v12 or v12.Health <= 0 then
-							return nil
-						end
-						return weakestDummy
-					end
-
-					local function fn37(arg3)
-						local tbl9 = {}
-						local tbl10 = {}
-
-						for _, v12 in pairs(fn19()) do
-							if not (v12 == arg3 or tbl8[v12]) then
-								local v13 = fn31(v12)
-
-								if not fn33(v12) and not fn34(v12) and v13 then
-									if fn22(v12) then
-										table.insert(tbl9, v12)
-									else
-										table.insert(tbl10, v12)
-									end
-								end
-							end
-						end
-
-						if #tbl9 > 0 then
-							return tbl9[math.random(1, #tbl9)]
-						end
-
-						if #tbl10 > 0 then
-							return tbl10[math.random(1, #tbl10)]
-						end
-						local v12 = fn36()
-						if v12 and v12 ~= arg3 and not tbl8[v12] then
-							return v12
-						end
-						return nil
-					end
-
-					local function fn38()
-						local v12 = fn16(localPlayer)
-						local v13 = v12 and fn18(v12)
-
-						if v13 then
-							pcall(function()
-								v13.AutoRotate = true
-							end)
-						end
-					end
-
-					local function fn39()
-						for _, v12 in pairs(fn19()) do
-							if tbl8[v12] then
-								continue
-							end
-
-							if fn35(v12) then
-								return true
-							end
-						end
-
-						return false
-					end
-
-					local flag15 = false
-
-					local function fn40()
-						if flag15 then
-							return
-						end
-						flag15 = true
-						fn24()
-						fn38()
-
-						if _ffWatchConn then
-							pcall(function()
-								_ffWatchConn:Disconnect()
-							end)
-						end
-
-						if _dummyRespawnConn then
-							pcall(function()
-								_dummyRespawnConn:Disconnect()
-							end)
-						end
-
-						if _currentTargetAnimConn then
-							pcall(function()
-								_currentTargetAnimConn:Disconnect()
-							end)
-
-							_currentTargetAnimConn = nil
-						end
-
-						flag14 = false
-						fn25()
-					end
-
-					local connection5 = nil
-					local fn41 = nil
-
-					fn41 = function(arg3)
-						if connection5 then
-							pcall(function()
-								connection5:Disconnect()
-							end)
-
-							connection5 = nil
-						end
-
-						fn24()
-						v10 = arg3
-						now2 = tick()
-
-						if arg3 then
-							local v12 = fn16(localPlayer)
-							v12 = v12 and fn17(v12)
-							local v13 = fn31(arg3)
-
-							if v12 and v13 then
-								fn26(v12, v13)
-								local v14 = fn30(arg3)
-
-								if v14 then
-									local animator = v14:FindFirstChildOfClass("Animator")
-
-									connection5 = (animator and animator.AnimationPlayed or v14.AnimationPlayed):Connect(function(arg4)
-										local animationId2 = arg4.Animation.AnimationId
-
-										if animationId2:match("18896222853") or animationId2:match("137434257516014") then
-											if not flag14 then
-												return
-											end
-											local v15 = v10
-											if not v15 then
-												return
-											end
-											tbl8[v15] = true
-											fn24()
-											local v16 = fn37(v15)
-
-											if v16 then
-												fn41(v16)
-
-												if fn37(v16) == nil and not fn39() then
-													task.wait(0.1)
-													tbl8[v16] = true
-													_everybodyDone = true
-													fn40()
-												end
-											elseif fn39() then
-												fn24()
-												v10 = nil
-											else
-												_everybodyDone = true
-												fn40()
-											end
-										end
-									end)
-								end
-							end
-						end
-					end
-
-					workspace.Live.ChildAdded:Connect(function(child)
-						if child.Name == "Weakest Dummy" then
-							tbl8[child] = nil
-						end
-					end)
-
-					RunService.RenderStepped:Connect(function()
-						for _, v12 in pairs(fn19()) do
-							if tbl8[v12] then
-								local v13 = fn16(v12)
-								local v14 = v13 and fn18(v13)
-
-								if v13 and v14 and v14.Health > 0 and not fn32(v13) then
-									tbl8[v12] = nil
-
-									if not v10 then
-										fn41(v12)
-									end
-								end
-							end
-						end
-					end)
-
-					local v12 = fn37(nil)
-
-					if v12 then
-						fn41(v12)
-
-						if fn37(v12) == nil then
-							task.wait(0.1)
-							tbl8[v12] = true
-							fn40()
-							return
-						end
-					end
-
-					while true do
-						if arg2.IsPlaying and tick() < n9 then
-							if flag13 then
-								fn40()
-								break
-							else
-								RunService.Heartbeat:Wait()
-								local now3 = tick()
-								local flag16
-
-								if not v10 then
-									flag16 = true
-								elseif fn33(v10) then
-									if not fn35(v10) then
-										tbl8[v10] = true
-									end
-
-									flag16 = true
-								else
-									flag16 = false
-
-									if now3 - now2 >= 0.8 then
-										tbl8[v10] = true
-										flag16 = true
-									end
-								end
-
-								if flag16 then
-									local v13 = fn37(v10)
-
-									if not v13 then
-										if fn39() then
-											fn24()
-											v10 = nil
-											continue
-										else
-											fn40()
-											break
-										end
-									else
-										fn41(v13)
-
-										if fn37(v13) == nil and not fn39() then
-											task.wait(0.1)
-											tbl8[v13] = true
-											fn40()
-											break
-										else
-											continue
-										end
-									end
-								else
-									continue
-								end
-							end
-						end
-
-						break
-					end
-
-					fn40()
-				end)
-			end
-		end)
-	end
-
-	task.spawn(function()
-		local totalKills = leaderstats:WaitForChild("Total Kills")
-		local attribute = localPlayer:GetAttribute("LastEmoteSpin")
-		local value = totalKills.Value
-		n5 = totalKills.Value - savedCarriedKills
-
-		while true do
-			task.wait(0.25)
-			n6 = totalKills.Value
-			n3 = n6 - n5
-			n7 = n6 - value
-			local attribute2 = localPlayer:GetAttribute("LastEmoteSpin")
-
-			if attribute2 ~= attribute then
-				savedEmotes += 1
-				attribute = attribute2
-			end
-
-			n4 = math.floor(n3 / math.max(os.time() - savedSessionStart, 1) / 3600)
-			if tbl3.kills then tbl3.kills.Text = tostring(n3) end
-			if tbl3.kph then tbl3.kph.Text = tostring(n4) end
-			if tbl3.emotes then tbl3.emotes.Text = tostring(savedEmotes) end
-			if tbl3.total then tbl3.total.Text = tostring(n6) end
-		end
-	end)
-
-	task.spawn(function()
-		while true do
-			if flag3 then
-				local genv = getgenv()
-				genv.TimeFarmed = genv.TimeFarmed + 1
-			end
-
-			local timeFarmed = getgenv().TimeFarmed
-			if tbl3.timer then tbl3.timer.Text = string.format("%02d:%02d:%02d", math.floor(timeFarmed / 3600), math.floor(timeFarmed % 3600 / 60), timeFarmed % 60) end
-			task.wait(1)
-		end
-	end)
-
-	localPlayer.CharacterAdded:Connect(function(character)
-		task.wait(0.5)
-		fn21(character)
-
-		character:GetAttributeChangedSignal("Ulted"):Connect(function()
-			if localPlayer.Character:GetAttribute("Ulted") then
-				n8 += 1
-				print("[hzayday vip] Ulted detected, time ulted: " .. tostring(n8))
-			end
-		end)
-	end)
-
-	if localPlayer.Character then
-		fn21(localPlayer.Character)
-
-		localPlayer.Character:GetAttributeChangedSignal("Ulted"):Connect(function()
-			if localPlayer.Character:GetAttribute("Ulted") then
-				n8 += 1
-				print("[hzayday vip] Ulted detected, time ulted: " .. tostring(n8))
-			end
-		end)
+		tween(
+			CFrame.new(
+				c5.HumanoidRootPart.Position.X,
+				workspace.Map["WaterBase-Plane"].Position.Y + 200,
+				c5.HumanoidRootPart.Position.Z
+			),
+			280
+		).Completed:Wait()
 	end
 end
 
+function CheckPirateBoat()
+	local cl = {
+		"PirateBasic",
+		"PirateBrigade",
+	}
+	for r, v in next, workspace.Enemies:GetChildren() do
+		if table.find(cl, v.Name) and v:FindFirstChild("Health") and v.Health.Value > 0 then
+			return v
+		end
+	end
+end
+
+function checkseabeast()
+	if not workspace:FindFirstChild("SeaBeasts") then
+		return
+	end
+	for r, v in next, workspace.SeaBeasts:GetChildren() do
+		if v.Name == "SeaBeast1" then
+			if v.Health.Value >= 34500 then
+				return v
+			end
+		end
+	end
+	return false
+end
+
+function checkboat()
+	for r, v in next, workspace.Boats:GetChildren() do
+		if v:IsA("Model") then
+			if
+				v:FindFirstChild("Owner")
+				and tostring(v.Owner.Value) == plr.Name
+				and v.Humanoid.Value > 0
+				and v:FindFirstChild("Engine")
+			then
+				if plr:DistanceFromCharacter(v.Engine.CFrame.Position) <= 1750 then
+					return v
+				end
+			end
+		end
+	end
+	return false
+end
+
+function getElite()
+	local eliteNames = {
+		"Diablo",
+		"Deandre",
+		"Urban",
+		"Tyrant of the Skies",
+	}
+	for _, v in eliteNames do
+		local e = game.ReplicatedStorage:FindFirstChild(v) or workspace.Enemies:FindFirstChild(v)
+		if e and e:FindFirstChild("Humanoid") then
+			if e.Humanoid.Health > 0 then
+				return e
+			end
+		end
+	end
+	return false
+end
+
+local r, id
+for _, v in
+	{
+		game.ReplicatedStorage.Util,
+		game.ReplicatedStorage.Common,
+		game.ReplicatedStorage.Remotes,
+		game.ReplicatedStorage.Assets,
+		game.ReplicatedStorage.FX,
+	}
 do
-	local tbl4 = {
-		{
-			QueryV2 = true,
-			Page = 1,
-			Filters = {
-				Countries = { [v.country] = true },
-				Tags = {},
-				HideFull = true,
-				HideTagged = false,
-				FriendsOnly = false,
-				HidePassword = false,
-			},
-			limit = 60,
-			Category = "Server List",
-			Region = v.country,
-			Sort = { Keys = { { By = "kills", Dir = "low" } } },
-			Search = "",
-			notFull = false,
-		},
-	}
-
-	local function fn8()
-		local str = string.format([[getgenv().TimeFarmed=%d
-getgenv().SavedCarriedKills=%d
-getgenv().SavedEmotes=%d
-getgenv().SavedSessionStart=%d
-getgenv().renderEnabled=%s
-]], getgenv().TimeFarmed, n3, savedEmotes, savedSessionStart, tostring(getgenv().renderEnabled or false))
-
-		pcall(queue_on_teleport, str)
-	end
-
-	local function fn9(arg)
-		local tbl5 = {}
-
-		for _, server in ipairs(arg.servers) do
-			local players = server.players
-
-			if players and players >= 10 and players <= 13 and server.id ~= game.JobId then
-				table.insert(tbl5, server)
-			end
-		end
-
-		if #tbl5 == 0 then
-			return nil
-		end
-		return tbl5[math.random(1, #tbl5)]
-	end
-
-	local flag9 = false
-	local flag10 = false
-	local flag11 = false
-
-	doHopServer = function()
-		local flag12 = not flag11 and not flag10
-
-		if flag12 then
-			flag12 = not (doServerHop and flag3)
-		end
-
-		if flag12 then
-			return
-		end
-
-		if flag9 then
-			return
-		end
-		flag9 = true
-
-		while true do
-			task.wait()
-			if not (not flag6 and not flag8) then
-				continue
-			end
-			break
-		end
-
-		fn8()
-		local response = game:GetService("ReplicatedStorage"):WaitForChild("Ranked"):WaitForChild("GetServerBrowserData"):InvokeServer(unpack(tbl4))
-		task.wait(2)
-		flag = false
-
-		if flag11 then
-			localPlayer:Kick("[hzayday vip] Kicked by force-hop system.")
-		end
-
-		task.spawn(function()
-			while true do
-				print("[hzayday vip] Hopping ...")
-
-				if not flag11 then
-					response = game:GetService("ReplicatedStorage"):WaitForChild("Ranked"):WaitForChild("GetServerBrowserData"):InvokeServer(unpack(tbl4))
-				end
-
-				local v3 = fn9(response)
-
-				if v3 then
-					if stafforcehop then
-						pcall(function()
-							TeleportService:TeleportToPlaceInstance(game.PlaceId, v3.id, localPlayer)
-						end)
-					else
-						pcall(function()
-							game:GetService("ReplicatedStorage"):WaitForChild("Ranked"):WaitForChild("CustomServerHandler"):InvokeServer({
-								Action = "JoinServer",
-								JobId = v3.id,
-								ServerCode = v3.serverCode or "",
-								JoinCode = v3.joinCode or "",
-								Password = nil,
-							})
-						end)
-					end
-				end
-
-				task.wait(3)
-			end
-		end)
-	end
-
-	textButton2.MouseButton1Click:Connect(function()
-		print("[hzayday vip] Hop server manually...")
-		flag10 = true
-		doHopServer()
-	end)
-
-	local tbl5 = {
-		422755031,
-		198131804,
-		681405668,
-		3414432341,
-		339633571,
-		430966809,
-		2039323684,
-		117723419,
-		1015595932,
-		263944298,
-		112905203,
-		2284964418,
-		1266437961,
-		3120648134,
-		1148139861,
-		1633233654,
-		3350014406,
-		971193650,
-		661273560,
-		66105529,
-		77342385,
-		167343092,
-		2055306963,
-		141984224,
-		438917845,
-		1391134999,
-		1796550069,
-		255671730,
-		3162123826,
-		1059541187,
-		1259898795,
-		31070091,
-		1041867508,
-		994994173,
-		1446694201,
-		77525605,
-		1001242712,
-		2533866869,
-		4983064295,
-	}
-
-	local function fn10(arg)
-		if arg == localPlayer then
-			return
-		end
-
-		local ok, result = pcall(function()
-			return arg:IsInGroup(12013007)
-		end)
-
-		if ok and result then
-			local ok2, result2 = pcall(function()
-				return arg:GetRoleInGroup(12013007)
-			end)
-
-			local v3 = ok2 and result2
-			local flag12 = false
-
-			if v3 then
-				local str = result2:lower()
-				flag12 = str:find("moderator") or str:find("developer") or str:find("contributor") or str:find("tester") or str:find("owner") or str:find("anomaly player")
-			end
-
-			if flag12 then
-				flag3 = false
-				flag11 = true
-				doHopServer()
-				return
-			end
-		end
-
-		for _, v3 in ipairs(tbl5) do
-			if arg.UserId == v3 then
-				flag3 = false
-				flag11 = true
-				doHopServer()
-				return
-			end
-		end
-
-		local tbl6 = {}
-
-		for _, v3 in ipairs(tbl5) do
-			local ok2, result2 = pcall(function()
-				return arg:IsFriendsWith(v3)
-			end)
-
-			if ok2 and result2 then
-				local ok3, result3 = pcall(function()
-					return Players:GetNameFromUserIdAsync(v3)
-				end)
-
-				if ok3 then
-					local displayName = result3
-
-					pcall(function()
-						local userInfosByUserIdsAsync = game:GetService("UserService"):GetUserInfosByUserIdsAsync({ v3 })
-
-						if userInfosByUserIdsAsync and userInfosByUserIdsAsync[1] then
-							displayName = userInfosByUserIdsAsync[1].DisplayName
-						end
-					end)
-
-					tbl6[#tbl6 + 1] = displayName .. "(@" .. result3 .. ")"
-				end
-			end
-		end
-
-		if #tbl6 > 0 then
-			flag3 = false
-			flag11 = true
-			doHopServer()
-			return
-		end
-
-		local leaderstats = arg:FindFirstChild("leaderstats")
-		local totalKills
-
-		if leaderstats then
-			totalKills = leaderstats:FindFirstChild("Total Kills")
-		else
-			totalKills = arg:FindFirstChild("Total Kills")
-		end
-
-		if totalKills and totalKills.Value >= 30000 then
-			doHopServer()
-			return true
-		end
-
-		if not totalKills then
-			local connection = nil
-
-			connection = arg.ChildAdded:Connect(function(child)
-				if child.Name == "leaderstats" then
-					connection:Disconnect()
-					local connection2 = nil
-
-					connection2 = child.ChildAdded:Connect(function(child2)
-						if child2.Name == "Total Kills" then
-							connection2:Disconnect()
-							if child2.Value >= 30000 then
-								doHopServer()
-								return
-							end
-							local connection3 = nil
-
-							connection3 = child2:GetPropertyChangedSignal("Value"):Connect(function()
-								if child2.Value >= 30000 then
-									connection3:Disconnect()
-									doHopServer()
-								end
-							end)
-						end
-					end)
-				end
-			end)
-
-			return
-		end
-
-		local connection = nil
-
-		connection = totalKills:GetPropertyChangedSignal("Value"):Connect(function()
-			if totalKills.Value >= 30000 then
-				connection:Disconnect()
-				doHopServer()
-			end
-		end)
-	end
-
-	Players.PlayerAdded:Connect(function(player)
-		task.spawn(pcall, fn10, player)
-	end)
-
-	for _, player in pairs(Players:GetPlayers()) do
-		if player ~= localPlayer then
-			task.spawn(pcall, fn10, player)
+	for _, n in next, v:GetChildren() do
+		if n:IsA("RemoteEvent") and n:GetAttribute("Id") then
+			r, id = n, n:GetAttribute("Id")
 		end
 	end
-
-	local Players2 = game:GetService("Players")
-
-	local function fn13()
-		local players = Players2:GetPlayers()
-		local tbl6 = {}
-
-		for _, player in ipairs(players) do
-			local function fn14(arg)
-				local match = arg:match("^([^_]+)_")
-				return match and match:lower() or nil
-			end
-
-			local v3 = fn14(player.Name)
-			local v4 = fn14(player.DisplayName)
-
-			local function fn15(arg, arg2)
-				if not arg then
-					return
-				end
-
-				if not tbl6[arg] then
-					tbl6[arg] = {}
-				end
-
-				table.insert(tbl6[arg], { player = player, source = arg2, original = arg2 == "username" and player.Name or player.DisplayName })
-			end
-
-			fn15(v3, "username")
-			fn15(v4, "displayname")
+	v.ChildAdded:Connect(function(n)
+		if n:IsA("RemoteEvent") and n:GetAttribute("Id") then
+			r, id = n, n:GetAttribute("Id")
 		end
-
-		local tbl7 = {}
-
-		for k, v3 in pairs(tbl6) do
-			local tbl8 = {}
-			local tbl9 = {}
-
-			for _, v4 in ipairs(v3) do
-				if not tbl8[v4.player.UserId] then
-					tbl8[v4.player.UserId] = true
-					table.insert(tbl9, v4)
-				end
-			end
-
-			if #tbl9 >= 2 then
-				tbl7[k] = tbl9
-			end
-		end
-
-		return tbl7
-	end
-
-	local function fn14(arg)
-		local flag13 = false
-
-		for k, v3 in pairs(arg) do
-			print("[ZKClanScan] Clan detected: [" .. k .. "] — " .. #v3 .. " members")
-
-			for _, v4 in ipairs(v3) do
-				print("  - " .. v4.player.Name .. " (" .. v4.player.DisplayName .. ") matched via " .. v4.source .. ": " .. v4.original)
-			end
-
-			flag13 = true
-		end
-
-		if not flag13 then
-			print("[ZKClanScan] No clans detected")
-		else
-			print("[ZKClanScan] Clans detected, hop server...")
-			flag10 = true
-			doHopServer()
-		end
-	end
-
-	task.spawn(function()
-		print("[ZKClanScan] Scanning server...")
-		local v3 = fn13()
-		fn14(v3)
-
-		Players2.PlayerAdded:Connect(function()
-			task.wait(1)
-			print("[ZKClanScan] New player joined, rescanning...")
-			local v4 = fn13()
-			fn14(v4)
-		end)
 	end)
 end
 
-deathCounterConns = {}
-deathCounterDebounce = {}
-hookedChars = {}
-
-do
-	local flag9 = false
-
-	local function fn8()
-		return 0
-	end
-
-	local function fn9(arg)
-		return arg:IsA("Accessory") and arg.Name == "Counter"
-	end
-
-	local flag10 = false
-	local connection = nil
-
-	local function fn10(cFrame2)
-		local character = localPlayer.Character
-		local humanoidRootPart = character and character:FindFirstChild("HumanoidRootPart")
-		if not (character and humanoidRootPart) then
-			return
-		end
-
-		task.spawn(function()
-			RunService.RenderStepped:Once(function()
-				humanoidRootPart.Velocity = Vector3.new()
-				RunService.Heartbeat:Wait()
-				humanoidRootPart.Velocity = Vector3.new()
-			end)
-
-			RunService.Heartbeat:Once(function()
-				humanoidRootPart.CFrame = cFrame2
-			end)
-		end)
-	end
-
-	local function fn11()
-		local character = localPlayer.Character
-		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-
-		if character and humanoid and workspace.CurrentCamera then
-			local cFrame2 = workspace.CurrentCamera.CFrame
-			workspace.CurrentCamera:Destroy()
-			local camera = Instance.new("Camera", workspace)
-			currentCamera = camera
-			camera.CameraType = Enum.CameraType.Custom
-			camera.CameraSubject = humanoid
-			camera.CFrame = cFrame2
-			localPlayer.CameraMode = Enum.CameraMode.Classic
-			local head = character:FindFirstChild("Head")
-
-			if head then
-				head.Anchored = false
+FastAttack = function()
+	local char = character
+	local parts = {}
+	for _, v in ipairs(workspace.Enemies:GetChildren()) do
+		local hrp = v:FindFirstChild("HumanoidRootPart")
+		local hum = v:FindFirstChild("Humanoid")
+		if v ~= char and hrp and hum and hum.Health > 0 and plr:DistanceFromCharacter(hrp.Position) <= 35 then
+			for _, _v in ipairs(v:GetChildren()) do
+				if _v:IsA("BasePart") and plr:DistanceFromCharacter(hrp.Position) <= 35 then
+					parts[#parts + 1] = { v, _v }
+				end
 			end
 		end
 	end
-
-	local function fn12(arg)
-		local ok, result = pcall(function()
-			return arg.DisplayName
-		end)
-
-		if not ok or not result or result == "" then
-			return arg.Name
-		end
-
-		for _, player in pairs(Players:GetPlayers()) do
-			if player ~= arg and player.DisplayName == result then
-				return arg.Name
-			end
-		end
-
-		return result
+	if #parts == 0 then
+		return
 	end
+	local tool = char:FindFirstChildOfClass("Tool")
+	if #parts > 0 and tool and (tool.ToolTip == "Melee" or tool.ToolTip == "Sword") then
+		game.ReplicatedStorage.Modules.Net["RE/RegisterAttack"]:FireServer()
+		local head = parts[1][1]:FindFirstChild("Head")
+		game.ReplicatedStorage.Modules.Net["RE/RegisterHit"]:FireServer(
+			head,
+			parts,
+			{},
+			tostring(plr.UserId):sub(2, 4) .. tostring(coroutine.running()):sub(11, 15)
+		)
+		cloneref(r):FireServer(
+			string.gsub("RE/RegisterHit", ".", function(c)
+				return string.char(bit32.bxor(string.byte(c), math.floor(workspace:GetServerTimeNow() / 10 % 10) + 1))
+			end),
+			bit32.bxor(id + 909090, game.ReplicatedStorage.Modules.Net.seed:InvokeServer() * 2),
+			head,
+			parts
+		)
+	end
+end
 
-	local function fn13(arg)
-		if connection then
-			connection:Disconnect()
-			connection = nil
-		end
-
-		if not arg then
-			return
-		end
-
-		connection = arg.AnimationPlayed:Connect(function(arg2)
-			if not arg2.Animation.AnimationId:match("11343250001") then
-				return
+function GetNearestChests()
+	local nearest, minDist = nil, 99999
+	for _, v in pairs(workspace:GetDescendants()) do
+		if v.Name == "Chest1" or v.Name == "Chest2" or v.Name == "Chest3" then
+			if v:IsA("Part") and v.CanTouch then
+				local dist = plr:DistanceFromCharacter(v:GetPivot().Position)
+				if dist < minDist then
+					minDist = dist
+					nearest = v
+				end
 			end
-			flag9 = true
+		end
+	end
+	return nearest
+end
 
-			task.spawn(function()
-				task.wait(0.2)
-				local v3 = fn8()
-				local flag11 = v3 <= 0
+function IfTableHaveIndex(k)
+	for W in k do
+		return true
+	end
+end
+LastServersDataPulled = 0
+CachedServers = {}
+function GetServers()
+	if LastServersDataPulled then
+		if os.time() - LastServersDataPulled < 60 then
+			return CachedServers
+		end
+	end
+	for i = 1, 100, 1 do
+		local W = game.ReplicatedStorage.__ServerBrowser:InvokeServer(i)
+		if IfTableHaveIndex(W) then
+			LastServersDataPulled = os.time()
+			CachedServers = W
+			return W
+		end
+	end
+end
 
-				if v3 <= 0 then
-					pcall(function()
-						arg2:Stop()
-					end)
-				end
+function hopLowServer()
+	for i, v in next, GetServers() do
+		if v.Count <= 5 then
+			return game.ReplicatedStorage.__ServerBrowser:InvokeServer("teleport", i)
+		end
+	end
+end
 
-				task.spawn(flag11)
-				local character = localPlayer.Character
-				character:WaitForChild("AbsoluteImmortal", 1)
-				local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
-				local cFrame2 = humanoidRootPart.CFrame
-				local v4 = nil
-
-				for _, player in pairs(Players:GetPlayers()) do
-					if player ~= localPlayer then
-						local character2 = player.Character
-						local humanoidRootPart2 = character2 and character2:FindFirstChild("HumanoidRootPart")
-						local humanoid = character2 and character2:FindFirstChildOfClass("Humanoid")
-
-						if character2 and humanoidRootPart2 and humanoid then
-							for _, v5 in pairs(humanoid:GetPlayingAnimationTracks()) do
-								if v5.Animation.AnimationId:match("11343318134") and (humanoidRootPart.Position - humanoidRootPart2.Position).Magnitude <= 15 then
-									v4 = player
-								end
-							end
-						end
-					end
-				end
-
-				local character2
-
-				if v4 then
-					character2 = v4.Character
-					character2 = character2 and character2:FindFirstChildOfClass("Humanoid")
-					fn12(v4)
-				else
-					local model = Instance.new("Model")
-					local humanoid = Instance.new("Humanoid", model)
-					humanoid.Health = 100
-					character2 = humanoid
-
-					task.delay(v3 + 2, function()
-						humanoid.Health = 0
-					end)
-				end
-
-				if v3 > 0 then
-					task.wait(v3)
-					character = localPlayer.Character
-					local humanoidRootPart2 = character and character:FindFirstChild("HumanoidRootPart")
-					if not (character and humanoidRootPart2) then
-						return
-					end
-				end
-
-				local cameraSubject = workspace.CurrentCamera and workspace.CurrentCamera.CameraSubject
-
-				if workspace.CurrentCamera then
-					workspace.CurrentCamera.CameraSubject = nil
-				end
-
-				local humanoid = character:FindFirstChildOfClass("Humanoid")
-				local n9 = CFrame.new(0, -10000, 0) * CFrame.Angles(1.5707963267948966, 0, 0)
-				local now = tick()
-
-				while true do
-					fn10(n9)
-
-					if v3 > 0 and not flag11 then
-						pcall(function()
-							arg2:Stop()
-						end)
-
-						flag11 = true
-					end
-
-					RunService.RenderStepped:Wait()
-					if not (character2 and character2.Health <= 0 or humanoid and humanoid.Health <= 0 or tick() >= now + 10) then
-						continue
-					end
+function hopapifruit()
+	local cachedJobs = {}
+	local okCache, cacheData = pcall(function()
+		return game.HttpService:JSONDecode(readfile("cacduma.json"))
+	end)
+	if okCache and cacheData then
+		cachedJobs = cacheData
+	end
+	local thua = game.HttpService:JSONDecode(game:HttpGet("http://fi11.bot-hosting.net:20758/api/name=fruitspawn"))
+	if thua and thua["success"] and thua["data"] then
+		for _, v in pairs(thua["data"]) do
+			local jobid = v["jobid"]
+			if jobid and jobid ~= game.JobId and v.player >= 8 and v["placeid"] == tonumber(game.PlaceId) then
+				local lastVisit = cachedJobs[jobid]
+				if not lastVisit or (math.floor(tick()) - lastVisit) > 3600 then
+					game:GetService("ReplicatedStorage"):WaitForChild("__ServerBrowser"):InvokeServer("teleport", jobid)
 					break
 				end
-
-				if workspace.CurrentCamera then
-					workspace.CurrentCamera.CameraSubject = cameraSubject
-				end
-
-				fn10(cFrame2)
-				task.wait(1)
-				local character3 = localPlayer.Character
-
-				if character3 then
-					local freeze = character3:FindFirstChild("Freeze")
-					local noRotate = character3:FindFirstChild("NoRotate")
-
-					if freeze then
-						freeze:Destroy()
-					end
-
-					if noRotate then
-						noRotate:Destroy()
-					end
-				end
-
-				task.spawn(fn11)
-				flag9 = false
-			end)
-		end)
+			end
+		end
 	end
+end
 
-	local function fn14(arg)
-		if not arg then
+function checksafezone(p)
+	if not character then
+		return
+	end
+	if not character:FindFirstChild("Humanoid") then
+		return
+	end
+	if character.Humanoid.Health > 0 then
+		for i, v in pairs(game:GetService("Workspace")["_WorldOrigin"].SafeZones:GetChildren()) do
+			if v:IsA("Part") then
+				if
+					p
+					and p:FindFirstChild("PrimaryPart")
+					and (v.Position - p.PrimaryPart.Position).magnitude <= 200
+					and p.Humanoid.Health / p.Humanoid.MaxHealth >= 90 / 100
+				then
+					return true
+				end
+			end
+		end
+	end
+	return false
+end
+
+BlacklistedPlayers = {
+	plr.Name,
+}
+function GetSkyRacePlayer()
+	for _, Player in game.Players:GetPlayers() do
+		if Player and Player.Character then
+			local Humanoid = Player.Character:FindFirstChild("Humanoid")
+			if not table.find(BlacklistedPlayers, Player.Name) and Humanoid and Humanoid.Health > 0 then
+				Hop()
+				if Player.Data.Race.Value == "Skypiea" and not Player:GetAttribute("IslandRaiding") then
+					print(3)
+					if
+						not checksafezone(Player)
+						and plr:DistanceFromCharacter(Player.Character.PrimaryPart.Position) < 12000
+						and Player.Character.PrimaryPart.CFrame.Y > 0
+					then
+						print(4)
+						table.insert(BlacklistedPlayers, Player.Name)
+						return Player
+					end
+				end
+			end
+		end
+	end
+end
+
+function GetPlayerBoat()
+	for _, boat in workspace.Boats:GetChildren() do
+		if boat:IsA("Model") then
+			local Owner = boat:FindFirstChild("Owner")
+			local HD = boat:FindFirstChild("Humanoid")
+			if Owner and HD and tostring(Owner.Value) == game.Players.LocalPlayer.Name and HD.Value > 0 then
+				return boat
+			end
+		end
+	end
+end
+
+function SendKey(key, hold)
+	vim:SendKeyEvent(true, key, false, game)
+	task.wait(hold)
+	vim:SendKeyEvent(false, key, false, game)
+end
+
+function GetSeabeast()
+	for _, sb in workspace.SeaBeasts:GetChildren() do
+		if sb.Health.Value > 30000 then
+			return sb
+		end
+	end
+end
+
+function IfTableHaveIndex(k)
+	for W in k do
+		return true
+	end
+end
+function GetServers()
+	if LastServersDataPulled then
+		if os.time() - LastServersDataPulled < 60 then
+			return CachedServers
+		end
+	end
+	for k = 1, 100, 1 do
+		local W = game:GetService("ReplicatedStorage"):WaitForChild("__ServerBrowser"):InvokeServer(k)
+		if IfTableHaveIndex(W) then
+			LastServersDataPulled = os.time()
+			CachedServers = W
+			return W
+		end
+	end
+end
+
+task.spawn(function()
+	while true do
+		GetServers()
+		task.wait(180)
+	end
+end)
+
+function Hop(k, W)
+	local check_isvalid = false
+	local h = GetServers()
+	local X = {}
+	for w, D in h do
+		table.insert(X, {
+			JobId = w,
+			Players = D.Count,
+			LastUpdate = D.__LastUpdate,
+			Region = D.Region,
+		})
+	end
+	print(#X, "servers received")
+	for h = 1, #X do
+		while task.wait() do
+			local h = math.random(1, #X)
+			ServerData = X[h]
+			if ServerData then
+				if not k or ServerData.Players < k then
+					if not W or ServerData.Regoin == W then
+						print(
+							"Found Server:",
+							ServerData.JobId,
+							"Player Count:",
+							ServerData.Players,
+							"Region:",
+							ServerData.Region
+						)
+						break
+					else
+						check_isvalid = true
+					end
+				end
+			end
+		end
+	end
+	if not check_isvalid then
+		print("Teleporting to", ServerData.JobId, "..")
+		game:GetService("ReplicatedStorage"):WaitForChild("__ServerBrowser"):InvokeServer("teleport", ServerData.JobId)
+	else
+		local servers = {}
+		local ok, req = pcall(function()
+			return game:HttpGet(
+				"https://games.roblox.com/v1/games/"
+					.. game.PlaceId
+					.. "/servers/Public?sortOrder=Asc&limit=100&excludeFullGames=true"
+			)
+		end)
+		if not ok or not req then
 			return
 		end
-		local humanoid = arg:FindFirstChildOfClass("Humanoid")
-
-		if humanoid then
-			fn13(humanoid)
-		else
-			task.spawn(function()
-				local humanoid2 = arg:WaitForChild("Humanoid", 5)
-
-				if humanoid2 then
-					fn13(humanoid2)
-				end
-			end)
+		local ok2, body = pcall(function()
+			return game:GetService("HttpService"):JSONDecode(req)
+		end)
+		if not ok2 or not body or not body.data then
+			return
+		end
+		for _, v in next, body.data do
+			if
+				type(v) == "table"
+				and tonumber(v.playing)
+				and tonumber(v.maxPlayers)
+				and v.playing < 2
+				and v.id ~= game.JobId
+			then
+				table.insert(servers, 1, v.id)
+			end
+		end
+		if #servers > 0 then
+			game.ReplicatedStorage.__ServerBrowser:InvokeServer("teleport", servers[math.random(1, #servers)])
 		end
 	end
+end
 
-	fn14(localPlayer.Character)
+local bringMob = function(v, s)
+	if not character or not character.PrimaryPart then
+		return
+	end
+	local targets = {}
+	for _, x in next, workspace.Enemies:GetChildren() do
+		local h = x:FindFirstChildOfClass("Humanoid")
+		if
+			x.PrimaryPart
+			and h
+			and h.Health > 0
+			and (not v or x.Name == v)
+			and plr:DistanceFromCharacter(x.PrimaryPart.Position) <= 180
+		then
+			targets[#targets + 1] = x
+			if #targets == 3 then
+				break
+			end
+		end
+	end
+	if #targets == 0 then
+		return
+	end
+	local t = targets[1].PrimaryPart.CFrame
+	for _, x in next, targets do
+		if isnetworkowner(x.PrimaryPart) then
+			x.PrimaryPart.CFrame = t
+		end
+	end
+end
 
-	localPlayer.CharacterAdded:Connect(function(character)
+function waitUntilNoBusy()
+	pcall(function()
 		task.wait(0.1)
-		fn14(character)
+		if character.Busy.Value then
+			repeat
+				task.wait(0.1)
+			until not character.Busy.Value
+		end
 	end)
+end
 
-	local function fn15(arg, arg2)
-		if not arg or not arg2 or arg2 == localPlayer then
-			return
+function autoskill()
+	for _, v in next, plr.Backpack:GetChildren() do
+		if v.ToolTip == "Melee" or v.ToolTip == "Sword" or v.ToolTip == "Blox Fruit" or v.ToolTip == "Gun" then
+			character.Humanoid:EquipTool(v)
+			vim:SendKeyEvent(true, Enum.KeyCode.Z, false, game)
+			vim:SendKeyEvent(false, Enum.KeyCode.Z, false, game)
+			waitUntilNoBusy()
+			vim:SendKeyEvent(true, Enum.KeyCode.X, false, game)
+			vim:SendKeyEvent(false, Enum.KeyCode.X, false, game)
+			waitUntilNoBusy()
+			vim:SendKeyEvent(true, Enum.KeyCode.C, false, game)
+			vim:SendKeyEvent(false, Enum.KeyCode.C, false, game)
+			break
 		end
+	end
+end
 
-		if hookedChars[arg] then
-			return
-		end
-		hookedChars[arg] = true
-
-		for _, child in pairs(arg:GetChildren()) do
-			if fn9(child) then
-				local flag11 = false
-
-				if flag10 then
-					flag11 = not deathCounterDebounce[arg2]
+function Seabeast()
+	if not checkseabeast() and not CheckPirateBoat() then
+		if not checkboat() then
+			if
+				(Vector3.new(-12.7291985, 10.3120461, 2955.1543) - character.HumanoidRootPart.Position).Magnitude > 8
+			then
+				tween(CFrame.new(-12.7291985, 10.3120461, 2955.1543), 280).Completed:Wait()
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuyBoat", "PirateBrigade")
+			else
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuyBoat", "PirateBrigade")
+			end
+		else
+			if (checkboat().VehicleSeat.Position - Vector3.new(28.4108, 1.2327, 3679.99)).Magnitude > 50 then
+				checkboat().VehicleSeat.CFrame = CFrame.new(28.4108 + 20, 1.2327 + 10, 3679.99 + 20)
+			else
+				if not character.Humanoid.Sit then
+					if (checkboat().VehicleSeat.Position - character.HumanoidRootPart.Position).Magnitude > 50 then
+						tween(checkboat().VehicleSeat.CFrame, 280).Completed:Wait()
+					else
+						character.HumanoidRootPart.CFrame = checkboat().VehicleSeat.CFrame
+					end
 				end
+			end
+		end
+	elseif CheckPirateBoat() then
+		local v = CheckPirateBoat()
+		repeat
+			task.wait()
+			tween(v.Engine.CFrame * CFrame.new(0, -20, 0), 250).Completed:Wait()
+			autoskill()
+		until not v or not v.Parent or v.Health.Value <= 0 or not CheckPirateBoat()
+	elseif checkseabeast() then
+		local v = checkseabeast()
+		repeat
+			task.wait()
+			TeleportSeabeast(v)
+			autoskill()
+		until not v or not v.Parent or v.Health.Value <= 0 or not checkseabeast()
+	end
+end
 
-				if flag11 then
-					deathCounterDebounce[arg2] = true
+local function KillMonster(_v)
+	while not (character and character:FindFirstChildOfClass("Humanoid")) do
+		task.wait()
+	end
+	if character.Humanoid.Health > 0 then
+		for _, v2 in
+			{
+				workspace.Enemies,
+				game.ReplicatedStorage,
+			}
+		do
+			for _, v in next, v2:GetChildren() do
+				if v.Name:find(_v) and v.PrimaryPart and v:FindFirstChildOfClass("Humanoid") then
+					repeat
+						task.wait()
+						if
+							not v
+							or not v.PrimaryPart
+							or not v:FindFirstChildOfClass("Humanoid")
+							or v.Humanoid.Health <= 0
+						then
+							break
+						end
+						tween(v.PrimaryPart.Position + Vector3.new(0, 25, 7), 350)
+						if plr:DistanceFromCharacter(v.PrimaryPart.CFrame.Position) <= 200 then
+							tween(v.PrimaryPart.Position + Vector3.new(0, 25, 7), math.huge)
+							if plr:DistanceFromCharacter(v.PrimaryPart.CFrame.Position) <= 50 then
+								equipWeapon()
+								FastAttack()
+							end
+						end
+					until not v
+						or not v.PrimaryPart
+						or not v:FindFirstChildOfClass("Humanoid")
+						or v.Humanoid.Health <= 0
+						or character.Humanoid.Health <= 0
+						or not character:FindFirstChild("Humanoid")
+					break
 				end
 			end
 		end
-
-		local connection2 = arg.ChildAdded:Connect(function(child)
-			if not flag10 then
-				return
-			end
-
-			if not fn9(child) then
-				return
-			end
-
-			if deathCounterDebounce[arg2] then
-				return
-			end
-			deathCounterDebounce[arg2] = true
-		end)
-
-		table.insert(deathCounterConns, connection2)
 	end
+end
 
-	local function fn16(arg)
-		if arg == localPlayer then
-			return
+function escapePattern(cc)
+	return cc:gsub("([^%w])", "%%%1")
+end
+local lastTakeQuest = 0
+function takeQuest()
+	if (tick() - lastTakeQuest) < 0.75 then
+		return
+	end
+	local q = GetQuest()
+	if not GetQuestData() or QuestController.CurrentQuestName ~= q.NameQuest then
+		local questPos = getQuestPosition()
+		if questPos then
+			tween(questPos, 350).Completed:Wait()
+			task.wait(0.25)
+			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("StartQuest", q.NameQuest, q.ID)
 		end
+	end
+	lastTakeQuest = tick()
+end
 
-		if arg.Character then
-			task.spawn(fn15, arg.Character, arg)
+local MobsCakePrince = {
+	"Cookie Crafter",
+	"Cake Guard",
+	"Baking Staff",
+	"Head Baker",
+}
+local CakePrinceBosses = {
+	"Dough King",
+	"Cake Prince",
+}
+local function getCakePrince()
+	for _, v in
+		{
+			workspace.Enemies,
+			game.ReplicatedStorage,
+		}
+	do
+		for _, v2 in pairs(v:GetChildren()) do
+			if
+				table.find(CakePrinceBosses, v2.Name)
+				and v2:FindFirstChild("Humanoid")
+				and v2:FindFirstChild("HumanoidRootPart")
+				and v2.Humanoid.Health > 0
+			then
+				return v2
+			end
 		end
+	end
+end
 
-		local connection2 = arg.CharacterAdded:Connect(function(character)
-			if not flag10 then
+-- functions : Quests
+
+function Teleport(target)
+	if typeof(target) == "CFrame" then
+		game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart").CFrame = target
+	elseif typeof(target) == "string" or typeof(target) == "number" then
+		if PLACE_ID.sea1() then
+			if string.find(target:lower(), "sky") then
+				if string.find(target:lower(), "1") or string.find(target:lower(), "2") then
+					game.ReplicatedStorage.Remotes.CommF_:InvokeServer(
+						"requestEntrance",
+						Vector3.new(-4650, 872, -1775)
+					) --sky 2
+					return
+				elseif string.find(target:lower(), "3") then
+					game.ReplicatedStorage.Remotes.CommF_:InvokeServer(
+						"requestEntrance",
+						Vector3.new(-7900, 5578, -520)
+					) --sky 3
+					return
+				end
+			elseif string.find(target:lower(), "fish") then
+				if string.find(target:lower(), "entrance") then
+					game.ReplicatedStorage.Remotes.CommF_:InvokeServer("requestEntrance", Vector3.new(61200, 12, 1675)) --entrance fish
+					return
+				elseif string.find(target:lower(), "le") or string.find(target:lower(), "exit") then
+					game.ReplicatedStorage.Remotes.CommF_:InvokeServer("requestEntrance", Vector3.new(3900, 10, -1900)) --leave fish
+					return
+				end
+			end
+		elseif PLACE_ID.sea2() then
+			if string.find(target:lower(), "ship") then
+				if string.find(target:lower(), "entrance") or string.find(target:lower(), "enter") then
+				elseif string.find(target:lower(), "leave") or string.find(target:lower(), "exit") then
+				end
 				return
 			end
-			task.wait(0.1)
-			fn15(character, arg)
-		end)
-
-		table.insert(deathCounterConns, connection2)
-	end
-
-	for _, v3 in pairs(deathCounterConns) do
-		pcall(v3.Disconnect, v3)
-	end
-
-	for _, player in pairs(Players:GetPlayers()) do
-		fn16(player)
-	end
-
-	table.insert(deathCounterConns, Players.PlayerAdded:Connect(function(player)
-		if flag10 then
-			fn16(player)
+		elseif PLACE_ID.sea3() then
+			if string.find(target:lower(), "mansion") then
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer("requestEntrance", Vector3.new(-12550, 340, -7500)) --mansion
+				return
+			elseif string.find(target:lower(), "hydra") then
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer("requestEntrance", Vector3.new(5700, 1015, -215)) -- hydraa
+				return
+			elseif string.find(target:lower(), "castle") then
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer("requestEntrance", Vector3.new(-5000, 350, -3035)) --sea castle
+				return
+			elseif string.find(target:lower(), "temple") then
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer(
+					"requestEntrance",
+					workspace.Map["Temple of Time"].TeleportSpawn.Position
+				)
+				return
+			end
 		end
-	end))
+	end
+end
 
-	local tbl4 = {}
-	local tbl5 = {}
+-- Quest Logic
 
-	localPlayer.CharacterAdded:Connect(function()
-		getgenv().desync = nil
+QuestController = {
+	CurrentQuest = "",
+	CurrentQuestName = "",
+	CachedQuestData = require(game.ReplicatedStorage.Quests),
+	QuestConnection = nil,
+}
+QuestController.Set = function(self, data)
+	self.CurrentQuest = (function()
+		for i, _ in next, data.Progress do
+			return i
+		end
+	end)()
+	self.CurrentQuestName = data.InternalQuestName
+end
+QuestController.Reset = function(self)
+	self.CurrentQuest = ""
+	self.CurrentQuestName = ""
+end
+
+QuestController.QuestConnection = game.ReplicatedStorage.Remotes.QuestUpdate.OnClientEvent:Connect(function(a2, a3)
+	if a2 and typeof(a2) == "table" then
+		QuestController:Set(a2)
+		return
+	end
+	QuestController:Reset()
+end)
+
+function GetQuestData()
+	return QuestController.CurrentQuest ~= ""
+end
+
+function GetLastQuest() -- -> string
+	local data = require(game.ReplicatedStorage.GuideModule).Data
+	if data and data.QuestData and data.QuestData.Task then
+		for i, _ in next, data.QuestData.Task do
+			return i
+		end
+	end
+end
+
+function GetBestQuest()
+	local bestLevelReq = -1
+	local bestRnq, bestTaskName, bestRidq = nil, nil, nil
+	for rnq, v in next, QuestController.CachedQuestData do
+		if table.find({
+			"BartiloQuest",
+			"Trainees",
+			"MarineQuest",
+			"CitizenQuest",
+		}, tostring(rnq)) then
+			continue
+		end
+		for ridq, ct in next, v do
+			if ct.LevelReq < 0 or plr.Data.Level.Value < ct.LevelReq then
+				continue
+			end
+			for O, taskValue in next, ct.Task do
+				if taskValue > 1 and ct.LevelReq > bestLevelReq then
+					bestLevelReq = ct.LevelReq
+					bestRnq = rnq
+					bestTaskName = tostring(O)
+					bestRidq = ridq
+				end
+			end
+		end
+	end
+	if not bestRnq then
+		return
+	end
+	return bestLevelReq, bestRnq, bestTaskName, bestRidq
+end
+
+function GetQuest()
+	local Level = plr.Data.Level.Value
+	local msn, nq, idq
+	local min = 0
+	if Level >= 275 and Level < 300 then
+		nq, msn, idq = "ColosseumQuest", "Togga Warrior", 1
+	elseif Level >= 1450 and PLACE_ID.sea2() then
+		nq, msn, idq = "ForgottenQuest", "Water Fighter", 2
+	elseif Level >= 700 and PLACE_ID.sea1() then
+		nq, msn, idq = "FountainQuest", "Galley Captain", 2
+	else
+		min, nq, msn, idq = GetBestQuest()
+	end
+	local q = {}
+	if Level >= 10 and not GetQuestData() and GetLastQuest() == msn then
+		for rnq, v in next, QuestController.CachedQuestData do
+			for _, N in next, v do
+				for x, _ in next, N.Task do
+					if tostring(x) == msn then
+						for iq, v2 in next, v do
+							for n, ct in next, v2.Task do
+								if n ~= msn and ct > 1 then
+									q.NameMonster = v2.LevelReq <= Level and tostring(n) or msn
+									q.NameQuest = v2.LevelReq <= Level and rnq or nq
+									q.ID = v2.LevelReq <= Level and iq or idq
+									return q -- Double Quest or not
+								end
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+	q.NameMonster = msn
+	q.NameQuest = nq
+	q.ID = idq
+	return q
+end
+
+takeQuestCake = function(b)
+	if not GetQuestData() then
+		local r = require(game.ReplicatedStorage.Quests)
+		local t = {
+			r.CakeQuest1,
+			r.CakeQuest2,
+		}
+		local qn, id, lvrq
+		for c, v in t do
+			if typeof(v) == "table" then
+				for i, v2 in v do
+					if v2.Name == b then
+						id = i
+						qn = "CakeQuest" .. c
+						lvrq = v2.LevelReq
+					end
+				end
+			end
+		end
+		local p
+		for i, v in next, require(game.ReplicatedStorage.GuideModule).Data.NPCList do
+			if typeof(v) == "table" then
+				for r, x in next, v do
+					if x == qn then
+						if plr.Data.Level.Value >= lvrq then
+							p = v.Position
+						else
+							return
+						end
+					end
+				end
+			end
+		end
+		-- print(p,qn,id,lvrq)
+		tween(p, 350).Completed:Wait()
+		if plr:DistanceFromCharacter(p) < 5 then
+			task.wait(1)
+			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("StartQuest", tostring(qn), id)
+			task.wait(0.5)
+		end
+	end
+end
+
+takeQuestBone = function(b)
+	if not GetQuestData() then
+		local r = require(game.ReplicatedStorage.Quests)
+		local t = { r.HauntedQuest1, r.HauntedQuest2 }
+		local qn, id, lvrq
+		for c, v in t do
+			if typeof(v) == "table" then
+				for i, v2 in v do
+					if v2.Name == b then
+						id = i
+						qn = "HauntedQuest" .. c
+						lvrq = v2.LevelReq
+					end
+				end
+			end
+		end
+		local p
+		for i, v in next, require(game.ReplicatedStorage.GuideModule).Data.NPCList do
+			if typeof(v) == "table" then
+				for r, x in next, v do
+					if x == qn then
+						if plr.Data.Level.Value >= lvrq then
+							p = v.Position
+						else
+							return
+						end
+					end
+				end
+			end
+		end
+		-- print(p,qn,id,lvrq)
+		tween(p, 350).Completed:Wait()
+		if plr:DistanceFromCharacter(p) < 5 then
+			task.wait(1)
+			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("StartQuest", tostring(qn), id)
+			task.wait(0.5)
+		end
+	end
+end
+
+function GetMonsterName()
+	local _v = {}
+	for _, v in next, workspace.Enemies:GetChildren() do
+		if
+			not table.find(_v, v.Name)
+			and v:IsA("Model")
+			and v.Name ~= "PirateBasic"
+			and not v.Name:find("Brigade")
+			and not v.Name:find("FishBoat")
+			and v:FindFirstChildOfClass("Humanoid")
+			and v.Humanoid.Health > 0
+			and v:FindFirstChild("HumanoidRootPart")
+		then
+			table.insert(_v, v.Name)
+		end
+	end
+	for _, v in next, _v do
+		local name = v:gsub(" %pLv%. ?%d+%p", "")
+		if QuestController.CurrentQuest == name then
+			return name
+		end
+	end
+	return false
+end
+
+CACHE_NPC_LIST = require(game.ReplicatedStorage.GuideModule).Data.NPCList
+function getQuestPosition()
+	for i, v in next, CACHE_NPC_LIST do
+		if typeof(v) == "table" then
+			for r, x in next, v do
+				local quest = GetQuest()
+				if x == quest["NameQuest"] then
+					if quest["NameQuest"] == "SkyExp1Quest" and plr.Data.Level.Value >= 450 then
+						return Vector3.new(-7859, 5544, -381)
+					end
+					return v.Position
+				end
+			end
+		end
+	end
+end
+
+function tweenMobSpawn(v)
+	if game.ReplicatedStorage.FortBuilderReplicatedSpawnPositionsFolder:FindFirstChild(v) then
+		return tween(game.ReplicatedStorage.FortBuilderReplicatedSpawnPositionsFolder:FindFirstChild(v), 350)
+	end
+end
+
+function loadItem(v, t)
+	game.ReplicatedStorage.Remotes.CommF_:InvokeServer("LoadItem", v, {
+		t,
+	})
+end
+
+local function GetMaterial(name)
+	local data = IRS:GetItems(KEYS.QUANTITY)
+	for i, v in next, data do
+		local item = MATCH(v.ItemId)._ok
+		if item.Display.Category == "Material" and item.Index.StorageKey == name then
+			return v.Value
+		end
+	end
+	return 0
+end
+
+-- Farm Functions
+
+bringSG = function(v)
+	while not (character and character.PrimaryPart) do
+		task.wait()
+	end
+	local targets = {}
+	for _, x in next, workspace.Enemies:GetChildren() do
+		if
+			x:FindFirstChild("HumanoidRootPart")
+			and x:FindFirstChild("Humanoid")
+			and x.Humanoid.Health > 0
+			and (not v or x.Name == v)
+			and (p.Position - x.HumanoidRootPart.Position).Magnitude <= math.huge
+		then
+			targets[#targets + 1] = x
+			if #targets == 6 then
+				break
+			end
+		end
+	end
+	if #targets == 0 then
+		return
+	end
+	local t = targets[1].HumanoidRootPart.CFrame
+	for _, x in pairs(targets) do
+		sethiddenproperty(x.HumanoidRootPart, "NetworkOwnershipRule", Enum.NetworkOwnership.Manual)
+		x.HumanoidRootPart.CFrame = t
+	end
+end
+
+GetSG = function()
+	SetStatus("Get Soul Guitar")
+	local check = game.ReplicatedStorage.Remotes.CommF_:InvokeServer("GuitarPuzzleProgress", "Check")
+	if not check then
+		if
+			game.Lighting.Sky.MoonTextureId == "http://www.roblox.com/asset/?id=9709149431"
+			and (game.Lighting.ClockTime > 16 or game.Lighting.ClockTime < 5)
+		then
+			if plr:DistanceFromCharacter(Vector3.new(-8654, 140, 6167)) > 50 then
+				tween(CFrame.new(-8654, 140, 6167), 350).Completed:Wait()
+			end
+			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("gravestoneEvent", 2)
+			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("gravestoneEvent", 2, true)
+		end
+	elseif check.Swamp == false then
+		if
+			(function()
+				local b = 0
+				for _, v in next, workspace.Enemies:GetChildren() do
+					if v.Name == "Living Zombie" and v.Humanoid and v.Humanoid.Health > 0 then
+						b = b + 1
+					end
+				end
+				return b
+			end)() == 6
+		then
+			repeat
+				for _, v in next, workspace.Enemies:GetChildren() do
+					if v.Name == "Living Zombie" and v.Humanoid and v.Humanoid.Health > 0 then
+						repeat
+							task.wait()
+							if
+								not v
+								or not v.PrimaryPart
+								or not v:FindFirstChild("Humanoid")
+								or v.Humanoid.Health <= 0
+							then
+								break
+							end
+							tween(v.PrimaryPart.CFrame * CFrame.new(0, 15, 10), 350)
+							if plr:DistanceFromCharacter(v.PrimaryPart.CFrame.Position) <= 220 then
+								tween(v.PrimaryPart.CFrame * CFrame.new(0, 15, 10), math.huge)
+								if plr:DistanceFromCharacter(v.PrimaryPart.CFrame.Position) <= 40 then
+									bringSG(v.Name)
+									equipWeapon()
+									FastAttack()
+								end
+							end
+						until not v or not v.PrimaryPart or not v:FindFirstChild("Humanoid") or v.Humanoid.Health <= 0
+					end
+				end
+			until game.ReplicatedStorage.Remotes.CommF_:InvokeServer("GuitarPuzzleProgress", "Check").Swamp
+				or (function()
+						local b = 0
+						for _, v in next, workspace.Enemies:GetChildren() do
+							if
+								v.Name == "Living Zombie"
+								and v.PrimaryPart
+								and v:FindFirstChild("Humanoid")
+								and v.Humanoid.Health > 0
+							then
+								b = b + 1
+							end
+						end
+						return b
+					end)()
+					== 0
+		end
+	elseif check.Gravestones == false then
+		game.ReplicatedStorage.Remotes.CommF_:InvokeServer("GuitarPuzzleProgress", "Gravestones")
+	elseif check.Ghost == false then
+		game.ReplicatedStorage.Remotes.CommF_:InvokeServer("GuitarPuzzleProgress", "Ghost")
+	elseif check.Trophies == false then
+		game.ReplicatedStorage.Remotes.CommF_:InvokeServer("GuitarPuzzleProgress", "Trophies")
+	elseif check.Pipes == false then
+		game.ReplicatedStorage.Remotes.CommF_:InvokeServer("GuitarPuzzleProgress", "Pipes")
+	elseif check.CraftedOnce == false then
+		if plr.Data.Fragments.Value >= 5000 and GetMaterial("Bones") >= 500 and GetMaterial("Ectoplasm") >= 250 then
+			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("soulGuitarBuy")
+		end
+	end
+end
+
+UnlockSecondSea = function()
+	local travel = game.ReplicatedStorage.Remotes.CommF_:InvokeServer("TravelDressrosa")
+	if travel:find("Cannot") then
+		local data = game.ReplicatedStorage.Remotes.CommF_:InvokeServer("DressrosaQuestProgress")
+		if not data.UsedKey then
+			if not data.TalkedDetective then
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer("DressrosaQuestProgress", "Detective")
+			elseif plr.Backpack:FindFirstChild("Key") then
+				character.Humanoid:EquipTool(plr.Backpack["Key"])
+			end
+			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("DressrosaQuestProgress", "UseKey")
+		elseif not data.KilledIceBoss then
+			if CheckMonster("Ice Admiral") then
+				KillMonster("Ice Admiral")
+			else
+				tween(CFrame.new(1328, 43, -1346), 300)
+			end
+		else
+			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("TravelDressrosa")
+		end
+	end
+end
+
+getFruitValue = function(_v)
+	local data = IRS:GetItems(KEYS.QUANTITY)
+	for i, v in next, data do
+		local item = MATCH(v.ItemId)._ok
+		if item.Display.Category == "Blox Fruit" and item.Quality.MoneyPrice >= _v then
+			return item.Index.StorageKey
+		end
+	end
+	return nil
+end
+
+getfruitid = function(g)
+	local ok = string.match(g, "((%u)[^%-]+)$")
+	return ok .. "Fruit"
+end
+
+local zQuestProRemote = game.ReplicatedStorage.Remotes:FindFirstChild("RefreshZQuestPro")
+if PLACE_ID.sea2() and zQuestProRemote then
+	local zQuestProConnection = zQuestProRemote.OnClientEvent:Connect(function(a)
+		if a == "promptDialogue" then
+			warn("hzayday Hub : Finished cutscene")
+			hopLowServer()
+		end
 	end)
+	if zQuestProConnection then
+		warn("ThirdSeaQuest : Connected")
+	end
+end
 
-	isCountering = function(arg)
-		if not arg then
-			return false
+UnlockThirdSea = function()
+	local check = game.ReplicatedStorage.Remotes.CommF_:InvokeServer("ZQuestProgress", "Check")
+	if game.ReplicatedStorage.Remotes.CommF_:InvokeServer("GetUnlockables").FlamingoAccess then
+		warn("ZQuestProgress", check)
+		if check == 0 then
+			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("TravelZou")
+			if plr:DistanceFromCharacter(Vector3.new(0, 0, 0)) < 20000 then
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer("ZQuestProgress", "Begin")
+			end
+			if CheckMonster("rip_indra") then
+				KillMonster("rip_indra")
+			else
+				plr:Kick("Rejoin to fix blox kid")
+			end
+		elseif check == 1 then
+			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("TravelZou")
+		else
+			if CheckMonster("Don Swan") then
+				KillMonster("Don Swan")
+				SWAN_KILLED = true
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer("ZQuestProgress", "Begin")
+			else
+				if plr:DistanceFromCharacter(Vector3.new(2288, 15, 863)) > 15 then
+					tween(CFrame.new(2288, 15, 863), 350).Completed:Wait()
+					return true
+				end
+			end
 		end
-		local model = arg:FindFirstAncestorWhichIsA("Model")
-		if model and model:FindFirstChild("Counter") then
-			return true
+	else
+		local talk = game.ReplicatedStorage.Remotes.CommF_:InvokeServer("TalkTrevor", "1")
+		if talk then
+			if talk == 1 or talk ~= 2 then
+				local df = getFruitValue(1000000)
+				if df then
+					if talk == 1 then
+						game.ReplicatedStorage.Remotes.CommF_:InvokeServer("TalkTrevor", "2")
+						task.wait(0.75)
+					end
+					PAUSE_AUTO_STORE = true
+					game.ReplicatedStorage.Remotes.CommF_:InvokeServer("LoadFruit", df)
+					equipTool(getfruitid(df))
+					game.ReplicatedStorage.Remotes.CommF_:InvokeServer("TalkTrevor", "1")
+					game.ReplicatedStorage.Remotes.CommF_:InvokeServer("TalkTrevor", "2")
+					game.ReplicatedStorage.Remotes.CommF_:InvokeServer("TalkTrevor", "3")
+					PAUSE_AUTO_STORE = false
+				else
+					local df = getFruits()
+					if df then
+						pcall(function()
+							tween(df:GetPivot(), 350).Completed:Wait()
+						end)
+					end
+					hopapifruit()
+					task.wait(5)
+				end
+			end
 		end
+	end
+end
 
-		for _, v3 in pairs(arg:GetPlayingAnimationTracks()) do
-			local animationId = v3.Animation.AnimationId
-			if animationId:match("13726226905") or animationId:match("13726235415") then
+getFruits = function()
+	for _, v in pairs(workspace:GetChildren()) do
+		if string.find(v.Name, "Fruit") and (v:IsA("Tool") or v:IsA("Model")) and (v.Name ~= "Fruit ") then
+			return v
+		end
+	end
+	return nil
+end
+
+getCastleRaid = function()
+	for _, v in
+		{
+			workspace.Enemies,
+			game.ReplicatedStorage,
+		}
+	do
+		for _, v2 in next, v:GetChildren() do
+			if
+				v2:GetAttribute("Level")
+				and v2:GetAttribute("Level") <= 1500
+				and v2:IsA("Model")
+				and (v2:GetPivot().Position - Vector3.new(-5000, 350, -3035)).Magnitude <= 1000
+			then
 				return true
 			end
 		end
-
-		return false
 	end
+	return nil
+end
 
-	local function fn17(arg, arg2)
-		if not arg2 then
-			return
-		end
+warn("loaded a")
 
-		if tbl4[arg] then
+task.spawn(function()
+	while true do
+		if not PAUSE_AUTO_STORE then
 			pcall(function()
-				tbl4[arg]:Disconnect()
+				local gg = {}
+				local rs = game:GetService("ReplicatedStorage")
+				for _, _v in
+					next,
+					{
+						plr.Backpack,
+						plr.Character,
+					}
+				do
+					if _v then
+						for i, v in next, _v:GetChildren() do
+							if v.Name:find("Fruit") and v:IsA("Tool") then
+								local ori = v:GetAttribute("OriginalName") or v.Name
+								if not checkItem(v.Name) and not checkItem(ori) then
+									table.insert(gg, {
+										tool = v,
+										ori = ori,
+									})
+								end
+							end
+						end
+					end
+				end
+				if #gg > 0 then
+					local sf = {}
+					local inv = rs.Remotes.CommF_:InvokeServer("getInventoryFruits")
+					if type(inv) == "table" then
+						for _, _v in pairs(inv) do
+							if type(_v) == "table" and _v.Name then
+								sf[_v.Name] = true
+							end
+						end
+					end
+					for _, v in pairs(gg) do
+						if not sf[v.ori] then
+							rs.Remotes.CommF_:InvokeServer("StoreFruit", v.ori, v.tool)
+							sf[v.ori] = true
+						else
+							print("Da co " .. v.ori .. " trong inventory roi tk em")
+						end
+					end
+				end
 			end)
-
-			tbl4[arg] = nil
 		end
+		game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("Cousin", "DLCBoxData")
+		task.wait(1)
+	end
+end)
 
-		while true do
+shouldRequestEntrance = function(targetPosition, distanceThreshold)
+	local distance = (plr.Character.HumanoidRootPart.Position - targetPosition).Magnitude
+	if distance >= distanceThreshold then
+		game.ReplicatedStorage.Remotes.CommF_:InvokeServer("requestEntrance", targetPosition)
+	end
+end
+
+local materialMon, materialPos
+getMaterialMon = function(material)
+	if not character or not character.PrimaryPart then
+		return
+	end
+	if PLACE_ID.sea1() then
+		if material == "Angel Wings" then
+			materialMon = {
+				"Shanda",
+				"Royal Squad",
+				"Royal Soldier",
+				"Wysper",
+				"Thunder God",
+			}
+			materialPos = CFrame.new(-4698, 845, -1912)
+			shouldRequestEntrance(Vector3.new(-4607.82275, 872.54248, -1667.55688), 10000)
+		elseif material == "Leather + Scrap Metal" then
+			materialMon = {
+				"Brute",
+				"Pirate",
+			}
+			materialPos = CFrame.new(-1145, 15, 4350)
+		elseif material == "Magma Ore" then
+			materialMon = {
+				"Military Soldier",
+				"Military Spy",
+				"Magma Admiral",
+			}
+			materialPos = CFrame.new(-5815, 84, 8820)
+		elseif material == "Fish Tail" then
+			materialMon = {
+				"Fishman Warrior",
+				"Fishman Commando",
+				"Fishman Lord",
+			}
+			materialPos = CFrame.new(61123, 19, 1569)
+			shouldRequestEntrance(Vector3.new(61163, 5, 1819), 17000)
+		end
+	elseif PLACE_ID.sea2() then
+		if material == "Leather + Scrap Metal" then
+			materialMon = {
+				"Marine Captain",
+			}
+			materialPos = CFrame.new(-2010.5059814453125, 73.00115966796875, -3326.620849609375)
+		elseif material == "Magma Ore" then
+			materialMon = {
+				"Magma Ninja",
+				"Lava Pirate",
+			}
+			materialPos = CFrame.new(-5428, 78, -5959)
+		elseif material == "Ectoplasm" then
+			materialMon = {
+				"Ship Deckhand",
+				"Ship Engineer",
+				"Ship Steward",
+				"Ship Officer",
+			}
+			materialPos = CFrame.new(911.35827636719, 125.95812988281, 33159.5390625)
+			shouldRequestEntrance(Vector3.new(61163.8515625, 5.342342376708984, 1819.7841796875), 18000)
+		elseif material == "Mystic Droplet" then
+			materialMon = {
+				"Water Fighter",
+			}
+			materialPos = CFrame.new(-3385, 239, -10542)
+		elseif material == "Radioactive Material" then
+			materialMon = {
+				"Factory Staff",
+			}
+			materialPos = CFrame.new(295, 73, -56)
+		elseif material == "Vampire Fang" then
+			materialMon = {
+				"Vampire",
+			}
+			materialPos = CFrame.new(-6033, 7, -1317)
+		end
+	elseif PLACE_ID.sea3() then
+		if material == "Leather + Scrap Metal" then
+			materialMon = {
+				"Jungle Pirate",
+				"Forest Pirate",
+			}
+			materialPos = CFrame.new(-11975.78515625, 331.7734069824219, -10620.0302734375)
+		elseif material == "Fish Tail" then
+			materialMon = {
+				"Fishman Raider",
+				"Fishman Captain",
+			}
+			materialPos = CFrame.new(-10993, 332, -8940)
+		elseif material == "Conjured Cocoa" then
+			materialMon = {
+				"Chocolate Bar Battler",
+				"Cocoa Warrior",
+			}
+			materialPos = CFrame.new(620, 78, -12581.369140625)
+		elseif material == "Dragon Scale" then
+			materialMon = {
+				"Dragon Crew Warrior",
+				"Dragon Crew Archer"
+			}
+			materialPos = CFrame.new(6594, 383, 139)
+		elseif material == "Gunpowder" then
+			materialMon = {
+				"Pistol Billionaire",
+			}
+			materialPos = CFrame.new(-469, 74, 5904)
+		elseif material == "Mini Tusk" then
+			materialMon = {
+				"Mythological Pirate",
+			}
+			materialPos = CFrame.new(-13545, 470, -6917)
+		end
+	end
+end
+
+FarmMaterial = function(material)
+	getMaterialMon(material)
+	local mob = nil
+	local min = math.huge
+	for _, v in next, workspace.Enemies:GetChildren() do
+		if v.PrimaryPart and v:FindFirstChild("Humanoid") and v.Humanoid.Health > 0 and table.find(materialMon, v.Name) then
+			local dist = plr:DistanceFromCharacter(v.PrimaryPart.Position)
+			if dist < min then
+				min = dist
+				mob = v
+			end
+		end
+	end
+	if mob and mob.PrimaryPart and mob.Humanoid and mob.Humanoid.Health > 0 then
+		repeat
 			task.wait()
-			if not (not arg2.Parent or arg2:FindFirstChild("HumanoidRootPart") and arg2:FindFirstChildOfClass("Humanoid")) then
-				continue
-			end
-			break
-		end
-
-		if not arg2.Parent then
-			return
-		end
-		local humanoidRootPart = arg2:FindFirstChild("HumanoidRootPart")
-		local humanoid = arg2:FindFirstChildOfClass("Humanoid")
-		if not (humanoidRootPart and humanoid) then
-			return
-		end
-
-		local function fn18(arg3, arg4)
-			local match = tostring(arg4):match("%d+")
-
-			for _, v3 in pairs(arg3:GetPlayingAnimationTracks()) do
-				if v3.Animation.AnimationId:match(match) then
-					return v3
+			equipWeapon()
+			tween(mob.PrimaryPart.CFrame * CFrame.new(0, 20, 10), 350)
+			if plr:DistanceFromCharacter(mob.PrimaryPart.CFrame.Position) <= 200 then
+				tween(mob.PrimaryPart.CFrame * CFrame.new(0, 20, 10), math.huge)
+				if plr:DistanceFromCharacter(mob.PrimaryPart.CFrame.Position) <= 45 then
+					bringMob(mob.Name)
+					FastAttack()
 				end
 			end
+		until not mob or not mob.PrimaryPart or not mob:FindFirstChild("Humanoid") or mob.Humanoid.Health <= 0
+	else
+		tween(materialPos, 350).Completed:Wait()
+	end
+end
 
-			return nil
+getRaceGrade = function()
+	local race = plr.Data.Race
+	if plr.Backpack:FindFirstChild("Awakening") or character:FindFirstChild("Awakening") then
+		return "V4"
+	elseif
+		plr.Backpack:FindFirstChild("Last Resort")
+		or character:FindFirstChild("Last Resort")
+		or plr.Backpack:FindFirstChild("Agility")
+		or plr.Character:FindFirstChild("Agility")
+		or plr.Backpack:FindFirstChild("Water Body")
+		or character:FindFirstChild("Water Body")
+		or plr.Backpack:FindFirstChild("Heavenly Blood")
+		or character:FindFirstChild("Heavenly Blood")
+		or plr.Backpack:FindFirstChild("Heightened Senses")
+		or character:FindFirstChild("Heightened Senses")
+		or plr.Backpack:FindFirstChild("Energy Core")
+		or character:FindFirstChild("Energy Core")
+		or plr.Backpack:FindFirstChild("Primordial Reign")
+		or character:FindFirstChild("Primordial Reign")
+	then
+		return "V3"
+	elseif race:FindFirstChild("Evolved") then
+		return "V2"
+	else
+		return "V1"
+	end
+end
+
+BindedMeleeNPCNames = {}
+MeleeNPCPosition = function(a, b, c) -- tham so la vi tri cua melee o ( ko co thi k can ) : sea1,sea2,sea3
+	for i, v in
+		next,
+		{
+			a,
+			b,
+			c,
+		}
+	do
+		if v and PLACE_ID["sea" .. i]() then
+			return v
 		end
+	end
+	return nil
+end
+-- sea 1
+BindedMeleeNPCNames.BlackLeg =
+	MeleeNPCPosition(Vector3.new(-985, 14, 3988), Vector3.new(-4754, 35, -4849), Vector3.new(-5045, 372, -3178))
+BindedMeleeNPCNames.Electro =
+	MeleeNPCPosition(Vector3.new(-5384, 14, -2149), Vector3.new(-4864, 35, -4765), Vector3.new(-4994, 315, -3201))
+BindedMeleeNPCNames.FishmanKarate =
+	MeleeNPCPosition(Vector3.new(61585, 19, 987), Vector3.new(-4957, 35, -4668), Vector3.new(-5022, 372, -3187))
+-- sea 2
+BindedMeleeNPCNames.SharkmanKarate =
+	MeleeNPCPosition(nil, Vector3.new(-2602, 239, -10317), Vector3.new(-4974, 315, -3221))
+BindedMeleeNPCNames.DeathStep = MeleeNPCPosition(nil, Vector3.new(6356, 296, -6763), Vector3.new(-4997, 315, -3220))
+BindedMeleeNPCNames.Superhuman = MeleeNPCPosition(nil, Vector3.new(1379, 247, -5190), Vector3.new(-5004, 372, -3194))
+BindedMeleeNPCNames.DragonClaw = MeleeNPCPosition(nil, Vector3.new(702, 187, 653), Vector3.new(-4980, 372, -3205))
+-- sea 3
+BindedMeleeNPCNames.ElectricClaw = MeleeNPCPosition(nil, nil, Vector3.new(-10371, 331, -10131))
+BindedMeleeNPCNames.DragonTalon = MeleeNPCPosition(nil, nil, Vector3.new(5661, 1210, 863))
+BindedMeleeNPCNames.Godhuman = MeleeNPCPosition(nil, nil, Vector3.new(-13774, 333, -9879))
 
-		tbl4[arg] = humanoid.AnimationPlayed:Connect(function(arg3)
-			local animationId = arg3.Animation.AnimationId
-			local character = localPlayer.Character
-			local humanoidRootPart2 = character and character:FindFirstChild("HumanoidRootPart")
-			if not (character and humanoidRootPart2) then
-				return
-			end
+function TweenToMeleeBuyer(name)
+	local p = BindedMeleeNPCNames[name]
+	if p then
+		return tween(p, 300).Completed:Wait()
+	end
+	return nil
+end
+function getMeleeRealName(id)
+	return BindedMeleeNPCNames[id] or id:gsub("(%l)(%u)", "%1 %2")
+end
+checkremotemelee = function(name)
+	local omg
+	if name == "DragonClaw" then
+		omg = game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("BlackbeardReward", "DragonClaw", "1")
+	else
+		omg = game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("Buy" .. name, true)
+	end
+	if omg == 1 then
+		return true
+	end
+	return false
+end
+getMastery = function(name)
+	local melee = {
+		"DeathStep",
+		"Superhuman",
+		"ElectricClaw",
+		"DragonTalon",
+		"SharkmanKarate",
+		"BlackLeg",
+		"Electro",
+		"FishmanKarate",
+		"SanguineArt",
+		"DragonClaw",
+	}
+	if table.find(melee, name) then
+		return MeleeData[name] or 0
+	elseif checkItem(name) then
+		loadItem(name)
+		task.wait(1)
+		local tool = plr.Backpack:FindFirstChild(name)
+		if tool then
+			return tool.Level.Value
+		end
+	end
+	return 0
+end
 
-			task.spawn(function()
-				if arg3.WeightTarget == 0 or arg3.Speed == 0 then
-					return
-				end
-				local cframe = CFrame.new(9e9, 9e9, 9e9)
-				local v3 = character
-				local humanoid2
-
-				if character then
-					humanoid2 = character:FindFirstChildOfClass("Humanoid")
+DoRaceV2 = function()
+	if not PLACE_ID.sea2() then
+		while true do
+			warn("Teleport to sea 2 to do race v2")
+			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("TravelDressrosa")
+			task.wait(5)
+		end
+	end
+	if not plr.Data.Race:FindFirstChild("Evolved") then
+		local check = game.ReplicatedStorage.Remotes.CommF_:InvokeServer("Alchemist", "1")
+		if check == 0 then
+			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("Alchemist", "2")
+		elseif check == 1 then
+			if not plr.Backpack:FindFirstChild("Flower 1") and not character:FindFirstChild("Flower 1") then
+				tween(workspace.Flower1.CFrame, 350)
+			elseif not plr.Backpack:FindFirstChild("Flower 2") and not character:FindFirstChild("Flower 2") then
+				tween(workspace.Flower2.CFrame, 350)
+			elseif not plr.Backpack:FindFirstChild("Flower 3") and not character:FindFirstChild("Flower 3") then
+				if workspace.Enemies:FindFirstChild("Zombie") then
+					for i, v in pairs(workspace.Enemies:GetChildren()) do
+						if v.Name == "Zombie" then
+							repeat
+								task.wait()
+								if
+									not v
+									or not v.PrimaryPart
+									or not v:FindFirstChild("Humanoid")
+									or v.Humanoid.Health <= 0
+								then
+									break
+								end
+								tween(v.PrimaryPart.CFrame * CFrame.new(0, 15, 10), 350)
+								if plr:DistanceFromCharacter(v.PrimaryPart.Position) <= 200 then
+									tween(v.PrimaryPart.CFrame * CFrame.new(0, 15, 10), math.huge)
+									equipWeapon()
+									bringMob(v.Name)
+									FastAttack()
+								end
+							until plr.Backpack:FindFirstChild("Flower 3")
+								or not v
+								or not v.PrimaryPart
+								or not v:FindFirstChild("Humanoid")
+								or v.Humanoid.Health <= 0
+						end
+					end
 				else
-					humanoid2 = v3
+					tween(CFrame.new(-5685, 48, -853), 350).Completed:Wait()
 				end
-
-				local function fn19(arg4)
-					pcall(function()
-						repeat
-							local desync = { CFrame = cframe }
-							getgenv().desync = desync
-							task.wait()
-							local character2 = localPlayer.Character
-							local humanoidRootPart3 = character2 and character2:FindFirstChild("HumanoidRootPart")
-							local humanoid3 = character2 and character2:FindFirstChildOfClass("Humanoid")
-							if not (character2 and humanoidRootPart3 and humanoid3) then
-								return
-							end
-							humanoidRootPart2 = humanoidRootPart3
-							humanoid2 = humanoid3
-						until arg4()
-					end)
-
-					getgenv().desync = nil
-
-					if sethiddenproperty then
-						local humanoidRootPart3 = localPlayer.Character and localPlayer.Character:FindFirstChild("HumanoidRootPart")
-
-						if humanoidRootPart3 then
-							pcall(function()
-								sethiddenproperty(humanoidRootPart3, "PhysicsRepRootPart", nil)
-							end)
-						end
-					end
-				end
-
-				local function fn20(arg4)
-					if not arg4 then
-						return false
-					end
-					local model = arg4:FindFirstAncestorWhichIsA("Model")
-					return model and model:FindFirstChild("Counter") and true or false
-				end
-
-				local function fn21(size)
-					local part = Instance.new("Part", workspace)
-					part.Anchored = true
-					part.Size = size
-					part.CanCollide = false
-					part.Transparency = 1
-					local flag11 = false
-
-					local connection2 = part.Touched:Connect(function(hit)
-						if hit == humanoidRootPart2 or hit == getgenv().InvisPart30 then
-							flag11 = true
-						end
-					end)
-
-					local connection3 = part.TouchEnded:Connect(function(hit)
-						if hit == humanoidRootPart2 or hit == getgenv().InvisPart30 then
-							flag11 = false
-						end
-					end)
-
-					return part, function()
-						return flag11
-					end, function()
-						pcall(function()
-							part:Destroy()
-						end)
-
-						connection2:Disconnect()
-						connection3:Disconnect()
-					end
-				end
-
-				local function fn22()
-					local invisPart30 = getgenv().InvisPart30
-					if getgenv().InvisActive and invisPart30 then
-						return invisPart30.Position
-					end
-					return humanoidRootPart2.Position
-				end
-
-				if animationId:match("12983333733") and arg2:GetAttribute("Ulted") ~= nil then
-					task.delay(1, function()
-						if arg2:FindFirstChild("AbsoluteImmortal", true) and arg2:FindFirstChild("Freeze") then
-							task.wait(4.25)
-							local now = tick()
-
-							fn19(function()
-								local position = humanoidRootPart.Position
-								local flag11 = (fn22() - position).Magnitude > 150
-								local flag12
-
-								if flag11 then
-									flag12 = flag11
-								else
-									local n9 = now + 2
-									flag12 = tick() >= n9
-								end
-
-								return flag12 or not arg3.IsPlaying
-							end)
-						end
-					end)
-				end
-
-				if animationId:match("11365563255") and arg2:GetAttribute("Ulted") ~= nil then
-					task.delay(1, function()
-						if arg2:FindFirstChild("AbsoluteImmortal", true) and arg2:FindFirstChild("Freeze") then
-							task.wait(3)
-							local now = tick()
-
-							fn19(function()
-								local n9 = now + 2.5
-								return tick() >= n9
-							end)
-						end
-					end)
-				end
-
-				if animationId:match("13927612951") and arg2:GetAttribute("Ulted") ~= nil then
-					local now = tick()
-
-					fn19(function()
-						local position = humanoidRootPart.Position
-						local flag11 = (fn22() - position).Magnitude > 150
-						local flag12
-
-						if flag11 then
-							flag12 = flag11
-						else
-							local n9 = now + 2.5
-							flag12 = tick() >= n9
-						end
-
-						return flag12
-					end)
-				end
-
-				if animationId:match("12342141464") then
-					task.wait(3.5)
-					local now = tick()
-
-					fn19(function()
-						local position = humanoidRootPart.Position
-						local flag11 = (fn22() - position).Magnitude > 125
-						local flag12
-
-						if flag11 then
-							flag12 = flag11
-						else
-							local n9 = now + 1.25
-							flag12 = tick() >= n9
-						end
-
-						return flag12
-					end)
-				end
-
-				if animationId:match("12463072679") then
-					local now = tick()
-
-					fn19(function()
-						local position = humanoidRootPart.Position
-						local flag11 = (fn22() - position).Magnitude > 25
-						local flag12
-
-						if flag11 then
-							flag12 = flag11
-						else
-							local n9 = now + 0.75
-							flag12 = tick() >= n9
-						end
-
-						return flag12
-					end)
-				end
-
-				if animationId:match("13603396939") then
-					local now = tick()
-
-					fn19(function()
-						local cFrame2 = humanoidRootPart.CFrame
-						local flag11 = (fn22() - (cFrame2 * CFrame.new(0, 0, -1)).Position).Magnitude > 7.5 or isCountering(humanoid)
-
-						if not flag11 then
-							local n9 = now + 2.5
-							flag11 = tick() >= n9
-						end
-
-						return flag11
-					end)
-				end
-
-				if animationId:match("12460977270") then
-					local v4, v5, v6 = fn21(Vector3.new(12.5, 5, 12.5))
-					local now = tick()
-
-					while true do
-						v4.CFrame = humanoidRootPart.CFrame * CFrame.new(0, 0, -6.25)
-
-						if v5() and not isCountering(humanoid) then
-							getgenv().desync = { CFrame = cframe }
-						else
-							getgenv().desync = nil
-						end
-
-						RunService.RenderStepped:Wait()
-						if not (tick() >= now + 1.85 or not arg3.IsPlaying) then
-							continue
-						end
-						break
-					end
-
-					getgenv().desync = nil
-					v6()
-				end
-
-				if animationId:match("14057231976") then
-					local now = tick()
-
-					fn19(function()
-						local position = humanoidRootPart.Position
-						local flag11 = (fn22() - position).Magnitude > 10
-						local flag12
-
-						if flag11 then
-							flag12 = flag11
-						else
-							local n9 = now + 0.5
-							flag12 = tick() >= n9
-						end
-
-						return flag12
-					end)
-
-					task.wait(0.5)
-					local now2 = tick()
-
-					fn19(function()
-						local position = humanoidRootPart.Position
-						local flag11 = (fn22() - position).Magnitude > 10 or isCountering(humanoid)
-
-						if not flag11 then
-							local n9 = now2 + 1.25
-							flag11 = tick() >= n9
-						end
-
-						return flag11
-					end)
-				end
-
-				if animationId:match("13630786846") then
-					local v4, v5, v6 = fn21(Vector3.new(25, 10, 75))
-					local now = tick()
-
-					while true do
-						v4.CFrame = humanoidRootPart.CFrame * CFrame.new(0, 0, -37.5)
-
-						if v5() and not isCountering(humanoid) then
-							getgenv().desync = { CFrame = cframe }
-						else
-							getgenv().desync = nil
-						end
-
-						RunService.RenderStepped:Wait()
-						if not (tick() >= now + 1.5 or not arg3.IsPlaying) then
-							continue
-						end
-						break
-					end
-
-					getgenv().desync = nil
-					v6()
-				end
-
-				if animationId:match("72451715583225") then
-					local now = tick()
-
-					fn19(function()
-						local position = humanoidRootPart.Position
-						local flag11 = (fn22() - position).Magnitude > 15
-						local flag12
-
-						if flag11 then
-							flag12 = flag11
-						else
-							local n9 = now + 0.75
-							flag12 = tick() >= n9
-						end
-
-						return flag12
-					end)
-				end
-
-				if animationId:match("13813955149") then
-					local position = humanoidRootPart.Position
-
-					if (fn22() - position).Magnitude <= 25 then
-						getgenv().desync = { CFrame = CFrame.new(9e9, 9e9, 9e9) }
-						task.wait(0.75)
-						getgenv().desync = nil
-					end
-
-					local connection2 = nil
-
-					connection2 = workspace.Thrown.ChildAdded:Connect(function(child)
-						if child:IsA("MeshPart") and child.Name:lower() == "trash can" then
-							connection2:Disconnect()
-							local now = tick()
-
-							fn19(function()
-								local position2 = child.Position
-								local flag11 = (fn22() - position2).Magnitude > 25
-								local flag12
-
-								if flag11 then
-									flag12 = flag11
-								else
-									local n9 = now + 2
-									flag12 = tick() >= n9
-								end
-
-								return flag12
-							end)
-						end
-					end)
-				end
-
-				if animationId:match("15128849047") then
-					local now = tick()
-
-					fn19(function()
-						local position = humanoidRootPart.Position
-						local flag11 = (fn22() - position).Magnitude > 100 or fn18(humanoid, "15123665491")
-
-						if not flag11 then
-							local n9 = now + 3
-							flag11 = tick() >= n9
-						end
-
-						return flag11
-					end)
-				end
-
-				if animationId:match("15391323441") then
-					task.wait(5.5)
-					local now = tick()
-
-					fn19(function()
-						local position = humanoidRootPart.Position
-						local flag11 = (fn22() - position).Magnitude > 125
-						local flag12
-
-						if flag11 then
-							flag12 = flag11
-						else
-							local n9 = now + 1
-							flag12 = tick() >= n9
-						end
-
-						return flag12
-					end)
-				end
-
-				if animationId:match("16082123712") then
-					task.wait(2.5)
-					local now = tick()
-
-					fn19(function()
-						local position = humanoidRootPart.Position
-						local flag11 = (fn22() - position).Magnitude > 50
-						local flag12
-
-						if flag11 then
-							flag12 = flag11
-						else
-							local n9 = now + 1.5
-							flag12 = tick() >= n9
-						end
-
-						return flag12
-					end)
-				end
-
-				if animationId:match("14719290328") then
-					local position = humanoidRootPart.Position
-
-					if (fn22() - position).Magnitude <= 50 then
-						getgenv().desync = { CFrame = CFrame.new(9e9, 9e9, 9e9) }
-					end
-
-					task.wait(0.5)
-
-					if arg3.IsPlaying then
-						local now = tick()
-
-						fn19(function()
-							local position2 = humanoidRootPart.Position
-							local flag11 = (fn22() - position2).Magnitude > 50 or fn20(humanoid2)
-
-							if not flag11 then
-								local n9 = now + 3.5
-								flag11 = tick() >= n9
-							end
-
-							return flag11 or not arg3.IsPlaying
-						end)
-					end
-				end
-
-				if animationId:match("15520132233") then
-					local now = tick()
-
-					fn19(function()
-						local position = humanoidRootPart.Position
-						local flag11 = (fn22() - position).Magnitude > 50 or fn20(humanoid2)
-
-						if not flag11 then
-							local n9 = now + 3.3
-							flag11 = tick() >= n9
-						end
-
-						return flag11 or not arg3.IsPlaying
-					end)
-
-					repeat
-						task.wait()
-					until now + 5.5 <= tick()
-
-					local now2 = tick()
-
-					fn19(function()
-						local position = humanoidRootPart.Position
-						local flag11 = (fn22() - position).Magnitude > 100 or fn20(humanoid2)
-
-						if not flag11 then
-							local n9 = now2 + 1
-							flag11 = tick() >= n9
-						end
-
-						return flag11 or not arg3.IsPlaying
-					end)
-				end
-
-				if animationId:match("15676072469") then
-					local v4, v5, v6 = fn21(Vector3.new(50, 10, 150))
-					local now = tick()
-
-					while true do
-						v4.CFrame = humanoidRootPart.CFrame * CFrame.new(0, 0, -75)
-
-						if v5() and not fn20(humanoid2) then
-							getgenv().desync = { CFrame = cframe }
-						else
-							getgenv().desync = nil
-						end
-
-						RunService.RenderStepped:Wait()
-						if not (tick() >= now + 2 or not arg3.IsPlaying) then
-							continue
-						end
-						break
-					end
-
-					getgenv().desync = nil
-					v6()
-				end
-
-				if animationId:match("16057411888") then
-					task.wait(4.25)
-					local now = tick()
-
-					fn19(function()
-						local position = humanoidRootPart.Position
-						local flag11 = (fn22() - position).Magnitude > 50
-						local flag12
-
-						if flag11 then
-							flag12 = flag11
-						else
-							local n9 = now + 2
-							flag12 = tick() >= n9
-						end
-
-						return flag12
-					end)
-				end
-
-				if animationId:match("18435535291") then
-					task.wait(4.25)
-					local now = tick()
-
-					fn19(function()
-						local position = humanoidRootPart.Position
-						local flag11 = (fn22() - position).Magnitude > 100
-						local flag12
-
-						if flag11 then
-							flag12 = flag11
-						else
-							local n9 = now + 1.25
-							flag12 = tick() >= n9
-						end
-
-						return flag12
-					end)
-				end
-
-				if animationId:match("17857788598") then
-					task.wait(0.65)
-
-					if arg3.IsPlaying then
-						local part = Instance.new("Part", workspace)
-						part.Anchored = true
-						part.Size = Vector3.new(35, 2048, 35)
-						part.CanCollide = false
-						part.Transparency = 1
-						local flag11 = false
-
-						local connection2 = part.Touched:Connect(function(hit)
-							if hit == humanoidRootPart2 or hit == getgenv().InvisPart30 then
-								flag11 = true
-							end
-						end)
-
-						local connection3 = part.TouchEnded:Connect(function(hit)
-							if hit == humanoidRootPart2 or hit == getgenv().InvisPart30 then
-								flag11 = false
-							end
-						end)
-
-						local now = tick()
-
-						while true do
-							part.CFrame = humanoidRootPart.CFrame
-
-							if flag11 and not fn18(humanoid, "15128849047") then
-								getgenv().desync = { CFrame = CFrame.new(9e9, 9e9, 9e9) }
-							else
-								getgenv().desync = nil
-							end
-
-							RunService.RenderStepped:Wait()
-							if not (tick() >= now + 0.85 or not arg3.IsPlaying) then
-								continue
-							end
-							break
-						end
-
-						getgenv().desync = nil
-						connection2:Disconnect()
-						connection3:Disconnect()
-
-						pcall(function()
-							part:Destroy()
-						end)
-					end
-				end
-
-				if animationId:match("129651400898906") then
-					task.wait(0.5)
-					local cFrame2 = humanoidRootPart.CFrame
-					local now = tick()
-
-					fn19(function()
-						local position = humanoidRootPart.Position
-						local flag11 = (fn22() - position).Magnitude > 75
-
-						if not flag11 then
-							local n9 = now + 1.25
-							flag11 = tick() >= n9
-						end
-
-						return flag11 or not arg3.IsPlaying
-					end)
-
-					task.wait(1)
-					local now2 = tick()
-
-					fn19(function()
-						local position = cFrame2.Position
-						local flag11 = (fn22() - position).Magnitude > 75
-						local flag12
-
-						if flag11 then
-							flag12 = flag11
-						else
-							local n9 = now2 + 1.75
-							flag12 = tick() >= n9
-						end
-
-						return flag12
-					end)
-				end
-
-				if animationId:match("18896229321") then
-					local now = tick()
-
-					fn19(function()
-						local position = humanoidRootPart.Position
-						local flag11 = (fn22() - position).Magnitude > 15 or isCountering(humanoid)
-						local flag12
-
-						if flag11 then
-							flag12 = flag11
-						else
-							local n9 = now + 3.5
-							flag12 = tick() >= n9
-						end
-
-						return flag12 or not arg3.IsPlaying
-					end)
-
-					task.wait(1)
-
-					if arg3.IsPlaying then
-						local position = humanoidRootPart.Position
-
-						if (fn22() - position).Magnitude <= 25 then
-							local now2 = tick()
-
-							fn19(function()
-								local position2 = humanoidRootPart.Position
-								local flag11 = (fn22() - position2).Magnitude > 25
-								local flag12
-
-								if flag11 then
-									flag12 = flag11
-								else
-									local n9 = now2 + 2
-									flag12 = tick() >= n9
-								end
-
-								return flag12 or not arg3.IsPlaying
-							end)
-						end
-					end
-				end
-
-				if animationId:match("18897119503") then
-					local now = tick()
-
-					fn19(function()
-						local position = humanoidRootPart.Position
-						local flag11 = (fn22() - position).Magnitude > 50
-						local flag12
-
-						if flag11 then
-							flag12 = flag11
-						else
-							local n9 = now + 1.5
-							flag12 = tick() >= n9
-						end
-
-						return flag12
-					end)
-				end
-
-				if animationId:match("106755459092436") or animationId:match("75502010126640") then
-					local now = tick()
-
-					fn19(function()
-						local position = humanoidRootPart.Position
-						local flag11 = (fn22() - position).Magnitude > 50
-						local flag12
-
-						if flag11 then
-							flag12 = flag11
-						else
-							local n9 = now + 2
-							flag12 = tick() >= n9
-						end
-
-						return flag12
-					end)
-				end
-
-				if animationId:match("16515850153") then
-					task.spawn(function()
-						local position = humanoidRootPart.Position
-
-						if (fn22() - position).Magnitude <= 15 then
-							getgenv().desync = { CFrame = CFrame.new(9e9, 9e9, 9e9) }
-						end
-
-						local dotted = workspace.Thrown:WaitForChild("Dotted", 1)
-
-						if dotted then
-							local dots = dotted:WaitForChild("Dots", 1)
-							if not dots then
-								getgenv().desync = nil
-								return
-							end
-							local now = tick()
-							local position2 = dots.Position
-
-							if (fn22() - position2).Magnitude > 20 then
-								getgenv().desync = nil
-							end
-
-							fn19(function()
-								local position3 = dots.Position
-								local flag11 = (fn22() - position3).Magnitude > 20 or fn20(humanoid2)
-								local flag12
-
-								if flag11 then
-									flag12 = flag11
-								else
-									local n9 = now + 4.25
-									flag12 = tick() >= n9
-								end
-
-								return flag12
-							end)
-						else
-							getgenv().desync = nil
-						end
-					end)
-				end
-
-				if animationId:match("16431491215") then
-					local now = tick()
-
-					while true do
-						task.wait()
-						local cFrame2 = humanoidRootPart.CFrame
-						if not ((fn22() - (cFrame2 * CFrame.new(0, 0, -25)).Position).Magnitude <= 25 or fn18(humanoid, "15128849047") or tick() >= now + 0.75) then
-							continue
-						end
-						break
-					end
-
-					if not fn18(humanoid, "15128849047") then
-						fn19(function()
-							local cFrame2 = humanoidRootPart.CFrame
-							local flag11 = (fn22() - (cFrame2 * CFrame.new(0, 0, -20)).Position).Magnitude > 25 or fn18(humanoid, "15128849047")
-
-							if not flag11 then
-								local n9 = now + 0.75
-								flag11 = tick() >= n9
-							end
-
-							return flag11
-						end)
-					end
-				end
-
-				if animationId:match("16597912086") then
-					local now = tick()
-
-					fn19(function()
-						local position = humanoidRootPart.Position
-						local flag11 = (fn22() - position).Magnitude > 15 or isCountering(humanoid)
-						local flag12
-
-						if flag11 then
-							flag12 = flag11
-						else
-							local n9 = now + 0.75
-							flag12 = tick() >= n9
-						end
-
-						return flag12
-					end)
-				end
-
-				if animationId:match("17275150809") then
-					local now = tick()
-
-					fn19(function()
-						local position = humanoidRootPart.Position
-						local flag11 = (fn22() - position).Magnitude > 50
-						local flag12
-
-						if flag11 then
-							flag12 = flag11
-						else
-							local n9 = now + 1
-							flag12 = tick() >= n9
-						end
-
-						return flag12
-					end)
-				end
-
-				if animationId:match("17278415853") and arg2:GetAttribute("Character") == "Esper" then
-					task.wait(11)
-					local now = tick()
-
-					fn19(function()
-						local position = humanoidRootPart.Position
-						local flag11 = (fn22() - position).Magnitude > 100
-						local flag12
-
-						if flag11 then
-							flag12 = flag11
-						else
-							local n9 = now + 6
-							flag12 = tick() >= n9
-						end
-
-						return flag12
-					end)
-				end
-
-				if animationId:match("16734584478") then
-					local now = tick()
-
-					fn19(function()
-						local position = humanoidRootPart.Position
-						local flag11 = (fn22() - position).Magnitude > 75
-						local flag12
-
-						if flag11 then
-							flag12 = flag11
-						else
-							local n9 = now + 5.75
-							flag12 = tick() >= n9
-						end
-
-						return flag12
-					end)
-				end
-
-				if animationId:match("13376869471") then
-					local part = Instance.new("Part", workspace)
-					part.Anchored = true
-					part.Size = Vector3.new(10, 7.5, 60)
-					part.CanCollide = false
-					part.Transparency = 1
-					local flag11 = false
-
-					local connection2 = part.Touched:Connect(function(hit)
-						if hit == humanoidRootPart2 or hit == getgenv().InvisPart30 then
-							flag11 = true
-						end
-					end)
-
-					local connection3 = part.TouchEnded:Connect(function(hit)
-						if hit == humanoidRootPart2 or hit == getgenv().InvisPart30 then
-							flag11 = false
-						end
-					end)
-
-					local now = tick()
-
-					while true do
-						part.CFrame = humanoidRootPart.CFrame * CFrame.new(0, 0, -part.Size.Z / 2)
-						RunService.RenderStepped:Wait()
-						if not (flag11 or tick() >= now + 3 or not arg3.IsPlaying) then
-							continue
-						end
-						break
-					end
-
-					if flag11 then
-						local now2 = tick()
-
-						fn19(function()
-							local flag12 = not flag11
-
-							if not flag12 then
-								local n9 = now2 + 1
-								flag12 = tick() >= n9
-							end
-
-							return flag12 or not arg3.IsPlaying
-						end)
-					end
-
-					connection2:Disconnect()
-					connection3:Disconnect()
-
-					pcall(function()
-						part:Destroy()
-					end)
-				end
-
-				if animationId:match("13294790250") then
-					task.wait(0.5)
-					local now = tick()
-
-					fn19(function()
-						local cFrame2 = humanoidRootPart.CFrame
-						local flag11 = (fn22() - (cFrame2 * CFrame.new(0, 0, -2.5)).Position).Magnitude > 10 or isCountering(humanoid)
-
-						if not flag11 then
-							local n9 = now + 0.75
-							flag11 = tick() >= n9
-						end
-
-						return flag11
-					end)
-				end
-
-				if animationId:match("13632347366") then
-					local now = tick()
-
-					fn19(function()
-						local position = humanoidRootPart.Position
-						local flag11 = (fn22() - position).Magnitude > 75 or fn20(humanoid2)
-						local flag12
-
-						if flag11 then
-							flag12 = flag11
-						else
-							local n9 = now + 1.75
-							flag12 = tick() >= n9
-						end
-
-						return flag12 or not arg3.IsPlaying
-					end)
-				end
-
-				if animationId:match("13723174078") then
-					task.wait(0.5)
-					local now = tick()
-
-					fn19(function()
-						local position = humanoidRootPart.Position
-						local flag11 = (fn22() - position).Magnitude > 50
-						local flag12
-
-						if flag11 then
-							flag12 = flag11
-						else
-							local n9 = now + 2
-							flag12 = tick() >= n9
-						end
-
-						return flag12 or not arg3.IsPlaying
-					end)
-				end
-
-				if animationId:match("13881335713") then
-					task.wait(0.75)
-
-					if arg3.IsPlaying then
-						local part = Instance.new("Part", workspace)
-						part.Anchored = true
-						part.Size = Vector3.new(35, 5, 60)
-						part.CanCollide = false
-						part.Transparency = 1
-						local flag11 = false
-
-						local connection2 = part.Touched:Connect(function(hit)
-							if hit == humanoidRootPart2 or hit == getgenv().InvisPart30 then
-								flag11 = true
-							end
-						end)
-
-						local connection3 = part.TouchEnded:Connect(function(hit)
-							if hit == humanoidRootPart2 or hit == getgenv().InvisPart30 then
-								flag11 = false
-							end
-						end)
-
-						local now = tick()
-
-						while true do
-							part.CFrame = humanoidRootPart.CFrame * CFrame.new(0, 0, -part.Size.Z / 2)
-							RunService.RenderStepped:Wait()
-							if not (flag11 or tick() >= now + 3 or not arg3.IsPlaying) then
-								continue
-							end
-							break
-						end
-
-						if flag11 then
-							local now2 = tick()
-
-							fn19(function()
-								local flag12 = not flag11
-
-								if not flag12 then
-									local n9 = now2 + 1
-									flag12 = tick() >= n9
-								end
-
-								return flag12 or not arg3.IsPlaying
-							end)
-						end
-
-						connection2:Disconnect()
-						connection3:Disconnect()
-
-						pcall(function()
-							part:Destroy()
-						end)
-					end
-				end
-
-				if animationId:match("14721837245") then
-					local now = tick()
-
-					fn19(function()
-						local position = humanoidRootPart.Position
-						local flag11 = (fn22() - position).Magnitude > 25 or fn18(humanoid, "15128849047")
-
-						if not flag11 then
-							local n9 = now + 1.5
-							flag11 = tick() >= n9
-						end
-
-						return flag11 or not arg3.IsPlaying
-					end)
-
-					if now + 1.5 <= tick() then
-						task.wait(1)
-						local now2 = tick()
-
-						fn19(function()
-							local position = humanoidRootPart.Position
-							local flag11 = (fn22() - position).Magnitude > 100
-							local flag12
-
-							if flag11 then
-								flag12 = flag11
-							else
-								local n9 = now2 + 1.5
-								flag12 = tick() >= n9
-							end
-
-							return flag12 or not arg3.IsPlaying
-						end)
-					end
-				end
-
-				if animationId:match("13083332742") then
-					task.wait(1)
-					local part = Instance.new("Part", workspace)
-					part.Anchored = true
-					part.Size = Vector3.new(12.5, 5, 1000)
-					part.CanCollide = false
-					part.Transparency = 1
-
-					task.delay(0.25, function()
-						part.CFrame = humanoidRootPart.CFrame * CFrame.new(0, 0, -part.Size.Z / 2)
-					end)
-
-					local flag11 = false
-
-					local connection2 = part.Touched:Connect(function(hit)
-						if hit == humanoidRootPart2 or hit == getgenv().InvisPart30 then
-							flag11 = true
-						end
-					end)
-
-					local connection3 = part.TouchEnded:Connect(function(hit)
-						if hit == humanoidRootPart2 or hit == getgenv().InvisPart30 then
-							flag11 = false
-						end
-					end)
-
-					local now = tick()
-
-					while true do
-						if flag11 and not fn20(humanoid2) then
-							getgenv().desync = { CFrame = CFrame.new(9e9, 9e9, 9e9) }
-						else
-							getgenv().desync = nil
-						end
-
-						RunService.RenderStepped:Wait()
-						if not (tick() >= now + 4 or not arg3.IsPlaying) then
-							continue
-						end
-						break
-					end
-
-					getgenv().desync = nil
-					connection2:Disconnect()
-					connection3:Disconnect()
-
-					pcall(function()
-						part:Destroy()
-					end)
-				end
-
-				if animationId:match("13146710762") then
-					task.wait(3.25)
-
-					if arg3.IsPlaying then
-						local tbl6 = {}
-						local tbl7 = {}
-						local n9 = CFrame.new(50, 0, -200) * CFrame.Angles(0, -0.26179938779914941, 0)
-						local n10 = CFrame.new(-50, 0, -200) * CFrame.Angles(0, 0.26179938779914941, 0)
-						local cframe2 = CFrame.new
-						tbl7[1] = n9
-						tbl7[2] = n10
-
-						do
-							local values = table.pack(cframe2(0, 0, -200))
-							table.move(values, 1, values.n, 3, tbl7)
-						end
-
-						local flag11 = false
-						local tbl8 = {}
-
-						for _, v4 in ipairs(tbl7) do
-							local part = Instance.new("Part", workspace)
-							part.Anchored = true
-							part.Size = Vector3.new(100, 75, 400)
-							part.CanCollide = false
-							part.Transparency = 1
-							part.CFrame = humanoidRootPart.CFrame * v4
-							table.insert(tbl6, part)
-
-							table.insert(tbl8, part.Touched:Connect(function(hit)
-								if hit == humanoidRootPart2 or hit == getgenv().InvisPart30 then
-									flag11 = true
-								end
-							end))
-
-							table.insert(tbl8, part.TouchEnded:Connect(function(hit)
-								if hit == humanoidRootPart2 or hit == getgenv().InvisPart30 then
-									flag11 = false
-								end
-							end))
-						end
-
-						local now = tick()
-
-						while true do
-							if flag11 and not fn20(humanoid2) then
-								getgenv().desync = { CFrame = CFrame.new(9e9, 9e9, 9e9) }
-							else
-								getgenv().desync = nil
-							end
-
-							RunService.RenderStepped:Wait()
-							if not (tick() >= now + 6 or not arg3.IsPlaying) then
-								continue
-							end
-							break
-						end
-
-						getgenv().desync = nil
-
-						for _, v4 in ipairs(tbl8) do
-							v4:Disconnect()
-						end
-
-						for _, v4 in ipairs(tbl6) do
-							pcall(function()
-								v4:Destroy()
-							end)
-						end
-					end
-				end
-
-				if animationId:match("11343318134") then
-					task.wait(7.5)
-					if not arg3.IsPlaying then
-						return
-					end
-					local tbl6 = {}
-					local tbl7 = {}
-					local n9 = CFrame.new(60, 0, -250) * CFrame.Angles(0, -0.26179938779914941, 0)
-					local n10 = CFrame.new(-60, 0, -250) * CFrame.Angles(0, 0.26179938779914941, 0)
-					local cframe2 = CFrame.new
-					tbl7[1] = n9
-					tbl7[2] = n10
-
-					do
-						local values = table.pack(cframe2(0, 0, -250))
-						table.move(values, 1, values.n, 3, tbl7)
-					end
-
-					local tbl8 = { false, false, false }
-					local tbl9 = {}
-
-					for i in ipairs(tbl7) do
-						local part = Instance.new("Part", workspace)
-						part.Anchored = true
-						part.Size = Vector3.new(125, 5, 500)
-						part.CanCollide = false
-						part.Transparency = 1
-						table.insert(tbl6, part)
-						local v4 = i
-
-						table.insert(tbl9, part.Touched:Connect(function(hit)
-							if hit == humanoidRootPart2 or hit == getgenv().InvisPart30 then
-								tbl8[v4] = true
-							end
-						end))
-
-						table.insert(tbl9, part.TouchEnded:Connect(function(hit)
-							if hit == humanoidRootPart2 or hit == getgenv().InvisPart30 then
-								tbl8[v4] = false
-							end
-						end))
-					end
-
-					local now = tick()
-
-					while true do
-						for i, v4 in ipairs(tbl6) do
-							v4.CFrame = humanoidRootPart.CFrame * tbl7[i]
-						end
-
-						if tbl8[1] or tbl8[2] or tbl8[3] then
-							getgenv().desync = { CFrame = CFrame.new(9e9, 9e9, 9e9) }
-						else
-							getgenv().desync = nil
-						end
-
-						RunService.RenderStepped:Wait()
-						if not (tick() >= now + 2.5 or not arg3.IsPlaying) then
-							continue
-						end
-						break
-					end
-
-					getgenv().desync = nil
-
-					for _, v4 in ipairs(tbl9) do
-						v4:Disconnect()
-					end
-
-					for _, v4 in ipairs(tbl6) do
-						pcall(function()
-							v4:Destroy()
-						end)
-					end
-				end
-			end)
-		end)
-	end
-
-	local function fn18(arg)
-		if arg == localPlayer then
-			return
+			end
+		elseif check == 2 then
+			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("Alchemist", "3")
 		end
-
-		if arg.Character then
-			task.spawn(fn17, arg, arg.Character)
-		end
-
-		tbl5[arg] = arg.CharacterAdded:Connect(function(character)
-			task.spawn(fn17, arg, character)
-		end)
 	end
+end
 
-	for _, player in pairs(Players:GetPlayers()) do
-		task.spawn(fn18, player)
-	end
+CheckMonster = function(name)
+	return workspace.Enemies:FindFirstChild(name) or game.ReplicatedStorage:FindFirstChild(name)
+end
 
-	Players.PlayerAdded:Connect(function(player)
-		if player == localPlayer then
-			return
+MinkQuestStage = 0
+HumanQuestStage = 0
+DoRaceV3 = function()
+	warn("race v3")
+	if not PLACE_ID.sea2() then
+		while true do
+			warn("Teleport to sea 2 to do race v3")
+			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("TravelDressrosa")
+			task.wait(5)
 		end
+	end
+	local race = plr.Data.Race.Value
+	local check = game.ReplicatedStorage.Remotes.CommF_:InvokeServer("Wenlocktoad", "1")
+	if check == 0 then
+		game.ReplicatedStorage.Remotes.CommF_:InvokeServer("Wenlocktoad", "2")
+	elseif check == 1 then
+		if race == "Human" then
+			if HumanQuestStage == 0 then
+				if CheckMonster("Jeremy") then
+					KillMonster("Jeremy")
+					HumanQuestStage = 1
+				else
+					tween(CFrame.new(2333.209228515625, 449.2427062988281, 699.5128784179688), 300).Completed:Wait()
+				end
+			elseif HumanQuestStage == 1 then
+				if CheckMonster("Diamond") then
+					KillMonster("Diamond")
+					HumanQuestStage = 2
+				else
+					tween(CFrame.new(-1713.5589599609375, 198.99554443359375, -104.31584167480469), 300).Completed:Wait()
+				end
+			elseif HumanQuestStage == 2 then
+				if CheckMonster("Orbitus") then
+					KillMonster("Orbitus")
+					HumanQuestStage = 3
+				else
+					tween(CFrame.new(-2148.7568359375, 73.27831268310547, -4304.4130859375), 300).Completed:Wait()
+				end
+			elseif HumanQuestStage == 3 then
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer("Wenlocktoad", "3")
+			end
+		elseif race == "Rabbit" then
+			for _, v in next, workspace.ChestModels:GetChildren() do
+				if MinkQuestStage < 30 then
+					tween(v.WorldPivot.Position, 350).Completed:Wait()
+					MinkQuestStage = MinkQuestStage + 1
+				elseif MinkQuestStage >= 30 then
+					game.ReplicatedStorage.Remotes.CommF_:InvokeServer("Wenlocktoad", "3")
+				end
+			end
+		elseif race == "Fishman" then
+			repeat
+				Seabeast()
+				task.wait(1)
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer("Wenlocktoad", "3")
+			until getRaceGrade() == "V3" or not string.find(race, "Fish")
+		end
+	elseif check == 2 then
+		game.ReplicatedStorage.Remotes.CommF_:InvokeServer("Wenlocktoad", "3")
+	end
+end
 
-		task.spawn(function()
-			local now = tick()
-
+TRAVEL_TO = {
+	sea1 = function()
+		if not PLACE_ID.sea1() then
 			while true do
-				RunService.RenderStepped:Wait()
-				if not (player:GetAttribute("PreloadDone") or tick() >= now + 30) then
-					continue
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer("TravelMain")
+				task.wait(10)
+			end
+		end
+	end,
+	sea2 = function()
+		if not PLACE_ID.sea2() then
+			while true do
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer("TravelDressrosa")
+				task.wait(10)
+			end
+		end
+	end,
+	sea3 = function()
+		if not PLACE_ID.sea3() then
+			while true do
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer("TravelZou")
+				task.wait(10)
+			end
+		end
+	end
+}
+
+GetGodHuman = function()
+	SetStatus("Get Godhuman")
+	local check = game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuyGodhuman", true)
+	if check ~= 0 and check ~= 1 then
+		for i, v in { "Dragon Scale", "Fish Tail", "Mystic Droplet", "Magma Ore" } do
+			local max = 0
+			if (i % 2) > 0 then
+				max = 10
+			else
+				max = 20
+			end
+			if GetMaterial(v) < max then
+				if (i == 1 or i == 2) and not PLACE_ID.sea3() then
+					TRAVEL_TO.sea3()
+				elseif (i == 3 or i == 4) and not PLACE_ID.sea2() then
+					warn("tp to sea 2 to farm material")
+					TRAVEL_TO.sea2()
 				end
+				repeat
+					warn('farming',v,GetMaterial(v)..'/'..max)
+					FarmMaterial(v)
+					task.wait(0.2)
+				until GetMaterial(v) >= max
+			end
+		end
+		TRAVEL_TO.sea3()
+		TweenToMeleeBuyer("Godhuman")
+		game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuyGodhuman", true)
+		game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuyGodhuman")
+	else
+		TRAVEL_TO.sea3()
+		TweenToMeleeBuyer("Godhuman")
+		game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuyGodhuman")
+	end
+end
+
+GetSaber = function()
+	SetStatus("Get Saber")
+	TRAVEL_TO.sea1()
+	game.ReplicatedStorage.Remotes.CommF_:InvokeServer("AbandonQuest")
+	local data = game.ReplicatedStorage.Remotes.CommF_:InvokeServer("ProQuestProgress")
+	if data.UsedRelic == false then
+		if workspace.Map.Jungle.QuestPlates.Door.Transparency == 0 then
+			for _, v in pairs(workspace.Map.Jungle.QuestPlates:GetChildren()) do
+				if v:IsA("Model") and string.find(v.Name, "Plate") then
+					firetouchinterest(v.Button, character.HumanoidRootPart, 1)
+					firetouchinterest(v.Button, character.HumanoidRootPart, 0)
+					-- tween(v:GetPivot().Position,350).Completed:Wait()
+				end
+			end
+		else
+			if data.UsedTorch == false then
+				if plr.Backpack:FindFirstChild("Torch") or character:FindFirstChild("Torch") then
+					game.ReplicatedStorage.Remotes.CommF_:InvokeServer("ProQuestProgress", "DestroyTorch")
+				else
+					game.ReplicatedStorage.Remotes.CommF_:InvokeServer("ProQuestProgress", "GetTorch")
+				end
+			else
+				if data.UsedCup then
+					if data.TalkedSon and data.KilledMob then
+						if not data.UsedRelic then
+							game.ReplicatedStorage.Remotes.CommF_:InvokeServer("ProQuestProgress", "RichSon")
+							if not character:FindFirstChild("Relic") then
+								character.Humanoid:EquipTool(plr.Backpack:FindFirstChild("Relic"))
+							end
+							game.ReplicatedStorage.Remotes.CommF_:InvokeServer("ProQuestProgress", "PlaceRelic")
+						end
+					elseif data.TalkedSon == false then
+						game.ReplicatedStorage.Remotes.CommF_:InvokeServer("ProQuestProgress", "RichSon")
+					elseif data.KilledMob == false then
+						if CheckMonster("Mob Leader") then
+							KillMonster("Mob Leader")
+						end
+					end
+				else
+					game.ReplicatedStorage.Remotes.CommF_:InvokeServer("ProQuestProgress", "GetCup")
+					if not character:FindFirstChild("Cup") then
+						character.Humanoid:EquipTool(plr.Backpack:FindFirstChild("Cup"))
+					end
+					game.ReplicatedStorage.Remotes.CommF_:InvokeServer("ProQuestProgress", "FillCup", character.Cup)
+					game.ReplicatedStorage.Remotes.CommF_:InvokeServer("ProQuestProgress", "SickMan")
+				end
+			end
+		end
+	else
+		if CheckMonster("Saber Expert") then
+			KillMonster("Saber Expert")
+		else
+			tween(
+				game.ReplicatedStorage.FortBuilderReplicatedSpawnPositionsFolder["Saber Expert"].CFrame
+					* CFrame.new(0, 15, 0),
+				350
+			)
+		end
+	end
+end
+
+DoBartiloQuest = function()
+	SetStatus("Doing Bartilo Quest")
+	if not PLACE_ID.sea2() then
+		while true do
+			warn("Teleport to sea 2 to do bartilo quest")
+			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("TravelDressrosa")
+			task.wait(7.5)
+		end
+	end
+	local function checkKilledBanit()
+		return game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BartiloQuestProgress").KilledBandits
+	end
+	local data = game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BartiloQuestProgress", "Bartilo")
+	if checkKilledBanit() == false then
+		repeat
+			if QuestController.CurrentQuestName ~= "BartiloQuest" then
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer("StartQuest", "BartiloQuest", 1)
+			end
+			if workspace.Enemies:FindFirstChild("Swan Pirate") then
+				for _, v in pairs(workspace.Enemies:GetChildren()) do
+					if
+						v.Name == "Swan Pirate"
+						and v:FindFirstChildOfClass("Humanoid")
+						and v.Humanoid.Health > 0
+						and v.PrimaryPart
+					then
+						repeat
+							task.wait()
+							if
+								not v
+								or not v.PrimaryPart
+								or not v:FindFirstChildOfClass("Humanoid")
+								or v.Humanoid.Health <= 0
+							then
+								break
+							end
+							tween(v.PrimaryPart.Position + Vector3.new(0, 20, 10), 350)
+							if plr:DistanceFromCharacter(v.PrimaryPart.Position) <= 200 then
+								tween(v.PrimaryPart.Position + Vector3.new(0, 20, 10), math.huge)
+								equipWeapon()
+								bringMob(v.Name)
+								FastAttack()
+							end
+						until not v or not v.PrimaryPart or v.Humanoid.Health <= 0
+					end
+				end
+			else
+				tween(CFrame.new(932.624451, 156.106079, 1180.27466), 350).Completed:Wait()
+			end
+		until checkKilledBanit()
+	elseif data == 1 then
+		if CheckMonster("Jeremy") then
+			KillMonster("Jeremy")
+		else
+			tween(Vector3.new(2129, 469, 779), 300).Completed:Wait()
+		end
+	elseif data == 2 then
+		for i = 1, 8 do
+			firetouchinterest(workspace.Map.Dressrosa.BartiloPlates["Plate" .. i], character.PrimaryPart, 0)
+			task.wait(0.1)
+			firetouchinterest(workspace.Map.Dressrosa.BartiloPlates["Plate" .. i], character.PrimaryPart, 1)
+		end
+	end
+end
+CheckDataLevel = function()
+	local lv = plr.Data.Level.Value
+	if lv < 10 then
+		return 1
+	elseif lv < 70 then
+		return 2
+	elseif lv < 120 then
+		return 3
+	else
+		return 4
+	end
+end
+FarmLevelLogic = function()
+	local levelData = CheckDataLevel()
+	if levelData == 2 then
+		local currentLocation = plr:GetAttribute("CurrentLocation")
+		if
+			PLACE_ID.sea1()
+			and (not currentLocation or (currentLocation ~= "Skylands" and currentLocation ~= "Upper Skylands"))
+		then
+			Teleport("sky 3")
+			task.wait(1)
+		end
+		local foundMob = false
+		for _, v in
+			{
+				workspace.Enemies,
+				game.ReplicatedStorage,
+			}
+		do
+			for i, v2 in v:GetChildren() do
+				if v2:IsA("Model") then
+					local hrp = v2:FindFirstChild("HumanoidRootPart") or v2.PrimaryPart
+					if
+						v2.Name == "Shanda"
+						and hrp
+						and v2:FindFirstChildOfClass("Humanoid")
+						and v2:FindFirstChildOfClass("Humanoid").Health > 0
+					then
+						foundMob = true
+						repeat
+							task.wait()
+							local t = tween(hrp.Position + Vector3.new(0, 20, 5), 350)
+							if plr:DistanceFromCharacter(hrp.Position) <= 160 then
+								if t then
+									t:Cancel()
+								end
+								tween(hrp.Position + Vector3.new(0, 20, 5), math.huge)
+								if plr:DistanceFromCharacter(hrp.Position) <= 40 then
+									bringMob(v2.Name)
+									equipWeapon()
+									FastAttack()
+								end
+							end
+						until not v2 or not v2:FindFirstChildOfClass("Humanoid") or v2.Humanoid.Health == 0
+						pcall(function()
+							v2:Destroy()
+						end)
+						if not CheckMonster("Shanda") then
+							break
+						end
+					end
+				end
+			end
+			if foundMob then
 				break
 			end
-
-			if player and player.Parent then
-				if player.Character then
-					task.spawn(fn17, player, player.Character)
-				end
-
-				tbl5[player] = player.CharacterAdded:Connect(function(character)
-					task.spawn(fn17, player, character)
-				end)
-			end
-		end)
-	end)
-
-	Players.PlayerRemoving:Connect(function(player)
-		if tbl4[player] then
-			pcall(function()
-				tbl4[player]:Disconnect()
-			end)
-
-			tbl4[player] = nil
 		end
-
-		if tbl5[player] then
-			pcall(function()
-				tbl5[player]:Disconnect()
-			end)
-
-			tbl5[player] = nil
-		end
-	end)
-
-	local function fn19()
-		local character = localPlayer.Character
-
-		if sethiddenproperty then
-			if character and character.Parent then
-				pcall(function()
-					sethiddenproperty(character.HumanoidRootPart, "PhysicsRepRootPart", nil)
-				end)
+		if not foundMob then
+			local n = game.ReplicatedStorage.FortBuilderReplicatedSpawnPositionsFolder:FindFirstChild("Shanda")
+			if n then
+				tween(n:GetPivot().Position + Vector3.new(0, 25, 0), 350).Completed:Wait()
 			end
 		end
-
-		if character and character.Parent then
-			pcall(function()
-				if currentCamera then
-					character:SetAttribute("NoHeadLerp", false)
-
-					if character.Humanoid then
-						currentCamera.CameraSubject = character.Humanoid
+	elseif levelData == 3 then
+		local currentLocation = plr:GetAttribute("CurrentLocation")
+		if
+			PLACE_ID.sea1()
+			and (not currentLocation or (currentLocation ~= "Skylands" and currentLocation ~= "Upper Skylands"))
+		then
+			Teleport("sky 2")
+			task.wait(1.5)
+			return
+		end
+		local foundMob = false
+		for _, v in
+			{
+				workspace.Enemies,
+				game.ReplicatedStorage,
+			}
+		do
+			for i, v2 in v:GetChildren() do
+				if v2:IsA("Model") then
+					local hrp = v2:FindFirstChild("HumanoidRootPart") or v2.PrimaryPart
+					if
+						v2.Name == "God's Guard"
+						and hrp
+						and v2:FindFirstChildOfClass("Humanoid")
+						and v2:FindFirstChildOfClass("Humanoid").Health > 0
+					then
+						foundMob = true
+						repeat
+							task.wait()
+							local t = tween(hrp.Position + Vector3.new(0, 25, 5), 350)
+							if plr:DistanceFromCharacter(hrp.Position) <= 160 then
+								if t then
+									t:Cancel()
+								end
+								tween(hrp.Position + Vector3.new(0, 25, 5), math.huge)
+								if plr:DistanceFromCharacter(hrp.Position) <= 40 then
+									bringMob(v2.Name)
+									equipWeapon()
+									FastAttack()
+								end
+							end
+						until not v2
+							or not v2.Parent
+							or not v2:FindFirstChildOfClass("Humanoid")
+							or v2:FindFirstChildOfClass("Humanoid").Health <= 0
+							or not v2.Name:find("God's Guard")
+						pcall(function()
+							v2:Destroy()
+						end)
+						if not CheckMonster("God's Guard") then
+							break
+						end
 					end
 				end
-			end)
+			end
+			if foundMob then
+				break
+			end
+		end
+		if not foundMob then
+			local n = game.ReplicatedStorage.FortBuilderReplicatedSpawnPositionsFolder:FindFirstChild("God's Guard")
+			if n then
+				tween(n:GetPivot().Position + Vector3.new(0, 25, 0), 350).Completed:Wait()
+			end
+		end
+	elseif levelData == 4 or levelData == 1 then
+		if GetMonsterName() then
+			for _, v2 in
+				{
+					workspace.Enemies,
+					game.ReplicatedStorage,
+				}
+			do
+				for _, v in next, v2:GetChildren() do
+					if
+						v.Name == GetMonsterName()
+						and v.PrimaryPart
+						and v:FindFirstChildOfClass("Humanoid")
+						and v:FindFirstChildOfClass("Humanoid").Health > 0
+					then
+						local startKillThisNPC = tick()
+						repeat
+							task.wait()
+							takeQuest()
+							local t = tween(v:GetPivot().Position + Vector3.new(0, 20, 5), 350)
+							if plr:DistanceFromCharacter(v:GetPivot().Position) <= 160 then
+								if t then
+									t:Cancel()
+								end
+								tween(v:GetPivot().Position + Vector3.new(0, 20, 5), math.huge)
+								if plr:DistanceFromCharacter(v:GetPivot().Position) <= 40 then
+									bringMob(v.Name)
+									equipWeapon()
+									FastAttack()
+								end
+							end
+						until not v
+							or not v.PrimaryPart
+							or not v:FindFirstChildOfClass("Humanoid")
+							or v:FindFirstChildOfClass("Humanoid").Health <= 0
+							or v.Name ~= GetMonsterName()
+							or (tick() - startKillThisNPC) >= 90
+						pcall(function()
+							v:Destroy()
+						end)
+						if not CheckMonster(GetMonsterName()) then
+							break
+						end
+					end
+				end
+			end
+		else
+			takeQuest()
+			for _, v in
+				{
+					game.ReplicatedStorage.FortBuilderReplicatedSpawnPositionsFolder,
+					workspace._WorldOrigin.EnemySpawns,
+				}
+			do
+				local qData = QuestController.CurrentQuest
+				for __, v2 in ipairs(v:GetChildren()) do
+					if not v2.Name:find("Boss") and qData == v2.Name then
+						repeat
+							task.wait()
+							if PLACE_ID.sea1() and qData == "Shanda" then
+								tween(Vector3.new(-7783, 5576, -519), 300)
+							else
+								if
+									PLACE_ID.sea1()
+									and (
+										string.find(qData, "Fish")
+										and plr:GetAttribute("CurrentLocation") ~= "Underwater City"
+									)
+								then
+									Teleport("Fish Entrance")
+								elseif
+									PLACE_ID.sea1()
+									and (
+										not string.find(qData, "Fish")
+										and plr:GetAttribute("CurrentLocation") == "Underwater City"
+									)
+								then
+									Teleport("Fish Leave")
+								elseif
+									PLACE_ID.sea1()
+									and (string.find(qData, "Sky Bandit") or string.find(qData, "Dark Master") or string.find(
+										qData,
+										"God's"
+									))
+									and plr:GetAttribute("CurrentLocation") ~= "Skylands"
+								then
+									Teleport("sky 1")
+								elseif
+									PLACE_ID.sea1()
+									and (
+										string.find(qData, "Shanda")
+										or string.find(qData, "Sky")
+											and plr:GetAttribute("CurrentLocation") ~= "Skylands"
+									)
+								then
+									Teleport("sky 3")
+								elseif
+									PLACE_ID.sea2()
+									and (
+										string.find(qData, "Ship")
+										and plr:GetAttribute("CurrentLocation") ~= "Cursed Ship"
+									)
+								then
+									Teleport("Mansion")
+								end
+								tween(v2:GetPivot().Position + Vector3.new(0, 25, 0), 350)
+							end
+							task.wait(0.5)
+						until GetMonsterName()
+						break
+					end
+				end
+			end
+			task.wait(0.25)
+		end
+	end
+end
 
-			local now = tick()
-
-			repeat
-				pcall(function()
-					character.HumanoidRootPart.CFrame = CFrame.new(character.HumanoidRootPart.Position)
-				end)
-
-				RunService.Heartbeat:Wait()
-			until tick() - now > 0.15
-
-			pcall(function()
-				character.HumanoidRootPart.AssemblyLinearVelocity = Vector3.zero
-			end)
-
-			pcall(function()
-				character.HumanoidRootPart.AssemblyAngularVelocity = Vector3.zero
-			end)
-
-			pcall(function()
-				character.HumanoidRootPart.Velocity = Vector3.zero
-			end)
-
-			pcall(function()
-				character.HumanoidRootPart.RotVelocity = Vector3.zero
-			end)
-
-			local humanoid = character:FindFirstChildOfClass("Humanoid")
-
-			if humanoid then
-				pcall(function()
-					humanoid.AutoRotate = true
-				end)
+boneNPCs = {
+	"Reborn Skeleton",
+	"Living Zombie",
+	"Demonic Soul",
+	"Posessed Mummy",
+}
+FarmBoneLogic = function()
+	local mob = nil
+	local min = math.huge
+	for _, v in next, workspace.Enemies:GetChildren() do
+		if
+			v.PrimaryPart
+			and v:FindFirstChildOfClass("Humanoid")
+			and v.Humanoid.Health > 0
+			and table.find(boneNPCs, v.Name)
+		then
+			local dist = plr:DistanceFromCharacter(v.PrimaryPart.Position)
+			if dist < min then
+				min = dist
+				mob = v
 			end
 		end
 	end
-
-	local function fn20()
-		local now = nil
-		local tbl6 = { { Goal = "LeftClick", MousePos = CFrame.new(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) } }
-		local tbl7 = { { Goal = "LeftClickRelease" } }
-		local tbl8 = { { Mobile = true, Goal = "LeftClick", MousePos = CFrame.new(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) } }
-
-		local tbl9 = {
-			{
-				Dash = Enum.KeyCode.W,
-				Key = Enum.KeyCode.Q,
-				Goal = "KeyPress",
-				MousePos = CFrame.new(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
-			},
-		}
-
-		local tbl10 = {
-			"17799224866",
-			"17838006839",
-			"17838619895",
-			"17857788598",
-			"17857880283",
-			"18179181663",
-			"18182425133",
-			"18464351556",
-			"18464356233",
-			"18464372850",
-			"18464362124",
-			"136370737633649",
-			"130301810149072",
-			"17889290569",
-			"10479335397",
-			"18896229321",
-		}
-
-		local function fn21(arg)
-			if not arg then
-				return false
+	if
+		mob
+		and mob.PrimaryPart
+		and mob:FindFirstChildOfClass("Humanoid")
+		and mob:FindFirstChildOfClass("Humanoid").Health > 0
+	then
+		takeQuestBone(mob.Name)
+		startKillThisNPC = tick()
+		repeat
+			task.wait()
+			tween(mob.PrimaryPart.CFrame * CFrame.new(0, 15, 5), 350)
+			if plr:DistanceFromCharacter(mob.PrimaryPart.Position) <= 210 then
+				tween(mob.PrimaryPart.CFrame * CFrame.new(0, 15, 5), math.huge)
+				if plr:DistanceFromCharacter(mob.PrimaryPart.Position) <= 30 then
+					bringMob(mob.Name)
+					equipWeapon()
+					FastAttack()
+				end
 			end
+		until not mob or not mob.PrimaryPart or not mob:FindFirstChildOfClass("Humanoid") or mob.Humanoid.Health <= 0 or (tick() - startKillThisNPC) >= 90
+	else
+		tween(CFrame.new(-9515, 164, 5786), 350).Completed:Wait()
+	end
+end
 
-			for _, v3 in pairs(arg:GetPlayingAnimationTracks()) do
-				local animationId = v3.Animation.AnimationId
+FarmKataLogic = function()
+	TRAVEL_TO.sea3()
+	if plr:DistanceFromCharacter(Vector3.new(-2132, 70, -12319)) >= 1200 and not getCakePrince() then
+		tween(CFrame.new(-2251, 146, -12196), 350).Completed:Wait()
+	end
+	if getCakePrince() then
+		local Target = getCakePrince()
+		repeat
+			if plr:DistanceFromCharacter(Target.PrimaryPart.CFrame.Position) >= 1200 and getCakePrince() then
+				StopTween()
+				tween(workspace.Map.CakeLoaf.BigMirror.Main.CFrame, 350).Completed:Wait()
+				task.wait(0.75)
+			end
+			tween(Target.PrimaryPart.CFrame * CFrame.new(0, 17.5, 10), 350)
+			if plr:DistanceFromCharacter(Target.PrimaryPart.CFrame.Position) <= 200 then
+				tween(Target.PrimaryPart.CFrame * CFrame.new(0, 17.5, 10), math.huge)
+				if plr:DistanceFromCharacter(Target.PrimaryPart.CFrame.Position) <= 40 then
+					equipWeapon()
+					FastAttack()
+				end
+			end
+			task.wait()
+		until not Target or not getCakePrince() or character.Humanoid.Health <= 0
+	else
+		local mob = nil
+		local min = math.huge
+		for _, v in next, workspace.Enemies:GetChildren() do
+			if v:FindFirstChild("HumanoidRootPart") and v:FindFirstChild("Humanoid") and v.Humanoid.Health > 0 then
+				local dist = plr:DistanceFromCharacter(v.HumanoidRootPart.Position)
+				if dist < min then
+					min = dist
+					mob = v
+				end
+			end
+		end
+		if
+			mob
+			and table.find(MobsCakePrince, mob.Name)
+			and mob:FindFirstChild("Humanoid")
+			and mob:FindFirstChild("HumanoidRootPart")
+			and mob.Humanoid.Health > 0
+		then
+			takeQuestCake(mob.Name)
+			startKillThisNPC = tick()
+			repeat
+				task.wait()
+				tween(mob.HumanoidRootPart.CFrame * CFrame.new(0, 15, 0), 350)
+				if plr:DistanceFromCharacter(mob.HumanoidRootPart.Position) <= 200 then
+					tween(mob.HumanoidRootPart.CFrame * CFrame.new(0, 15, 0), math.huge)
+					if plr:DistanceFromCharacter(mob.HumanoidRootPart.Position) <= 40 then
+						bringMob(mob.Name)
+						equipWeapon()
+						FastAttack()
+					end
+				end
+			until not mob
+				or not mob:FindFirstChild("Humanoid")
+				or mob.Humanoid.Health <= 0
+				or not mob:FindFirstChild("HumanoidRootPart")
+				or (tick() - startKillThisNPC) >= 90
+		end
+	end
+end
 
-				for _, v4 in ipairs(tbl10) do
-					if animationId:match(v4) then
-						flag5 = true
+GetCDKLogic = function()
+	TRAVEL_TO.sea3()
+	if game.ReplicatedStorage.Remotes.CommF_:InvokeServer("CDKQuest", "OpenDoor") == "can" then
+		game.ReplicatedStorage.Remotes.CommF_:InvokeServer("CDKQuest", "OpenDoor", true)
+	end
+	local q = game.ReplicatedStorage.Remotes.CommF_:InvokeServer("CDKQuest", "Progress")
+	if q.Evil == 0 or q.Evil == -3 then
+		game.ReplicatedStorage.Remotes.CommF_:InvokeServer("CDKQuest", "StartTrial", "Evil")
+		if workspace.Enemies:FindFirstChild("Mythological Pirate") then
+			repeat
+				task.wait()
+				tween(
+					workspace.Enemies:FindFirstChild("Mythological Pirate").HumanoidRootPart.CFrame
+						* CFrame.new(5, 0, 0),
+					350
+				)
+			until game.ReplicatedStorage.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Evil ~= -3
+				and GetMaterial("Alucard Fragment") == 1
+		else
+			tween(Vector3.new(-13239, 520, -6813), 350).Completed:Wait()
+		end
+	elseif q.Evil == 1 or q.Evil == -4 then
+		game.ReplicatedStorage.Remotes.CommF_:InvokeServer("CDKQuest", "StartTrial", "Evil")
+		if plr:FindFirstChild("QuestHaze") then
+			for _, v in next, plr.QuestHaze:GetChildren() do
+				if v.Value > 0 then
+					repeat
+						task.wait()
+						if
+							plr:DistanceFromCharacter(
+								game.ReplicatedStorage.FortBuilderReplicatedSpawnPositionsFolder[v.Name].CFrame.Position
+							) >= 600
+						then
+							tween(game.ReplicatedStorage.FortBuilderReplicatedSpawnPositionsFolder[v.Name].CFrame, 350).Completed:Wait()
+						end
+						for _, v2 in next, workspace.Enemies:GetChildren() do
+							if
+								v2.Name == v.Name
+								and v2:FindFirstChild("HumanoidRootPart")
+								and v2:FindFirstChild("Humanoid")
+								and v2.Humanoid.Health > 0
+							then
+								repeat
+									task.wait()
+									tween(v2.HumanoidRootPart.Position + Vector3.new(0, 25, 10), 350)
+									if plr:DistanceFromCharacter(v2.HumanoidRootPart.Position) <= 40 then
+										bringMob(v2.Name)
+										equipWeapon()
+										FastAttack()
+									end
+								until not v2.Humanoid or not v2.HumanoidRootPart or v2.Humanoid.Health <= 0 or not v2
+								break
+							end
+						end
+					until not v or v.Value == 0 or not plr:FindFirstChild("QuestHaze")
+				end
+			end
+		end
+	elseif q.Evil == 2 or q.Evil == -5 then
+		game.ReplicatedStorage.Remotes.CommF_:InvokeServer("CDKQuest", "StartTrial", "Evil")
+		if workspace.Enemies:FindFirstChild("Soul Reaper") or workspace.Map:FindFirstChild("HellDimension") then
+			if
+				workspace.Enemies:FindFirstChild("Soul Reaper") and not workspace.Map:FindFirstChild("HellDimension")
+			then
+				repeat
+					tween(workspace.Enemies:FindFirstChild("Soul Reaper").HumanoidRootPart.CFrame, 350).Completed:Wait()
+					task.wait()
+				until workspace.Map:FindFirstChild("HellDimension")
+			end
+			if tw then
+				tw:Cancel()
+			end
+			task.wait(1)
+			for i = 1, 3 do
+				tween(workspace.Map.HellDimension["Torch" .. i].CFrame, 350).Completed:Wait()
+				fireproximityprompt(workspace.Map.HellDimension["Torch" .. i].ProximityPrompt)
+				repeat
+					task.wait()
+				until #workspace.Enemies:GetChildren() > 0
+				for _, v in next, workspace.Enemies:GetChildren() do
+					if
+						plr:DistanceFromCharacter(v.HumanoidRootPart.CFrame.Position) <= 300
+						and v.HumanoidRootPart
+						and v.Humanoid
+						and v.Humanoid.Health > 0
+					then
+						repeat
+							task.wait()
+							tween(v.HumanoidRootPart.CFrame * CFrame.new(0, 25, 10), 350)
+							if plr:DistanceFromCharacter(v.HumanoidRootPart.Position) <= 210 then
+								tween(v.HumanoidRootPart.CFrame * CFrame.new(0, 25, 10), math.huge)
+								if plr:DistanceFromCharacter(v.HumanoidRootPart.Position) <= 40 then
+									bringMob(v.Name)
+									equipWeapon()
+									FastAttack()
+								end
+							end
+						until not v
+							or not v:FindFirstChild("Humanoid")
+							or v.Humanoid.Health <= 0
+							or not v:FindFirstChild("HumanoidRootPart")
+					end
+				end
+			end
+		else
+			local boneNPCs = {
+				"Reborn Skeleton",
+				"Living Zombie",
+				"Demonic Soul",
+				"Posessed Mummy",
+			}
+			repeat
+				task.wait()
+				local mob = nil
+				local min = math.huge
+				for _, v in next, workspace.Enemies:GetChildren() do
+					if
+						v:FindFirstChild("HumanoidRootPart")
+						and v:FindFirstChild("Humanoid")
+						and v.Humanoid.Health > 0
+						and table.find(boneNPCs, v.Name)
+					then
+						local dist = plr:DistanceFromCharacter(v.HumanoidRootPart.Position)
+						if dist < min then
+							min = dist
+							mob = v
+						end
+					end
+				end
+				if mob and mob.HumanoidRootPart and mob.Humanoid and mob.Humanoid.Health > 0 then
+					repeat
+						task.wait()
+						tween(mob.HumanoidRootPart.CFrame * CFrame.new(0, 15, 5), 350)
+						if plr:DistanceFromCharacter(mob.HumanoidRootPart.Position) <= 210 then
+							tween(mob.HumanoidRootPart.CFrame * CFrame.new(0, 15, 5), math.huge)
+							if plr:DistanceFromCharacter(mob.HumanoidRootPart.Position) <= 30 then
+								bringMob(mob.Name)
+								equipWeapon()
+								FastAttack()
+							end
+						end
+					until not mob
+						or not mob:FindFirstChild("Humanoid")
+						or mob.Humanoid.Health <= 0
+						or not mob:FindFirstChild("HumanoidRootPart")
+				else
+					tween(CFrame.new(-9515, 164, 5786), 350).Completed:Wait()
+				end
+			until plr.Backpack:FindFirstChild("Hallow Essence") or CheckMonster("Soul Reaper")
+			if plr.Backpack:FindFirstChild("Hallow Essence") then
+				equipTool("Hallow Essence")
+				if character:FindFirstChild("Hallow Essence") then
+					firetouchinterest(character.HumanoidRootPart, workspace.Map["Haunted Castle"].Summoner.Detection, 1)
+					firetouchinterest(character.HumanoidRootPart, workspace.Map["Haunted Castle"].Summoner.Detection, 0)
+				end
+			end
+		end
+	elseif q.Good == 0 or q.Good == -3 then
+		game.ReplicatedStorage.Remotes.CommF_:InvokeServer("CDKQuest", "StartTrial", "Good")
+		for _, x in
+			next,
+			{
+				CFrame.new(-9550, 21, 4690),
+				CFrame.new(-6120, 16, -2250),
+				CFrame.new(-9530, 7, -8370),
+			}
+		do
+			repeat
+				game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = x
+				task.wait()
+			until workspace.NPCs:FindFirstChildWhichIsA("Model")
+				and workspace.NPCs:FindFirstChildWhichIsA("Model").Name:find("Boat")
+			for _, n in next, workspace.NPCs:GetChildren() do
+				if n.Name:find("Boat") then
+					game.ReplicatedStorage.Remotes.CommF_:InvokeServer("CDKQuest", "BoatQuest", n)
+				end
+			end
+		end
+	elseif q.Good == 1 or q.Good == -4 then
+		game.ReplicatedStorage.Remotes.CommF_:InvokeServer("CDKQuest", "StartTrial", "Good")
+		tween(CFrame.new(6148.4116210938, 294.38687133789, -6741.1166992188), 350)
+	elseif q.Good == 2 or q.Good == -5 then
+		game.ReplicatedStorage.Remotes.CommF_:InvokeServer("CDKQuest", "StartTrial", "Good")
+		if
+			workspace.Map:FindFirstChild("HeavenlyDimension") ~= nil
+			and workspace.Map:FindFirstChild("Heavenly Dimension")
+		then
+			if workspace.Map.HeavenlyDimension.Exit.Color ~= Color3.fromRGB(0, 0, 0) then
+				firetouchinterest(
+					workspace.Map.HeavenlyDimension.Exit.Touchinterest,
+					game.Players.LocalPlayer.Character.HumanoidRootPart,
+					0
+				)
+			else
+				for i = 1, 3 do
+					repeat
+						task.wait()
+						local e = workspace.Enemies:FindFirstChildWhichIsA("Model", true)
+						if e and (e.Name:find("Cursed Skeleton") or e.Name:find("Heaven")) then
+							KillMonster(e.Name)
+						else
+							if workspace.Map.HeavenlyDimension["Torch" .. i].ProximityPrompt.Enabled then
+								tween(workspace.Map.HeavenlyDimension["Torch" .. i].CFrame, 350).Completed:Wait()
+								fireproximityprompt(workspace.Map.HeavenlyDimension["Torch" .. i].ProximityPrompt)
+							end
+						end
+					until not workspace.Map.HeavenlyDimension["Torch" .. i].ProximityPrompt.Enabled
+						or workspace.Map.HeavenlyDimension.Exit.Color ~= Color3.fromRGB(0, 0, 0)
+						or character.Humanoid.Health <= 0
+					StopTween()
+				end
+			end
+		else
+			if CheckMonster("Cake Queen") then
+				KillMonster("Cake Queen")
+				StopTween()
+			else
+				hopLowServer()
+			end
+		end
+	end
+end
+
+-- Melee Logic
+
+CheckedMelee = false
+MeleeData = {
+	-- Sea 1
+	BlackLeg = 0,
+	Electro = 0,
+	FishmanKarate = 0,
+	-- Sea 2
+	SharkmanKarate = 0,
+	DeathStep = 0,
+	DragonClaw = 0,
+	Superhuman = 0,
+	-- Sea 3
+	ElectricClaw = 0,
+	DragonTalon = 0,
+	GodHuman = 0,
+	SanguineArt = 0,
+}
+
+MeleePrices = {
+	BlackLeg = {
+		Price = {
+			Beli = 150000,
+		},
+		Id = "BlackLeg",
+		NextLevelRequirement = 400,
+	},
+	Electro = {
+		Price = {
+			Beli = 500000,
+		},
+		Id = "Electro",
+		NextLevelRequirement = 400,
+	},
+	FishmanKarate = {
+		Price = {
+			Beli = 750000,
+		},
+		NextLevelRequirement = 400,
+	},
+	DragonClaw = {
+		Price = {
+			Fragments = 1500,
+		},
+		NextLevelRequirement = 400,
+	},
+	Superhuman = {
+		Price = {
+			Beli = 3000000,
+		},
+		NextLevelRequirement = 400,
+	},
+	DeathStep = {
+		Price = {
+			Beli = 2500000,
+			Fragments = 5000,
+		},
+		NextLevelRequirement = 400,
+	},
+	SharkmanKarate = {
+		Price = {
+			Beli = 2500000,
+			Fragments = 5000,
+		},
+		NextLevelRequirement = 400,
+	},
+	ElectricClaw = {
+		Price = {
+			Beli = 2500000,
+			Fragments = 5000,
+		},
+		NextLevelRequirement = 400,
+	},
+	DragonTalon = {
+		Price = {
+			Beli = 2500000,
+			Fragments = 5000,
+		},
+		NextLevelRequirement = 400,
+	},
+	Godhuman = {
+		Price = {
+			Beli = 5000000,
+			Fragments = 5000,
+		},
+		NextLevelRequirement = 350,
+	},
+}
+
+Name2Name = {
+	["Water Kung Fu"] = "FishmanKarate",
+	["Electric"] = "Electro",
+	["Dark Step"] = "BlackLeg",
+	["Dragon Breath"] = "DragonClaw",
+}
+CheckMeleeMastery = function()
+	SetStatus("Getting Melee Data")
+	local data = IRS:GetItems(KEYS.MASTERY)
+	for i, v in next, data do
+		local item = MATCH(v.ItemId)._ok
+		local n = item.Index.StorageKey
+		if item.Display.Category == "Fighting Style" and n then
+			MeleeData[Name2Name[n] or n:gsub(" ", "")] = v.Value
+		end
+	end
+end
+
+GetMeleeLogics = {
+	SharkmanKarate = function()
+		if not PLACE_ID.sea2() then
+			while true do
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer("TravelDressrosa")
+				task.wait(10)
+			end
+		end
+		local check = game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuySharkmanKarate", true)
+		if (not HasItem("Water Key")) and check ~= 0 and check ~= 1 and typeof(check) == "string" then
+			if CheckMonster("Tide Keeper") then
+				KillMonster("Tide Keeper")
+			else
+				hopLowServer()
+				task.wait(5)
+			end
+		else
+			TweenToMeleeBuyer("SharkmanKarate")
+			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuySharkmanKarate", true)
+			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuySharkmanKarate")
+		end
+	end,
+	DeathStep = function()
+		if not PLACE_ID.sea2() then
+			while true do
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer("TravelDressrosa")
+				task.wait(10)
+			end
+		end
+		local check = game.ReplicatedStorage.Remotes.CommF_:InvokeServer("OpenLibrary")
+		if not HasItem("Library Key") and not check then
+			if CheckMonster("Awakened Ice Admiral") then
+				KillMonster("Awakened Ice Admiral")
+			else
+				hopLowServer()
+				task.wait(5)
+			end
+		elseif HasItem("Library Key") then
+			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("OpenLibrary")
+		elseif check == true then
+			TweenToMeleeBuyer("DeathStep")
+			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuyDeathStep")
+		end
+	end,
+	ElectricClaw = function()
+		TRAVEL_TO.sea3()
+		TweenToMeleeBuyer("ElectricClaw")
+		game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuyElectricClaw", "Start")
+		tween(CFrame.new(-12550, 336, -7510), 350).Completed:Wait()
+		task.wait(0.5)
+		TweenToMeleeBuyer("ElectricClaw")
+		game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuyElectricClaw")
+	end,
+	DragonTalon = function()
+		TRAVEL_TO.sea3()
+		repeat
+			task.wait()
+			FarmBoneLogic()
+			if GetMaterial("Bones") >= 50 then
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer("Bones", "Buy", 1, 1)
+			end
+		until HasItem("Fire Essence")
+		TweenToMeleeBuyer("DragonTalon")
+		game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuyDragonTalon", true)
+		game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuyDragonTalon")
+	end,
+}
+
+CheckYama = function()
+	return game.ReplicatedStorage.Remotes.CommF_:InvokeServer("EliteHunter", "Progress") or 0
+end
+
+MeleeKaitunLogic = function()
+	if character then
+		local beli = plr.Data.Beli.Value
+		if not cs:HasTag(character, "Buso") and (beli >= 25000) then
+			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuyHaki", "Buso")
+		end
+		if not cs:HasTag(character, "Geppo") and (beli >= 10000) then
+			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuyHaki", "Geppo")
+		end
+		if not cs:HasTag(character, "Soru") and (beli >= 100000) then
+			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuyHaki", "Soru")
+		end
+	end
+	if not CheckedMelee then
+		CheckMeleeMastery()
+	end
+	for _, v in
+		{
+			"BlackLeg",
+			"Electro",
+			"FishmanKarate",
+		}
+	do
+		local realName = v:gsub("(%l)(%u)", "%1 %2")
+		--print('Checking',realName)
+		if (MeleeData[v] or 0) < 400 then
+			--print('Melee',realName,'under 400 mastery',MeleeData[v])
+			if (MeleeData[v] or 0) == 0 and plr.Data.Beli.Value < MeleePrices[v].Price.Beli then
+				--nough beli',plr.Data.Beli.Value,MeleePrices[v].Price.Beli)
+				return
+			end
+			if not HasItem(realName) then
+				print("Now buy melee")
+				if not TweenToMeleeBuyer(v) then
+					warn("NPC not found...Can not buy : ", realName)
+					return
+				end
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer("Buy" .. v)
+			end
+			return
+		end
+	end
+
+	if not PLACE_ID.sea1() then
+		for _, v in
+			{
+				"DragonClaw",
+				"Superhuman",
+				"DeathStep",
+				"SharkmanKarate",
+			}
+		do
+			local realName = v:gsub("(%l)(%u)", "%1 %2")
+			if (MeleeData[v] or 0) < 400 then
+				local hasEnoughEco = (
+					(MeleePrices[v].Price.Beli == nil) or (plr.Data.Beli.Value >= MeleePrices[v].Price.Beli)
+				)
+					and (
+						(MeleePrices[v].Price.Fragments == nil)
+						or (plr.Data.Fragments.Value >= MeleePrices[v].Price.Fragments)
+					)
+				if (MeleeData[v] or 0) == 0 and hasEnoughEco then
+					if v ~= "DragonClaw" and v ~= "Superhuman" then
+						GetMeleeLogics[v]()
+						return true
+					else
+						TweenToMeleeBuyer(v)
+						if v == "Superhuman" then
+							game.ReplicatedStorage.Remotes.CommF_:InvokeServer("Buy" .. v)
+						else
+							game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BlackbeardReward", "DragonClaw", "2")
+						end
+					end
+				elseif
+					(MeleeData[v] or 0) == 0
+					and (MeleePrices[v].Price.Fragments and (plr.Data.Fragments.Value < MeleePrices[v].Price.Fragments))
+					and CheckCanDungeon()
+				then
+					if (not PLACE_ID.sea1()) and plr.Data.Level.Value >= 1250 then
+						SetStatus("Doing Raids")
+						AutoDungeon()
+					end
+				elseif (MeleeData[v] or 0) > 0 and not HasItem(realName) then
+					if not TweenToMeleeBuyer(v) then
+						break
+					end
+					if v == "DragonClaw" then
+						game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BlackbeardReward", "DragonClaw", "2")
+					else
+						game.ReplicatedStorage.Remotes.CommF_:InvokeServer("Buy" .. v)
+					end
+				end
+				return
+			end
+		end
+		for i, v in
+			{
+				"ElectricClaw",
+				"DragonTalon",
+				"Godhuman",
+			}
+		do
+			local realName = v:gsub("(%l)(%u)", "%1 %2")
+			if (MeleeData[v] or 0) < 400 then
+				local hasEnoughEco = (
+					(MeleePrices[v].Price.Beli == nil) or (plr.Data.Beli.Value >= MeleePrices[v].Price.Beli)
+				)
+					and (
+						(MeleePrices[v].Price.Fragments == nil)
+						or (plr.Data.Fragments.Value >= MeleePrices[v].Price.Fragments)
+					)
+				if (MeleeData[v] or 0) == 0 and hasEnoughEco then
+					if v == "Godhuman" then
+						warn("get godhuman")
+						GetGodHuman()
+					else
+						GetMeleeLogics[v]()
+					end
+					return true
+				elseif
+					(MeleeData[v] or 0) == 0
+					and (MeleePrices[v].Price.Fragments and (plr.Data.Fragments.Value < MeleePrices[v].Price.Fragments))
+					and CheckCanDungeon()
+				then
+					if (not PLACE_ID.sea1()) and plr.Data.Level.Value >= 1250 then
+						SetStatus("Doing Raids")
+						AutoDungeon()
+					end
+				elseif
+					(MeleeData[v] or 0) > 0
+					and not character:FindFirstChild(realName)
+					and not plr.Backpack:FindFirstChild(realName)
+				then
+					if not TweenToMeleeBuyer(v) then
+						break
+					end
+					game.ReplicatedStorage.Remotes.CommF_:InvokeServer("Buy" .. v)
+				end
+				return
+			end
+		end
+	end
+end
+
+KEYS = require(game.ReplicatedStorage.ItemReplicationService.KEYS)
+IRS = require(game.ReplicatedStorage.ItemReplicationService)
+MATCH = require(game.ReplicatedStorage.ItemConfig.Storage).match
+function getUseableFruit()
+	local data = IRS:GetItems(KEYS.QUANTITY)
+	for i, v in next, data do
+		local item = MATCH(v.ItemId)._ok
+		if item.Display.Category == "Blox Fruit" and item.Quality.MoneyPrice < 1000000 then
+			return item.Index.StorageKey
+		end
+	end
+end
+
+CheckCanDungeon = function()
+	local res = game.ReplicatedStorage.Remotes.CommF_:InvokeServer("RaidsNpc", "Select", "Dark")
+	if HasItem("Special Microchip") then
+		warn("Raid Condition : Has Chip")
+		return true
+	elseif getUseableFruit() then
+		warn("Raid Condition : Has DF")
+		return true
+	elseif
+		plr.Data.Beli.Value >= 100000
+		and ((type(res) == "number" and res == 1) or (type(res) == "string" and not res:find("wait")))
+	then
+		warn("Raid Condition : Can buy with money")
+		return true
+	end
+end
+
+RaidController = {
+	isRaiding = false,
+}
+RaidController.RaidState_Connection = nil
+if PLACE_ID.sea2() or PLACE_ID.sea3() then
+	if game.ReplicatedStorage.Remotes:FindFirstChild("Raids") then
+		while not RaidController.RaidState_Connection do
+			RaidController.RaidState_Connection = game.ReplicatedStorage.Remotes.Raids.OnClientEvent:Connect(function(a)
+				if a == "StartTimer" then
+					RaidController.isRaiding = true
+				else
+					RaidController.isRaiding = false
+				end
+			end)
+			task.wait(0.5)
+		end
+	end
+end
+
+killAura = function(distance)
+	for _, v in next, workspace.Enemies:GetChildren() do
+		if v:FindFirstChild("HumanoidRootPart") and v:FindFirstChildOfClass("Humanoid") then
+			if plr:DistanceFromCharacter(v.PrimaryPart.Position) <= distance then
+				v.Humanoid:ChangeState(15)
+			end
+		end
+	end
+end
+
+AutoDungeon = function()
+	SetStatus("Doing Raid")
+	warn("now do raid")
+	local res = game.ReplicatedStorage.Remotes.CommF_:InvokeServer("RaidsNpc", "Select", "Dark")
+	while not character or not character.PrimaryPart do
+		task.wait()
+	end
+	if not RaidController.isRaiding then
+		if not (plr.Backpack:FindFirstChild("Special Microchip") or character:FindFirstChild("Special Microchip")) then
+			if
+				plr.Data.Beli.Value >= 100000
+				and ((type(res) == "number" and res == 1) or (type(res) == "string" and not res:find("wait")))
+			then
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer("RaidsNpc", "Select", "Dark")
+			else
+				PAUSE_AUTO_STORE = true
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer("LoadFruit", getUseableFruit())
+				task.wait(0.5)
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer("RaidsNpc", "Select", "Dark")
+				PAUSE_AUTO_STORE = false
+			end
+		end
+		if PLACE_ID.sea2() then
+			local clickDetector = workspace.Map.CircleIsland.RaidSummon2:FindFirstChildWhichIsA("ClickDetector", true)
+			if clickDetector then
+				pcall(fireclickdetector, clickDetector)
+			end
+		elseif PLACE_ID.sea3() then
+			tween(Vector3.new(-5018, 315, -2828), 300).Completed:Wait()
+			task.wait(1)
+			local clickDetector = workspace.Map["Boat Castle"].RaidSummon2:FindFirstChildWhichIsA("ClickDetector", true)
+			if clickDetector then
+				pcall(fireclickdetector, clickDetector)
+			end
+		end
+		local startWait = tick()
+		repeat
+			SetStatus("Joining for raid")
+			StopTween()
+			task.wait(0.25)
+		until RaidController.isRaiding or (tick() - startWait) >= 30
+		task.wait(0.5)
+		while RaidController.isRaiding do
+			SetStatus("Clear Raid")
+			for _, v in next, workspace.Enemies:GetChildren() do
+				if
+					v.PrimaryPart
+					and v:FindFirstChildOfClass("Humanoid")
+					and v:FindFirstChildOfClass("Humanoid").Health > 0
+					and plr:DistanceFromCharacter(v.PrimaryPart.Position) <= 2000
+				then
+					repeat
+						task.wait()
+						pcall(sethiddenproperty, plr, "SimulationRadius", math.huge)
+						pcall(function()
+							tween(v.PrimaryPart.Position + Vector3.new(0, 28, 15), 350)
+							if plr:DistanceFromCharacter(v.PrimaryPart.Position) <= 200 then
+								tween(v.PrimaryPart.Position + Vector3.new(0, 28, 15), math.huge)
+								if plr:DistanceFromCharacter(v.PrimaryPart.Position) <= 50 then
+									equipWeapon()
+									FastAttack()
+								end
+							end
+						end)
+					until not v
+						or not v.PrimaryPart
+						or not v:FindFirstChildOfClass("Humanoid")
+						or v:FindFirstChildOfClass("Humanoid").Health == 0
+					break
+				end
+			end
+			local found = false
+			for i = 5, 1, -1 do
+				for _, z in next, workspace["_WorldOrigin"].Locations:GetChildren() do
+					if
+						z.Name == ("Island " .. i)
+						and plr:DistanceFromCharacter(
+								workspace["_WorldOrigin"].Locations["Island " .. i]:GetPivot().Position
+							)
+							<= 6000
+					then
+						found = true
+						tween(
+							workspace["_WorldOrigin"].Locations["Island " .. i]:GetPivot() * CFrame.new(100, 70, 100),
+							350
+						)
+						task.wait(0.5)
+						break
+					end
+				end
+				if found then
+					break
+				end
+			end
+			task.wait()
+		end
+	end
+	task.wait(5)
+end
+
+GetYama = function()
+	repeat
+		fireclickdetector(workspace.Map.Waterfall.SealedKatana.Hitbox.ClickDetector)
+		task.wait(0.5)
+	until plr.Backpack:FindFirstChild("Yama")
+end
+
+CheckTushita = function()
+	return plr.Data.Level.Value >= 2200
+end
+
+GetTushita = function()
+	if not workspace.Map.Turtle:FindFirstChild("TushitaGate") then
+		if CheckMonster("Longma") then
+			KillMonster("Longma")
+		end
+	elseif
+		(function()
+			for _, v in
+				{
+					workspace.Enemies,
+					game.ReplicatedStorage,
+				}
+			do
+				for _, v2 in next, v:GetChildren() do
+					if
+						v2:IsA("Model")
+						and v2:FindFirstChild("Humanoid")
+						and v2.Humanoid.Health > 0
+						and v2.Name:find("indra")
+					then
 						return true
 					end
 				end
 			end
-
-			flag5 = false
-			return false
-		end
-
-		local function fn22(arg)
-			if not arg then
-				return false
-			end
-
-			for _, v3 in pairs(arg:GetPlayingAnimationTracks()) do
-				local animationId = v3.Animation.AnimationId
-				if animationId:match("18435535291") or animationId:match("18435383478") then
-					return true
-				end
-			end
-
-			return false
-		end
-
-		local flag11 = false
-
-		RunService.Heartbeat:Connect(function()
-			if not flag3 then
-				return
-			end
-
-			if flag11 then
-				return
-			end
-
-			if getgenv().desync then
-				return
-			end
-
-			if flag7 then
-				return
-			end
-
-			if flag6 then
-				VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.Space, false, game)
-				task.wait(0.001)
-				VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.Space, false, game)
-				task.wait(0.05)
-				local character = localPlayer.Character
-				if not character then
-					return
-				end
-				local humanoid = character:FindFirstChildOfClass("Humanoid")
-				local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
-				if not humanoid or not humanoidRootPart then
-					return
-				end
-
-				if fn22(humanoid) or humanoidRootPart.Anchored == true then
-					return
-				end
-				local playerGui = localPlayer:FindFirstChild("PlayerGui")
-				if not playerGui then
-					return
-				end
-				local hotbar = playerGui:FindFirstChild("Hotbar")
-				if not hotbar then
-					return
-				end
-				local backpack = hotbar:FindFirstChild("Backpack")
-				if not backpack then
-					return
-				end
-				local hotbar2 = backpack:FindFirstChild("Hotbar")
-				if not hotbar2 then
-					return
-				end
-				local n22 = hotbar2:FindFirstChild("2")
-
-				if n22 then
-					local base = n22:FindFirstChild("Base")
-
-					if base then
-						if base:FindFirstChild("Cooldown") == nil or base:FindFirstChild("Cooldown").Size.Y.Scale >= -0.2 then
-							VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.Two, false, game)
-							task.wait(0.001)
-							VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.Two, false, game)
-							task.wait(0.05)
-						end
-					end
-				end
-			else
-				if not v2 then
-					return
-				end
-				local character = v2.Character
-				local character2 = localPlayer.Character
-				if not character or not character2 then
-					return
-				end
-
-				if character:FindFirstChildWhichIsA("ForceField") then
-					return
-				end
-
-				if character:FindFirstChild("AbsoluteImmortal") then
-					return
-				end
-
-				if character:FindFirstChild("BeingGrabbed") then
-					return
-				end
-
-				if character:FindFirstChild("HunterCounter") then
-					return
-				end
-
-				if character:FindFirstChild("AtomicCounter") then
-					return
-				end
-				local humanoid = character2:FindFirstChildOfClass("Humanoid")
-				if fn21(humanoid) then
-					return
-				end
-				local humanoid2 = character:FindFirstChildOfClass("Humanoid")
-				local torso = character:FindFirstChild("Torso")
-				if not humanoid2 or not torso or torso.Transparency == 1 then
-					return
-				end
-				flag11 = true
-				local communicate = character2:FindFirstChild("Communicate")
-				if not communicate then
-					flag11 = false
-					return
-				end
-
-				if not character2:GetAttribute("HoldingSpace") then
-					local communicate2 = character2:FindFirstChild("Communicate")
-
-					pcall(communicate2.FireServer, communicate2, {
-						Goal = "KeyPress",
-						Key = Enum.KeyCode.Space,
-						MousePos = CFrame.new(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
-					})
-				end
-
-				if character2:FindFirstChild("Ragdoll") or character2:FindFirstChild("RagdollSim") then
-					communicate:FireServer({ Dash = Enum.KeyCode.S, Key = Enum.KeyCode.Q, Goal = "KeyPress" })
-				end
-
-				if character:FindFirstChild("Ragdoll") or character:FindFirstChild("RagdollSim") or humanoid2.Health <= 10 then
-					if character2:GetAttribute("HoldingM1") then
-						communicate:FireServer(unpack(tbl7))
-						task.wait(0.1)
-					end
-
-					print("spaming moves")
-
-					if not (humanoid2.Health <= 10) then
-						if not now or tick() - now >= 7 then
-							communicate:FireServer(unpack(tbl9))
-							now = tick()
-						end
-					end
-
-					VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.One, false, game)
-					task.wait(0.001)
-					VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.One, false, game)
-					task.wait(0.05)
-					VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.Two, false, game)
-					task.wait(0.001)
-					VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.Two, false, game)
-					task.wait(0.05)
-					VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.Three, false, game)
-					task.wait(0.001)
-					VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.Three, false, game)
-					task.wait(0.05)
-					VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.Four, false, game)
-					task.wait(0.001)
-					VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.Four, false, game)
-				else
-					task.wait(0.1)
-					print("spaming m1")
-
-					if character2:GetAttribute("mobile") then
-						communicate:FireServer(unpack(tbl8))
-					else
-						communicate:FireServer(unpack(tbl6))
-					end
-
-					task.wait(0.1)
-					communicate:FireServer(unpack(tbl7))
-					task.wait(0.1)
-				end
-			end
-
-			flag11 = false
-		end)
-	end
-
-	local function fn21(arg, arg2, arg3)
-		local cframe = CFrame.new(0, 0, 0)
-		local v3, v4 = cframe:ToEulerAnglesYXZ()
-		local cframe2 = CFrame.fromEulerAnglesYXZ(0, v4, 0)
-		return CFrame.new((CFrame.new(cframe.Position) * cframe2 * CFrame.new(0, arg2, arg3)).Position) * cframe2
-	end
-
-	local function fn22()
-		local now = nil
-		v2 = fn7()
-
-		RunService.Heartbeat:Connect(function()
-			if not flag3 then
-				if flag4 then
-					flag4 = false
-					fn19()
-					v2 = fn7()
-				end
-
-				return
-			end
-
-			if flag9 then
-				return
-			end
-
-			if not v2 then
-				flag4 = false
-				fn19()
-				v2 = fn7()
-				return
-			end
-
-			local character = v2.Character
-			local character2 = localPlayer.Character
-			if not character2 then
-				return
-			end
-
-			if localPlayer.PlayerGui.Bar.MagicHealth.Health.Bar.Size.X == UDim.new(1, 0) and not character2:FindFirstChildWhichIsA("ForceField") then
-				if not flag7 then
-					if flag4 then
-						flag4 = false
-					end
-
-					fn19()
-					flag7 = true
-
-					task.spawn(function()
-						local now2 = tick()
-
-						while true do
-							pcall(function()
-								localPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(150, -10000, 32)
-							end)
-
-							RunService.RenderStepped:Wait()
-							if not (tick() - now2 >= 1 or not flag7) then
-								continue
-							end
-							break
-						end
-					end)
-
-					task.wait(0.5)
-					VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.G, false, game)
-					task.wait(0.001)
-					VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.G, false, game)
-					flag7 = false
-				end
-
-				return
-			end
-
-			if character2:GetAttribute("Ulted") then
-				flag6 = true
-				flag4 = false
-				return
-			end
-
-			flag6 = false
-			if flag8 then
-				return
-			end
-
-			if not character then
-				if flag4 then
-					flag4 = false
-				end
-
-				fn19()
-				v2 = fn7()
-				return
-			end
-
-			if character:GetAttribute("Ulted") or character:FindFirstChild("Counter") then
-				if flag4 then
-					flag4 = false
-				end
-
-				fn19()
-				v2 = fn7()
-				return
-			end
-
-			local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
-			local humanoid = character:FindFirstChildOfClass("Humanoid")
-			local humanoidRootPart2 = character2:FindFirstChild("HumanoidRootPart")
-			local humanoid2 = character2:FindFirstChildOfClass("Humanoid")
-
-			if not humanoidRootPart or not humanoid or not humanoidRootPart2 or not humanoid2 then
-				if flag4 then
-					flag4 = false
-				end
-
-				fn19()
-				v2 = fn7()
-				return
-			end
-
-			if character:FindFirstChild("AbsoluteImmortal") then
-				if humanoid.Health <= 20 then
-					fn19()
-					v2 = fn7()
-					return
-				end
-
-				if not now then
-					now = tick()
-				elseif tick() - now >= 5 or character:FindFirstChildOfClass("Humanoid") and character.Humanoid.Health <= 10 then
-					now = nil
-
-					if flag4 then
-						flag4 = false
-					end
-
-					fn19()
-					v2 = fn7()
-					return
-				end
-			end
-
-			if humanoid.Health <= 0 then
-				if flag4 then
-					flag4 = false
-				end
-
-				fn19()
-				v2 = fn7()
-				return
-			end
-
-			local torso = character:FindFirstChild("Torso")
-
-			if not torso or torso.Transparency == 1 then
-				if flag4 then
-					flag4 = false
-				end
-
-				fn19()
-				v2 = fn7()
-				return
-			end
-
-			if not flag4 then
-				print("[hzayday vip] Targeting: " .. v2.Name)
-				flag4 = true
-				humanoid2.AutoRotate = false
-			end
-
-			humanoidRootPart2.AssemblyLinearVelocity = Vector3.zero
-			humanoidRootPart2.AssemblyAngularVelocity = Vector3.zero
-
-			if currentCamera then
-				character2:SetAttribute("NoHeadLerp", true)
-				currentCamera.CameraSubject = humanoid
-			end
-
-			if not getgenv().desync then
-				humanoidRootPart2.CFrame = fn21(humanoidRootPart, 0, 5)
-				cFrame = humanoidRootPart2.CFrame
-			else
-				cFrame = fn21(humanoidRootPart, 0, 5)
-			end
-
-			if sethiddenproperty then
-				sethiddenproperty(humanoidRootPart2, "PhysicsRepRootPart", humanoidRootPart)
-			end
-		end)
-	end
-
-	local function fn23()
-		local VirtualUser = game:GetService("VirtualUser")
-
-		localPlayer.Idled:Connect(function()
-			VirtualUser:CaptureController()
-			VirtualUser:ClickButton2(Vector2.new())
-		end)
-	end
-
-	task.spawn(function()
-		while true do
-			local character = localPlayer.Character
-			local attribute = character and character:GetAttribute("Character")
-			character = character and character:FindFirstChild("Communicate")
-
-			if character and attribute ~= "Purple" then
-				pcall(character.FireServer, character, { Goal = "Change Character", Character = "Purple" })
-			end
-
+		end)()
+	then
+		if not character:FindFirstChild("Holy Torch") and not plr.Backpack:FindFirstChild("Holy Torch") then
+			tween(workspace.Map.Waterfall.SecretRoom.Room.Door.Door.Hitbox.CFrame, 350).Completed:Wait()
 			task.wait(1)
-		end
-	end)
-
-	task.spawn(function()
-		local thrown = workspace:FindFirstChild("Thrown")
-
-		if thrown then
-			for _, child in pairs(thrown:GetChildren()) do
-				if child.Name:lower():find("debris") or child.Name:lower() == "part" then
-					task.spawn(pcall, _deleteNew, child)
-				end
+		else
+			for i = 1, 5, 1 do
+				equipTool("Holy Torch")
+				tween(workspace.Map.Turtle.QuestTorches["Torch" .. tostring(i)].Particles.Main.Enabled, 350).Completed:Wait()
 			end
-
-			thrown.ChildAdded:Connect(function(child)
-				if child.Name:lower():find("debris") or child.Name:lower() == "part" then
-					task.spawn(pcall, _deleteNew, child)
-				end
-			end)
 		end
-	end)
-
-	task.wait(1)
-	fn20()
-	fn22()
-	fn23()
+	else
+		print("Auto find indra soon...")
+	end
 end
 
-task.spawn(function()
-	task.wait(1)
-
-	while true do
-		if v.webhookUrl then
-			pcall(fn6)
-			task.wait(30)
+local c = 0
+function AutoChest()
+	local m = workspace.Map:GetDescendants()
+	local h = character:FindFirstChild("Humanoid") or false
+	for i = 1, #m do
+		local v = m[i]
+		if
+			v:IsA("BasePart")
+			and v.Name:find("Chest")
+			and (v.Name:match("%d+") or v.Name:find("Frag"))
+			and v.CanTouch
+		then
+			if
+				(function()
+					for _, v in
+						{
+							character,
+							plr.Backpack,
+						}
+					do
+						for _, v2 in next, v:GetChildren() do
+							if
+								v2.Name == "God's Chalice"
+								or v2.Name == "Fist of Darkness"
+								or v2.Name == "Sweet Chalice"
+							then
+								return true
+							end
+						end
+					end
+					return false
+				end)()
+			then
+				break
+			end
+			if c >= 10 then
+				c = 0
+				h.Health = 0
+			else
+				if character.PrimaryPart and character:FindFirstChildOfClass("Humanoid") then
+					if character.Humanoid.Health > 0 then
+						character:SetPrimaryPartCFrame(v.CFrame * CFrame.new(0, 2, 0))
+						c = c + 1
+					end
+				end
+			end
+			task.wait(0.2)
 		end
+	end
+end
+
+--game.ReplicatedStorage.Remotes.CommF_:InvokeServer("getTitles")
+function CheckHakiLegendInTitles(NAME_HAKI)
+	local ok, ngu = pcall(function()
+		game.ReplicatedStorage.Remotes.CommF_:InvokeServer("getTitles")
+	end)
+	if not ok or not ngu or typeof(ngu) ~= "table" then
+		return false
+	end
+	local gg = ok[NAME_HAKI]
+	if not gg then
+		return false
+	end
+	for _, v in pairs(ngu) do
+		if v.Unlocked and v.Description and v.Description:find(gg) then
+			return true
+		end
+	end
+	return false
+end
+
+GetTitle = function(title)
+	local a = game.ReplicatedStorage.Remotes.CommF_:InvokeServer("getTitles") or {}
+	for _, v in next, a do
+		if v.InternalName == title and v.Name ~= "(LOCKED)" then
+			return true
+		end
+	end
+	return false
+end
+
+SWAN_KILLED = false
+if GetTitle("Heavenly Devil") then
+	SWAN_KILLED = true
+end
+GetSwanKilled = function()
+	return SWAN_KILLED
+end
+
+-- script
+
+plr.CharacterAdded:Connect(function(v)
+	character = v
+end)
+
+task.spawn(function()
+	for _, v in
+		{
+			"EASTEREXP",
+			"BANEXPLOIT",
+			"NOMOREHACKS",
+			"WildDares",
+			"BossBuild",
+			"GetPranked",
+			"EARN_FRUITS",
+			"Sub2UncleKizaru",
+			"FIGHT4FRUIT",
+			"kittgaming",
+			"TRIPLEABUSE",
+			"Sub2CaptainMaui",
+			"Sub2Fer999",
+			"Enyu_is_Pro",
+			"Magicbus",
+			"JCWK",
+			"Starcodeheo",
+			"Bluxxy",
+			"SUB2GAMERROBOT_EXP1",
+			"Sub2NoobMaster123",
+			"Sub2Daigrock",
+			"Axiore",
+			"TantaiGaming",
+			"StrawHatMaine",
+			"Sub2OfficialNoobie",
+			"TheGreatAce",
+			"SEATROLLIN",
+			"24NOADMIN",
+			"ADMIN_TROLL",
+			"NEWTROLL",
+			"SECRET_ADMIN",
+			"staffbattle",
+			"NOEXPLOIT",
+			"NOOB2ADMIN",
+			"CODESLIDE",
+			"fruitconcepts",
+		}
+	do
+		game.ReplicatedStorage.Remotes.Redeem:InvokeServer(v)
 	end
 end)
 
 task.spawn(function()
 	while true do
-		if getgenv().desync then
-			local now = tick()
-
-			repeat
-				task.wait()
-			until tick() - now >= 20 or not getgenv().desync
-
-			getgenv().desync = nil
+		local W = {}
+		local MaxLevel = workspace:GetAttribute("LEVEL_CAP")
+		local a
+		for h, h in plr.Data.Stats:GetChildren() do
+			if h and h:FindFirstChild("Level") then
+				W[h.Name] = h.Level.Value
+			end
 		end
-
-		RunService.RenderStepped:Wait()
+		if W.Defense < MaxLevel and (W.Defense < (plr.Data.Level.Value / 80) or MaxLevel - W.Melee < 100) then
+			a = "Defense"
+		elseif W.Melee < MaxLevel then
+			a = "Melee"
+		else
+			a = "Sword"
+		end
+		game.ReplicatedStorage.Remotes.CommF_:InvokeServer("AddPoint", a, 999)
+		task.wait()
 	end
 end)
 
+CAN_SPAWN_CAKE_PRINCE = true
 task.spawn(function()
-	while task.wait(0.25) do
-		local character = localPlayer.Character
-		local communicate = character and character:FindFirstChild("Communicate")
-
-		if communicate then
-			pcall(communicate.FireServer, communicate, { Goal = "Emote Spin" })
+	while PLACE_ID.sea3() do
+		if CAN_SPAWN_CAKE_PRINCE then
+			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("CakePrinceSpawner")
 		end
+		if GetMaterial("Bones") >= 50 then
+			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("Bones", "Buy", 1, 1)
+		end
+		task.wait(0.5)
+	end
+end)
+
+function DispTime(W, a)
+	W = tonumber(W)
+	if not W then
+		return "[err]"
+	end
+	local h = math.floor(W / 86400)
+	local X = math.floor(math.fmod(W, 86400) / 3600)
+	local w = math.floor(math.fmod(W, 3600) / 60)
+	local D = math.floor(math.fmod(W, 60))
+	if a then
+		return (h .. "day, " .. X .. "hrs, " .. w .. "min, " .. D .. "sec.")
+	end
+	return (h .. "day, " .. X .. "hrs.")
+end
+
+local SessionStartTime = os.time()
+local OldSessionTime = 0
+local LastWrittenTime = 0
+pcall(function()
+	if isfile and readfile and isfile(".tdif-" .. game.Players.LocalPlayer.Name) then
+		OldSessionTime = tonumber(readfile(".tdif-" .. game.Players.LocalPlayer.Name)) or 0
 	end
 end)
 
 task.spawn(function()
 	while true do
-		if (#Players:GetPlayers() <= 7 or n8 >= 7) and not flag6 and not flag8 then
-			doHopServer()
+		if SetText and DispTime then
+			local J = os.time() - SessionStartTime
+			local r = J + OldSessionTime
+			if r ~= LastWrittenTime then
+				LastWrittenTime = r
+				pcall(function()
+					writefile(".tdif-" .. game.Players.LocalPlayer.Name, tostring(r))
+				end)
+			end
+			SetText("LiveTime", "Total Elapsed Time: " .. DispTime(r, true) .. " Elapsed Time: " .. DispTime(J, true))
 		end
-
 		task.wait(1)
+	end
+end)
+
+warn("loaded")
+task.spawn(function()
+	while task.wait() do
+		if MeleeKaitunLogic() then
+			continue
+		end
+		if
+			Config.CDK
+			and (function()
+				local b = 0
+				for i in
+					{
+						"Tushita",
+						"Yama",
+					}
+				do
+					if checkItem(i) then
+						loadItem(i, "Sword")
+						for _, v in
+							{
+								plr.Backpack,
+								character,
+							}
+						do
+							if v.Name == i and v.ToolTip == "Sword" and v.Level.Value >= 350 then
+								b = b + 1
+							end
+						end
+					end
+				end
+				return b
+			end)() == 2
+			and plr.Data.Level.Value >= 2200
+		then
+			GetCDKLogic()
+		elseif Config.Saber and plr.Data.Level.Value >= 200 and not checkItem("Saber") then
+			GetSaber()
+		elseif
+			PLACE_ID.sea3()
+			and (
+				(HasItem("Sweet Chalice") or HasItem("Sweet Chalice"))
+				or (function()
+					for _, v in
+						{
+							workspace.Enemies,
+							game.ReplicatedStorage,
+						}
+					do
+						for _, v2 in next, v:GetChildren() do
+							if v2.Name:find("indra") or v2.Name:find("Dough King") then
+								return true
+							end
+						end
+					end
+					return false
+				end)()
+			)
+		then
+			SetStatus("Farm Indra / Dough King")
+			if
+				(function()
+					for _, v in
+						{
+							workspace.Enemies,
+							game.ReplicatedStorage,
+						}
+					do
+						for _, v2 in next, v:GetChildren() do
+							if v2.Name:find("indra") or v2.Name:find("Dough King") then
+								return true
+							end
+						end
+					end
+					return false
+				end)()
+			then
+				for _, v in
+					{
+						workspace.Enemies,
+						game.ReplicatedStorage,
+					}
+				do
+					for _, v2 in next, v:GetChildren() do
+						if
+							(v2.Name:find("indra") or v2.Name:find("Dough King"))
+							and v2:FindFirstChildOfClass("Humanoid")
+						then
+							return KillMonster(v2.Name)
+						end
+					end
+				end
+			elseif HasItem("Sweet Chalice") then
+				local msg = game.ReplicatedStorage.Remotes.CommF_:InvokeServer("CakePrinceSpawner")
+				if type(msg) == "string" and msg:find("defeat") then
+					pcall(FarmKataLogic)
+				end
+			elseif HasItem("God's Chalice") then
+				if
+					(function()
+						local b = 0
+						pcall(function()
+							for _, v in next, workspace.Map["Boat Castle"].Summoner:GetChildren() do
+								if v:IsA("Part") and v.Name == "Part" then
+									if v.Color ~= Color3.fromRGB(99, 95, 98) then
+										b = b + 1
+									end
+								end
+							end
+						end)
+						return b
+					end)() == 3
+				then
+					if not character:FindFirstChild("God's Chalice") then
+						equipTool("God's Chalice")
+					end
+					pcall(firetouchinterest, workspace.Map["Boat Castle"].Summoner.Detection, character.PrimaryPart)
+				else
+					if GetMaterial("Conjured Cocoa") >= 10 then
+						game.ReplicatedStorage.Remotes.CommF_:InvokeServer("SweetChaliceNpc")
+					else
+						pcall(FarmMaterial, "Conjured Cocoa")
+					end
+				end
+			end
+		elseif plr.Data.Level.Value >= 850 and not checkItem("Warrior Helmet") then
+			DoBartiloQuest()
+		elseif
+			Config.RaceV3
+			and plr.Data.Level.Value >= 850
+			and plr.Data.Beli.Value >= 500000
+			and getRaceGrade() == "V1"
+			and checkItem("Warrior Helmet")
+		then
+			DoRaceV2()
+		elseif
+			Config.RaceV3
+			and (plr.Data.Level.Value >= 1000)
+			and (plr.Data.Beli.Value >= 2000000)
+			and getRaceGrade() == "V2"
+			and GetSwanKilled()
+		then
+			DoRaceV3()
+		elseif Config.CDK and PLACE_ID.sea3() and getElite() then
+			SetStatus("Farm Elite")
+			pcall(function()
+				local elites = {
+					"Tyrant of the Skies",
+					"Diablo",
+					"Urban",
+					"Deandre",
+				}
+				for _, v2 in
+					{
+						workspace.Enemies,
+						game.ReplicatedStorage,
+					}
+				do
+					for _, v in next, (v2:GetChildren()) do
+						if
+							v:IsA("Model")
+							and v:GetAttribute("Level")
+							and v:FindFirstChild("Humanoid")
+							and v.Humanoid.Health > 0
+						then
+							if table.find(elites, v.Name) then
+								if QuestController.CurrentQuest:find(v.Name) then
+									return KillMonster(v.Name)
+								else
+									game.ReplicatedStorage.Remotes.CommF_:InvokeServer("EliteHunter")
+								end
+							end
+						end
+					end
+				end
+			end)
+		elseif Config.SkullGuitar and plr.Data.Level.Value >= 2300 then
+			GetSG()
+		elseif PLACE_ID.sea3() and getCastleRaid() and false then
+			SetStatus("Farm Castle Raid")
+			if plr:DistanceFromCharacter(Vector3.new(-5000, 350, -3035)) > 700 then
+				game.ReplicatedStorage.Remotes.CommF_:InvokeServer("requestEntrance", Vector3.new(-5000, 350, -3035))
+			end
+			for _, v in next, workspace.Enemies:GetChildren() do
+				if
+					v.PrimaryPart
+					and v:FindFirstChild("Humanoid")
+					and plr:DistanceFromCharacter(v.WorldPivot.Position) <= 700
+				then
+					repeat
+						task.wait()
+						equipWeapon()
+						tween(v:GetPivot() * CFrame.new(0, 20, 10), 350)
+						FastAttack()
+					until not v or not v.PrimaryPart or not v:FindFirstChild("Humanoid") or v.Humanoid.Health <= 0
+				end
+				break
+			end
+		elseif PLACE_ID.sea2() and workspace.Enemies:FindFirstChild("Factory") and false then
+			SetStatus("Farm Factory")
+			local coreEnemy = workspace.Enemies:FindFirstChild("Core")
+			if coreEnemy and coreEnemy.Humanoid.Health > 0 then
+				repeat
+					task.wait()
+					equipWeapon()
+					tween(coreEnemy.HumanoidRootPart.CFrame, 300)
+					FastAttack()
+				until coreEnemy.Humanoid.Health <= 0
+			end
+		elseif Config.CDK and CheckYama() >= 30 and not checkItem("Yama") then
+			SetStatus("Get Yama")
+			GetYama()
+		elseif Config.CDK and PLACE_ID.sea3() and not checkItem("Tushita") and CheckMonster("rip_indra") then
+			SetStatus("Get Tushita")
+			GetTushita()
+		elseif plr.Data.Level.Value >= 700 and PLACE_ID.sea1() then
+			SetStatus("Unlock Second Sea")
+			UnlockSecondSea()
+		elseif plr.Data.Level.Value >= 1500 and PLACE_ID.sea2() then
+			SetStatus("Unlock Third Sea")
+			UnlockThirdSea()
+		elseif PLACE_ID.sea2() and CheckMonster("Darkbeard") then
+			KillMonster("Darkbeard")
+		else
+			SetStatus("Farm Level" .. " | Level : " .. plr.Data.Level.Value)
+			if PLACE_ID.sea2() then
+				if HasItem("Hidden Key") and not checkItem("Rengoku") then
+					equipTool("Hidden Key")
+					tween(CFrame.new(6571, 298, -6967), 300).Completed:Wait()
+					task.wait(1)
+				elseif
+					HasItem("Library Key") and workspace.Map.IceCastle.Hall.LibraryDoor.PhoeyuDoor.Transparency == 0
+				then
+					game.ReplicatedStorage.Remotes.CommF_:InvokeServer("OpenLibrary")
+					task.wait(1)
+				elseif
+					HasItem("Water Key")
+					and game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuySharkmanKarate", true):find("lost")
+				then
+					if TweenToMeleeBuyer("SharkmanKarate") then
+						game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuySharkmanKarate", true)
+						game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuySharkmanKarate")
+					end
+				end
+			elseif PLACE_ID.sea3() then
+				if
+					HasItem("Fire Essence")
+					and game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuyDragonTalon", true):find("your")
+				then
+					if TweenToMeleeBuyer("DragonTalon") then
+						game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuyDragonTalon", true)
+						game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuyDragonTalon")
+					end
+				end
+			end
+			if plr.Data.Level.Value == (workspace:GetAttribute("LEVEL_CAP") or 2800) then
+				pcall(FarmKataLogic)
+			else
+				pcall(FarmLevelLogic)
+			end
+		end
 	end
 end)
